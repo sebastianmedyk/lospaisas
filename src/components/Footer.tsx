@@ -4,7 +4,7 @@ import { blogPath } from "@/lib/routes";
 import Link from "next/link";
 import { BUSINESS } from "@/lib/constants";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { catalogPath, cheapHubPath, contactPath, locationPath, pick } from "@/lib/routes";
+import { catalogPath, cheapHubPath, contactPath, locationPath, pick, privacyPath } from "@/lib/routes";
 import { servicesPath } from "@/lib/routes";
 import {
   FacebookIcon,
@@ -64,6 +64,9 @@ export default function Footer() {
               </Link>
               <Link href={contactPath(locale)} className="inline-flex min-h-[44px] min-w-[44px] items-center hover:text-brand-gold">
                 {t.nav.contact}
+              </Link>
+              <Link href={privacyPath(locale)} className="inline-flex min-h-[44px] min-w-[44px] items-center hover:text-brand-gold">
+                {t.footer.privacy}
               </Link>
             </nav>
           </div>
@@ -142,7 +145,10 @@ export default function Footer() {
               </a>
             </div>
             <p className="text-xs text-white/55">
-              © {year} {BUSINESS.name}. {t.footer.rights}
+              © {year} {BUSINESS.name}. {t.footer.rights}{" "}
+              <Link href={privacyPath(locale)} className="font-semibold text-white/70 hover:text-brand-gold">
+                {t.footer.privacy}
+              </Link>
             </p>
           </div>
         </div>

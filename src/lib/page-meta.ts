@@ -8,6 +8,7 @@ import {
   cheapHubPath,
   homePath,
   languageAlternates,
+  privacyPath,
   LOCALES,
   OG_LOCALE,
   servicesPath,
@@ -16,6 +17,7 @@ import {
 } from "@/lib/routes";
 import { absoluteUrl, SITE_URL } from "@/lib/site";
 import { CHEAP_HUB } from "@/lib/cheap-hub";
+import { PRIVACY } from "@/lib/privacy";
 
 const SITE_NAME = "Los Paisas Tires Shop";
 const OG_IMG = { url: "/brand/promo-sunday.jpg", width: 1200, height: 900 } as const;
@@ -217,5 +219,16 @@ export function cheapHubMetadata(locale: Locale): Metadata {
       en: "Tires New & Used sign at Los Paisas Tires Shop on S Military Trl, West Palm Beach",
       pl: "Szyld Tires New & Used przy Los Paisas Tires Shop, S Military Trl, West Palm Beach",
     }[locale],
+  });
+}
+
+export function privacyMetadata(locale: Locale): Metadata {
+  const c = PRIVACY[locale];
+  return pageMeta({
+    locale,
+    paths: all(privacyPath),
+    title: c.title,
+    description: c.description,
+    ogAlt: c.ogAlt,
   });
 }

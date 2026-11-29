@@ -332,6 +332,7 @@ export const pl: DictionaryShape = {
   footer: {
     tagline: "Nowe i używane opony · Geometria · Wyważanie · Naprawa · Dojazd — S Military Trl, West Palm Beach",
     rights: "Wszelkie prawa zastrzeżone.",
+    privacy: "Polityka prywatności",
     napName: "Los Paisas Tires Shop",
     napAddress: "1114 S Military Trl, West Palm Beach, FL 33415",
     napPhone: "(561) 429-4041",

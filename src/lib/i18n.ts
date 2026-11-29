@@ -374,6 +374,7 @@ export const translations = {
       tagline:
         "New & used tires · Alignment · Balancing · Repair · Mobile — S Military Trl, West Palm Beach",
       rights: "All rights reserved.",
+      privacy: "Privacy Policy",
       napName: "Los Paisas Tires Shop",
       napAddress: "1114 S Military Trl, West Palm Beach, FL 33415",
       napPhone: "(561) 429-4041",
@@ -751,6 +752,7 @@ export const translations = {
       tagline:
         "Llantas nuevas y usadas · Alineación · Balanceo · Reparación · Domicilio — S Military Trl, West Palm Beach",
       rights: "Todos los derechos reservados.",
+      privacy: "Política de privacidad",
       napName: "Los Paisas Tires Shop",
       napAddress: "1114 S Military Trl, West Palm Beach, FL 33415",
       napPhone: "(561) 429-4041",

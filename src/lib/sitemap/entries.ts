@@ -1,6 +1,6 @@
 import { getAllPosts, postModifiedDate } from "@/lib/blog";
 import { getAllLocalPages } from "@/lib/local-pages";
-import { blogPath, homePath, languageAlternates, LOCALES, PAGE_GROUPS, servicesPath, type Locale } from "@/lib/routes";
+import { blogPath, homePath, languageAlternates, LOCALES, PAGE_GROUPS, privacyPath, servicesPath, type Locale } from "@/lib/routes";
 import { SITE_URL } from "@/lib/site";
 
 /** Last content change of home / hub / location / contact pages. Bump when they change. */
@@ -41,6 +41,8 @@ export function sitemapEntries(): SitemapEntry[] {
     }
     const page = localPages.find((p) => p.path === path);
     if (page?.updated) return new Date(page.updated);
+    // Privacy policy published 2026-11-29.
+    if (path === privacyPath(locale)) return new Date("2026-11-29");
     // Home, hubs, location and contact: date of their last real content change.
     return new Date(SITE_PAGES_UPDATED);
   };
