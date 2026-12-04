@@ -35,7 +35,7 @@ Si solo fallaron una o dos llantas, hablamos de igualar la banda restante para q
 
 Sí. El horario es **8:00 AM – 7:00 PM todos los días**, e instalar llantas nuevas un domingo es normal aquí, útil cuando entre semana no hay hueco. Si no puedes salir de casa o del trabajo, pregunta por **servicio móvil en Palm Beach County** del taller. Llama o WhatsApp **(561) 429-4041**, mira [servicios](/servicios/llantas-nuevas) o sigue **[@tireshop_lospaisas](https://instagram.com/tireshop_lospaisas)**.
 
-Aceptamos crédito, débito y NFC. Estacionamiento y entrada accesibles, Wi‑Fi mientras esperas. **4.4★** con **282** reseñas en Google como negocio local bilingüe enfocado en llantas.
+Aceptamos crédito, débito y NFC. Estacionamiento y entrada accesibles, Wi‑Fi mientras esperas. **4.4★** con **303** reseñas en Google como negocio local bilingüe enfocado en llantas.
 
 ## Llantas nuevas en Los Paisas en resumen
 

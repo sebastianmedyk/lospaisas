@@ -182,7 +182,7 @@ export const translations = {
       title: "About Los Paisas Tires Shop",
       aboutHeading: "Who we are",
       about:
-        "Los Paisas Tires Shop is a tire-only shop at 1114 S Military Trl, West Palm Beach, FL 33415. Call (561) 429-4041. Hours are 8:00 AM–7:00 PM every day including Sunday. Services: new and used tires (new Cosmo tires from $120; mounting, balancing, and alignment included in the Cosmo catalog price), alignment, balancing with no hidden fees, tire repair and vulcanization, install of customer tires, and mobile service across Palm Beach County. Approximate times depend on how busy we are (full set with alignment about 2 hours; plug 15–20 minutes; balancing 15–20 minutes; alignment about 1 hour). Financing through Snap — fill out an online form, credit decision about 15 minutes. Cash, credit, debit, and NFC accepted. No hidden fees. Free alignment when you buy 4 new tires. New Cosmo tires; sizes we do not have can be ordered. Walk-ins welcome, no appointment needed. Air (tire inflation) and rim cleaning available. Google rating: 4.4 stars from 282 reviews. Bilingual English and Spanish team.",
+        "Los Paisas Tires Shop is a tire-only shop at 1114 S Military Trl, West Palm Beach, FL 33415. Call (561) 429-4041. Hours are 8:00 AM–7:00 PM every day including Sunday. Services: new and used tires (new Cosmo tires from $120; mounting, balancing, and alignment included in the Cosmo catalog price), alignment, balancing with no hidden fees, tire repair and vulcanization, install of customer tires, and mobile service across Palm Beach County. Approximate times depend on how busy we are (full set with alignment about 2 hours; plug 15–20 minutes; balancing 15–20 minutes; alignment about 1 hour). Financing through Snap — fill out an online form, credit decision about 15 minutes. Cash, credit, debit, and NFC accepted. No hidden fees. Free alignment when you buy 4 new tires. New Cosmo tires; sizes we do not have can be ordered. Walk-ins welcome, no appointment needed. Air (tire inflation) and rim cleaning available. Google rating: 4.4 stars from 303 reviews. Bilingual English and Spanish team.",
       blocks: [
         {
           question: "Is there a tire shop open Sunday in West Palm Beach?",
@@ -277,7 +277,7 @@ export const translations = {
         {
           question: "What is the Google rating for Los Paisas Tires Shop?",
           answer:
-            "Los Paisas Tires Shop in West Palm Beach has a 4.4-star Google rating based on 282 reviews. The shop is at 1114 S Military Trl; phone (561) 429-4041.",
+            "Los Paisas Tires Shop in West Palm Beach has a 4.4-star Google rating based on 303 reviews. The shop is at 1114 S Military Trl; phone (561) 429-4041.",
         },
         {
           question: "How do I get directions to the tire shop on S Military Trl?",
@@ -560,7 +560,7 @@ export const translations = {
       title: "Sobre Los Paisas Tires Shop",
       aboutHeading: "Quiénes somos",
       about:
-        "Los Paisas Tires Shop es un taller solo de llantas en 1114 S Military Trl, West Palm Beach, FL 33415. Teléfono (561) 429-4041. Horario: 8:00 AM–7:00 PM todos los días, incluyendo domingo. Servicios: llantas nuevas y usadas (llantas nuevas Cosmo desde $120; montaje, balanceo y alineación incluidos en el precio de catálogo Cosmo), alineación, balanceo sin cargos ocultos, reparación y vulcanización, instalación de llantas del cliente y domicilio en Palm Beach County. Los tiempos son aproximados y dependen de cuánta gente haya (juego completo con alineación unas 2 horas; plug 15–20 minutos; balanceo 15–20 minutos; alineación alrededor de 1 hora). Financiamiento a través de Snap: llenas un formulario en línea y la decisión de crédito llega en unos 15 minutos. Aceptamos efectivo, crédito, débito y NFC. Sin cargos ocultos. Alineación gratis al comprar 4 llantas nuevas. Llantas nuevas Cosmo; si no tenemos tu medida, la podemos pedir. Sin cita. Aire (inflado) y limpieza de rines disponibles. Calificación en Google: 4.4 estrellas con 282 reseñas. Equipo bilingüe inglés y español.",
+        "Los Paisas Tires Shop es un taller solo de llantas en 1114 S Military Trl, West Palm Beach, FL 33415. Teléfono (561) 429-4041. Horario: 8:00 AM–7:00 PM todos los días, incluyendo domingo. Servicios: llantas nuevas y usadas (llantas nuevas Cosmo desde $120; montaje, balanceo y alineación incluidos en el precio de catálogo Cosmo), alineación, balanceo sin cargos ocultos, reparación y vulcanización, instalación de llantas del cliente y domicilio en Palm Beach County. Los tiempos son aproximados y dependen de cuánta gente haya (juego completo con alineación unas 2 horas; plug 15–20 minutos; balanceo 15–20 minutos; alineación alrededor de 1 hora). Financiamiento a través de Snap: llenas un formulario en línea y la decisión de crédito llega en unos 15 minutos. Aceptamos efectivo, crédito, débito y NFC. Sin cargos ocultos. Alineación gratis al comprar 4 llantas nuevas. Llantas nuevas Cosmo; si no tenemos tu medida, la podemos pedir. Sin cita. Aire (inflado) y limpieza de rines disponibles. Calificación en Google: 4.4 estrellas con 303 reseñas. Equipo bilingüe inglés y español.",
       blocks: [
         {
           question: "¿Hay una tienda de llantas abierta el domingo en West Palm Beach?",
@@ -655,7 +655,7 @@ export const translations = {
         {
           question: "¿Cuál es la calificación de Google de Los Paisas Tires Shop?",
           answer:
-            "Los Paisas Tires Shop en West Palm Beach tiene 4.4 estrellas en Google según 282 reseñas. El taller está en 1114 S Military Trl; teléfono (561) 429-4041.",
+            "Los Paisas Tires Shop en West Palm Beach tiene 4.4 estrellas en Google según 303 reseñas. El taller está en 1114 S Military Trl; teléfono (561) 429-4041.",
         },
         {
           question: "¿Cómo llego a la tienda de llantas en S Military Trl?",

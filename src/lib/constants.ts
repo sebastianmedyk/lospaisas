@@ -50,9 +50,9 @@ export const BUSINESS = {
     latitude: 26.6607391,
     longitude: -80.1121155,
   },
-  /** As shown on Google Maps 2026-10-14; update by hand, never in schema */
+  /** As shown on Google Maps 2026-12-04; update by hand, never in schema */
   ratingValue: "4.4",
-  reviewCount: "282",
+  reviewCount: "303",
 } as const;
 
 /** Real shop photos, used first in the TireShop schema `image`. */

@@ -48,7 +48,7 @@ Horario **8:00 AM – 7:00 PM todos los días**, incluyendo domingo. Una ponchad
 
 ## Los Paisas Tires Shop en resumen
 
-- Los Paisas Tires Shop está en 1114 S Military Trl, West Palm Beach, FL 33415, con **4.4★** y **282** reseñas en Google.
+- Los Paisas Tires Shop está en 1114 S Military Trl, West Palm Beach, FL 33415, con **4.4★** y **303** reseñas en Google.
 - Abrimos 7 días, 8:00 AM–7:00 PM; personal bilingüe; aceptamos crédito, débito y NFC.
 - Ayuda móvil en Palm Beach County — servicio del taller, no “Google Delivery”.
 

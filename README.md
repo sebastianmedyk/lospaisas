@@ -50,7 +50,7 @@ Do **not** block AI crawlers.
 - [x] Exact NAP in footer, location, FAQ, KeyFacts, schema
 - [x] `LocalBusiness` JSON-LD as `TireShop` + `AutomotiveBusiness` + `LocalBusiness` (SSR via `JsonLd` in layout)
 - [x] `openingHoursSpecification` 7 days 08:00–19:00 including Sunday
-- [x] `aggregateRating` 4.4 / 276 (from GBP — do not invent reviews)
+- [x] `aggregateRating` 4.4 / 303 (from GBP — do not invent reviews)
 - [x] `sameAs` Instagram, Facebook, TikTok, Google Maps short URL
 - [x] `areaServed` + `hasMap` + geo coordinates
 - [x] FAQPage JSON-LD (EN answers SSR) + visible FAQ UI EN/ES
@@ -122,7 +122,7 @@ Body in Markdown. Prefer an **answer-first first paragraph** with NAP when relev
 - **Facebook:** Tire Shop Los Paisas
 - **Maps:** https://maps.app.goo.gl/cSra4sX7rxDgGtMV9
 - **Catalogue:** https://catalogo-tireshoplospaisas.netlify.app/
-- **GBP rating:** 4.4 stars, 276 reviews
+- **GBP rating:** 4.4 stars, 303 reviews
 - **Services only:** new & used tires, alignment, balancing (no hidden fees), tire repair/vulcanization, install customer tires, mobile within 10 miles
 - **Not offered:** oil change, brakes, A/C
 

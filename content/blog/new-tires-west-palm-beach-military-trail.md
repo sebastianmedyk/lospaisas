@@ -35,7 +35,7 @@ If only one or two tires failed, we discuss matching the remaining tread so the 
 
 Yes. Hours are **8:00 AM – 7:00 PM daily**, and Sunday new-tire installs are normal here, which helps when the weekday calendar is packed. If you cannot leave home or work, ask about **mobile tire service across Palm Beach County** of the shop. Call or WhatsApp **(561) 429-4041**, see [services](/en/services/new-tires), or follow **[@tireshop_lospaisas](https://instagram.com/tireshop_lospaisas)**.
 
-We accept credit, debit, and NFC. Accessible parking and entrance, Wi‑Fi while you wait. Rated **4.4★** from **282** Google reviews as a bilingual small business focused on tires.
+We accept credit, debit, and NFC. Accessible parking and entrance, Wi‑Fi while you wait. Rated **4.4★** from **303** Google reviews as a bilingual small business focused on tires.
 
 ## New tires at Los Paisas at a glance
 
