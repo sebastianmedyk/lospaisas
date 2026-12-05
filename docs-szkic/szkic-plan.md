@@ -40,3 +40,15 @@ CtaBand żółty z Llamar + WhatsApp. Schema/JSON-LD bez zmian.
 ## Mobile (390px)
 CTA Llamar + WhatsApp nad foldem (hero: H1 → naklejka → CTA → zdjęcie). MobileBar: Llamar + WhatsApp
 (+ Cómo llegar), body padding-bottom zostaje. Tap targety ≥44px, `overflow-x: hidden`, żadnych stałych szerokości >390px.
+
+## Polerowanie
+- Treść widoczna od razu: `Reveal` to zwykły wrapper (bez scroll-reveal); `fade-up` tylko na H1, sam transform, bez opacity, pod `prefers-reduced-motion: no-preference`.
+- Typografia: H1 home max 76px (`.h1-dia`), jedna skala h3 (`.h3-dia`, 24/28px) dla wszystkich kart, kroków, FAQ i KeyFacts; `balance` na nagłówkach, `pretty` + miara 52ch (~75 znaków) na tekście; "Tires Shop" w logo 12px.
+- Przyciski: jeden rozmiar 52px dla `.pill-call` / `.pill-wa` / `.pill-ghost`, bez nadpisań; w hero tylko Llamar + WhatsApp, "Cómo llegar" jako link przy adresie.
+- Naklejka "desde $65" bez obrotu, wewnątrz kadru zdjęcia (hero i PageHero) — nie wystaje poza panel/ekran.
+- Jeden kontener: gutters na sekcji (`.dia-pad` / `.dia-gutter`), także header, hero, stopka; KeyFacts, FAQ, about i podstrony usług wyrównane do lewej krawędzi kontenera. Rytm sekcji 64/80/96px.
+- Prawdziwe zdjęcia (photos.ts / gallery.ts, bez powtórzeń na home): cenówki, kroki, opinie (fasada), about (szyld), KeyFacts (biuro), FAQ (łatka). Galeria = równa siatka 2/3 kolumny bez ramek kart.
+- Usługi: nagłówek "Servicios de llantas / Tire services / Usługi przy oponach", akcje pod siatką; baner "najtańsze" zamieniony na link w tekście.
+- Opinie: zdjęcie + wyróżniona opinia, reszta w siatce wyrównanej do góry (bez pustych pól).
+- Focus ink zamiast żółtego (1.3:1 na papierze), skip link ciemny, `scroll-padding` pod sticky header i MobileBar; MobileBar i header nieprzezroczyste.
+- DESIGN.md opisuje teraz system Taller de Día. Wynik: tsc + build OK, `impeccable detect` 0 anty-wzorców na / i /servicios/llantas-usadas (przed: 12).

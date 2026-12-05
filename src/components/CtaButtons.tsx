@@ -28,7 +28,7 @@ export default function CtaButtons({
   if (tone === "dia") {
     return (
       <div className={`grid grid-cols-2 gap-3 sm:flex sm:flex-wrap ${className}`}>
-        <a href={BUSINESS.phoneTel} className={`pill-call col-span-2 ${lg ? "min-h-[56px] text-[1.05rem]" : ""}`}>
+        <a href={BUSINESS.phoneTel} className="pill-call col-span-2">
           <PhoneIcon className="h-5 w-5 shrink-0" />
           <span>
             {t.hero.ctaCall} <span className="whitespace-nowrap font-semibold text-white/80">{BUSINESS.phoneDisplay}</span>
@@ -38,7 +38,7 @@ export default function CtaButtons({
           href={BUSINESS.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className={`pill-wa px-4 ${lg ? "min-h-[56px]" : ""} ${directions ? "" : "col-span-2"}`}
+          className={`pill-wa ${directions ? "" : "col-span-2"}`}
         >
           <WhatsAppIcon className="h-5 w-5 shrink-0" />
           {t.hero.ctaWhatsApp}
@@ -48,7 +48,7 @@ export default function CtaButtons({
             href={BUSINESS.mapsDirectionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`pill-ghost px-4 ${lg ? "min-h-[56px]" : ""}`}
+            className="pill-ghost"
           >
             <MapPinIcon className="h-5 w-5 shrink-0" />
             {t.hero.ctaDirections}

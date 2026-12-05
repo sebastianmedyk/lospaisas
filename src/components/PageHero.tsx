@@ -45,8 +45,8 @@ export default function PageHero({
   if (tone === "dia") {
     const img = asCard(photo ?? PHOTOS.storefront);
     return (
-      <header className="bg-dia-paper text-dia-ink">
-        <div className="container-site grid gap-8 px-4 pb-12 pt-5 sm:px-6 sm:pt-8 md:grid-cols-12 md:items-center md:gap-10 md:pb-16 lg:px-8">
+      <header className="dia-gutter bg-dia-paper text-dia-ink">
+        <div className="container-site grid gap-8 pb-16 pt-6 sm:pt-8 md:grid-cols-12 md:items-center md:gap-10 md:pb-20">
           <div className="md:col-span-7">
             <nav className="mb-4 flex flex-wrap items-center gap-x-2 text-sm font-semibold text-dia-ink-2" aria-label={breadcrumbLabel}>
               {crumbs.map((crumb, index) => (
@@ -63,18 +63,18 @@ export default function PageHero({
               ))}
             </nav>
             {meta ? <div className="mb-4">{meta}</div> : null}
-            <h1 id={titleId} className="fade-up display text-[2.6rem] sm:text-[3.25rem] lg:text-[4.25rem]">
+            <h1 id={titleId} className="fade-up display text-[2.5rem] sm:text-[3.25rem] lg:text-[4rem]">
               {title}
             </h1>
             {eyebrow ? <p className="mt-3 text-lg font-bold">{eyebrow}</p> : null}
             {cta ? <CtaButtons tone="dia" size="lg" className="mt-6" /> : null}
             {intro ? (
-              <div className="dia-prose mt-6 max-w-2xl space-y-3 text-[1.0625rem] leading-relaxed sm:text-lg">{intro}</div>
+              <div className="dia-prose mt-6 max-w-[52ch] space-y-3 text-[1.0625rem] leading-relaxed sm:text-lg">{intro}</div>
             ) : null}
             {extra ? <div className="mt-4">{extra}</div> : null}
           </div>
-          <div className="relative md:col-span-5">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-card border-2 border-dia-ink bg-dia-ink md:aspect-[4/5]">
+          <div className="md:col-span-5">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-card bg-dia-ink md:aspect-[4/5]">
               <Image
                 src={img.src}
                 alt={img.alt[locale]}
@@ -84,12 +84,12 @@ export default function PageHero({
                 sizes="(max-width: 768px) 92vw, 40vw"
                 className="object-cover"
               />
+              {sticker ? (
+                <div aria-hidden className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6">
+                  {sticker}
+                </div>
+              ) : null}
             </div>
-            {sticker ? (
-              <div aria-hidden className="absolute -top-4 right-2 md:-left-10 md:right-auto md:top-auto md:-bottom-6">
-                {sticker}
-              </div>
-            ) : null}
           </div>
         </div>
       </header>

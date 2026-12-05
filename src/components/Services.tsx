@@ -11,41 +11,38 @@ export default function Services({ layout = "default" }: { layout?: ServiceLayou
   const { t, locale } = useLanguage();
 
   if (layout === "list") {
-    /* "Taller de Día" home section */
+    /* "Taller de Día" home section. Heading names the thing (tire services), no keyword stacking. */
     return (
-      <section id="services" className="dia-pad bg-white text-dia-ink" aria-labelledby="services-heading">
+      <section id="services" className="dia-pad bg-dia-paper text-dia-ink" aria-labelledby="services-heading">
         <div className="container-site">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading id="services-heading" tone="dia" title={t.services.title} />
-            <Link href={servicesPath(locale)} className="pill-ghost">
-              {t.services.all}
-            </Link>
-          </div>
+          <SectionHeading
+            id="services-heading"
+            tone="dia"
+            title={pick(locale, { es: "Servicios de llantas", en: "Tire services", pl: "Usługi przy oponach" })}
+          />
           <div className="mt-8">
             <ServiceCards layout="list" />
           </div>
-          <Link
-            href={cheapHubPath(locale)}
-            className="group mt-6 flex items-center justify-between gap-4 rounded-card border-2 border-dia-ink bg-dia-paper p-5 transition hover:bg-dia-yellow focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-ink sm:p-6"
-          >
-            <span>
-              <span className="display block text-[1.75rem] sm:text-[2.25rem]">
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
+            <Link href={servicesPath(locale)} className="pill-ghost self-start">
+              {t.services.all}
+            </Link>
+            <p className="text-dia-ink-2">
+              <Link href={cheapHubPath(locale)} className="link-dia inline-flex min-h-[44px] items-center">
                 {pick(locale, {
                   en: "Cheapest tires near me",
                   es: "Las llantas más baratas",
                   pl: "Najtańsze opony w pobliżu",
-                })}
-              </span>
-              <span className="mt-1 block text-dia-ink-2">
-                {pick(locale, {
-                  en: `Used from $${USED_TIRE_PRICE_FROM}, new Cosmo from $120. Mounting and balancing included.`,
-                  es: `Usadas desde $${USED_TIRE_PRICE_FROM}, Cosmo nuevas desde $120. Montaje y balanceo incluidos.`,
-                  pl: `Używane od $${USED_TIRE_PRICE_FROM}, nowe Cosmo od $120. Montaż i wyważenie w cenie.`,
-                })}
-              </span>
-            </span>
-            <span aria-hidden className="display text-[2.5rem] leading-none">→</span>
-          </Link>
+                })}{" "}
+                →
+              </Link>{" "}
+              {pick(locale, {
+                en: `Used from $${USED_TIRE_PRICE_FROM}, new Cosmo from $120. Mounting and balancing included.`,
+                es: `Usadas desde $${USED_TIRE_PRICE_FROM}, Cosmo nuevas desde $120. Montaje y balanceo incluidos.`,
+                pl: `Używane od $${USED_TIRE_PRICE_FROM}, nowe Cosmo od $120. Montaż i wyważenie w cenie.`,
+              })}
+            </p>
+          </div>
         </div>
       </section>
     );

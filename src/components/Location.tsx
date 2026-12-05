@@ -13,7 +13,7 @@ export default function Location() {
   return (
     <section id="location" aria-labelledby="location-heading" className="dia-pad bg-dia-paper text-dia-ink">
       <div className="container-site">
-        <div className="mb-8 max-w-2xl">
+        <div className="mb-8">
           <h2 id="location-heading" className="h2-dia">
             {t.location.title}
           </h2>
@@ -26,13 +26,13 @@ export default function Location() {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
-          <div className="card-price flex flex-col gap-5 p-5 sm:p-6">
+          <div className="card-price flex flex-col gap-6 p-6">
             <div>
               <p className="flex items-center gap-2 text-sm font-bold text-dia-ink-2">
                 <MapPinIcon className="h-5 w-5 text-dia-ink" />
                 {t.location.addressLabel}
               </p>
-              <p className="display mt-1 text-[1.75rem] sm:text-[2rem]">{BUSINESS.address}</p>
+              <p className="h3-dia mt-1">{BUSINESS.address}</p>
               <p className="mt-1 text-dia-ink-2">{t.location.servingNote}</p>
             </div>
             <div className="border-t border-dia-ink/15 pt-4">

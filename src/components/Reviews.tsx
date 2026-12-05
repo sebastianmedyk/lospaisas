@@ -2,6 +2,8 @@ import type { Locale } from "@/lib/i18n";
 import { BUSINESS } from "@/lib/constants";
 import { REVIEW_QUOTES } from "@/lib/reviews";
 import { pick } from "@/lib/routes";
+import Image from "next/image";
+import { PHOTOS, asCard } from "@/lib/photos";
 import SectionHeading from "./SectionHeading";
 
 type Quote = (typeof REVIEW_QUOTES)[number];
@@ -10,7 +12,7 @@ export type ReviewsLayout = "grid" | "featured" | "scroll" | "columns";
 function QuoteCard({ q, locale, large = false, className = "" }: { q: Quote; locale: Locale; large?: boolean; className?: string }) {
   return (
     <figure
-      className={`card-dia flex h-full flex-col p-5 ${large ? "border-2 border-dia-ink sm:p-8" : ""} ${className}`}
+      className={`card-dia flex h-full flex-col p-6 ${large ? "border-2 border-dia-ink sm:p-8" : ""} ${className}`}
       lang={q.locale}
     >
       <p
@@ -60,7 +62,7 @@ export default function Reviews({ locale, layout = "grid" }: { locale: Locale; l
           tone="dia"
           title={pick(locale, { es: "Lo que dicen en Google", en: "What drivers say on Google", pl: "Co piszą kierowcy w Google" })}
         >
-          <p className="mt-4 max-w-2xl text-dia-ink-2">
+          <p className="mt-4 text-dia-ink-2">
             {pick(locale, {
               es: "Algunas opiniones de nuestros clientes en Google:",
               en: "A few things customers wrote on Google:",
@@ -91,7 +93,7 @@ export default function Reviews({ locale, layout = "grid" }: { locale: Locale; l
         {quotes.length > 0 && layout === "grid" && (
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {quotes.map((q) => (
-              <li key={key(q)}>
+              <li key={key(q)} className="max-w-none">
                 <QuoteCard q={q} locale={locale} />
               </li>
             ))}
@@ -99,20 +101,24 @@ export default function Reviews({ locale, layout = "grid" }: { locale: Locale; l
         )}
 
         {quotes.length > 0 && layout === "featured" && (
-          <div className="mt-10 grid gap-4 lg:grid-cols-12">
+          <div className="mt-8 grid gap-4 lg:grid-cols-12">
+            {/* Real storefront photo carries the section; the lead quote sits beside it, the rest below */}
+            <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-dia-ink lg:col-span-5 lg:aspect-auto">
+              <Image
+                src={asCard(PHOTOS.storefront).src}
+                alt={PHOTOS.storefront.alt[locale]}
+                fill
+                sizes="(max-width: 1024px) 92vw, 460px"
+                loading="lazy"
+                className="object-cover"
+              />
+            </div>
             <div className="lg:col-span-7">
               <QuoteCard q={first} locale={locale} large />
             </div>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-              {rest.slice(0, 2).map((q) => (
-                <li key={key(q)}>
-                  <QuoteCard q={q} locale={locale} />
-                </li>
-              ))}
-            </ul>
-            <ul className="grid gap-4 sm:grid-cols-3 lg:col-span-12">
-              {rest.slice(2).map((q) => (
-                <li key={key(q)}>
+            <ul className="grid items-start gap-4 sm:grid-cols-2 lg:col-span-12 lg:grid-cols-3">
+              {rest.map((q) => (
+                <li key={key(q)} className="max-w-none">
                   <QuoteCard q={q} locale={locale} />
                 </li>
               ))}
@@ -144,7 +150,7 @@ export default function Reviews({ locale, layout = "grid" }: { locale: Locale; l
           </ul>
         )}
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href={BUSINESS.reviewUrl}
             target="_blank"

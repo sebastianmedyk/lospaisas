@@ -16,11 +16,11 @@ export default function UsedPriceLine({ className = "", size = "lg" }: { classNa
   const lg = size === "lg";
   return (
     <p
-      className={`sticker border-4 border-white ${lg ? "w-[8.5rem] sm:w-44" : "w-28"} ${className}`}
+      className={`sticker border-4 border-white ${lg ? "w-32 sm:w-40" : "w-28"} ${className}`}
     >
-      <span className={`font-bold uppercase tracking-wide ${lg ? "text-sm sm:text-base" : "text-xs"}`}>{label}</span>
-      <span className={`font-semibold leading-none ${lg ? "text-sm sm:text-base" : "text-xs"}`}>{from}</span>
-      <span className={`display leading-[0.9] ${lg ? "text-[3.1rem] sm:text-[4rem]" : "text-[2.4rem]"}`}>{price}</span>
+      <span className={`font-bold uppercase tracking-wide ${lg ? "text-sm sm:text-base" : "text-sm"}`}>{label}</span>
+      <span className={`font-semibold leading-none ${lg ? "text-sm sm:text-base" : "text-sm"}`}>{from}</span>
+      <span className={`display leading-[0.9] ${lg ? "text-[2.75rem] sm:text-[3.5rem]" : "text-[2.4rem]"}`}>{price}</span>
     </p>
   );
 }

@@ -1,123 +1,138 @@
-# Los Paisas Tires Shop: design system
+# Los Paisas Tires Shop: design system ("Taller de Día")
 
-Source of truth for how the site looks. Tokens live in `tailwind.config.ts` and `src/app/globals.css`; components in `src/components`. Change a value there first, then update this file.
+Source of truth for how the site looks. Tokens live in `tailwind.config.ts` (`dia.*` colors, `rounded-card`) and `src/app/globals.css` (the "Taller de Día" component layer); components in `src/components`. Change a value there first, then update this file.
 
-Principles: the look comes from the shop sign (black, yellow, red). Photos are real. Type is big and plain. Less text above the fold. One clear action: call or get directions.
+Principles: daylight instead of a dark sign. A price tag in a tire shop: paper, black ink, a yellow marker and a red price sticker. Huge flat uppercase type for headings and prices, a plain neutral face for everything else. Real shop photos lead the hero and every card. Color only where it means something: prices, the open-now signal, the WhatsApp action. Content is always visible: no scroll reveals, no carousels, no effects.
 
 ## 1. Color
 
 | Token | Value | Tailwind | Use |
 |---|---|---|---|
-| Base | `#0D0D0D` | `bg-brand-bg` | Page background. Always. |
-| Surface | `#141414` | `bg-[#141414]` | Cards, bands. |
-| Yellow | `#F4C20D` | `brand-gold` | Primary action, accents, headline highlight. |
-| Red | `#E01E1E` | `brand-red` | "Used" tag, alerts, open-now dot, rules. Fills and large text only. |
-| Red (text) | `#FF5A5A` | `brand-red-text` | Red text below 24px on black. A lighter tint of the brand red. |
-| White | `#FFFFFF` | `text-white` | Headings and body text on black. Small accents only. Never a page or section background. |
+| Paper | `#F6F1E6` | `bg-dia-paper` | Page ground, alternating section ground. |
+| Card | `#FFFFFF` | `bg-white` / `dia-card` | Cards, alternating section ground. |
+| Ink | `#111111` | `dia-ink` | Text, headings, primary button, card outlines. |
+| Ink 2 | `#4A4A4A` | `dia-ink-2` | Secondary text. Never lighter. |
+| Yellow | `#F4C20D` | `dia-yellow` | Marker under a key word, the "Steps" band, the CTA band, star pills. Text on it is always ink. |
+| Red | `#E01E1E` | `dia-red` | The round price sticker, the "Used" tag, the used price. Fills and large text only. |
+| Red (text) | `#B3120F` | `dia-red-text` | Red text below 24px on white or paper ("Google review", step numbers). |
+| Night | `#0D0D0D` | `dia-night` | Footer only (the one dark band), with a 4px yellow top rule. |
+| WhatsApp | `#157F3F` | `dia-wa` | WhatsApp button and the open-now dot. The only green. |
 
-White body text is `white/80` or `white/70`; secondary text never goes below `white/60`.
+Each section sets its own ground (paper / white / yellow), so pages outside the light theme still work on the old dark body. Home rhythm: hero paper, prices white, services paper, steps yellow, gallery white, reviews paper, about white, key facts paper, FAQ white, location paper, footer night.
 
 ### Contrast (WCAG 2.1, computed from the hex values)
 
-AA needs 4.5:1 for normal text, 3:1 for large text (24px, or 18.66px bold) and UI components.
-
 | Foreground on background | Ratio | Verdict |
 |---|---|---|
-| Yellow on base `#0D0D0D` | 11.63 | AA and AAA |
-| White on base | 19.44 | AA and AAA |
-| `white/80` (#CFCFCF) on base | 12.48 | AA and AAA |
-| `white/60` (#9E9E9E) on base | 7.25 | AA and AAA |
-| `white/50` (#868686) on base | 5.34 | AA, minimum allowed for secondary text |
-| Base on yellow (button text) | 11.63 | AA and AAA |
-| Yellow on surface `#141414` | 11.03 | AA and AAA |
-| White on red (Used tag) | 4.80 | AA |
-| Red `#E01E1E` on base | 4.05 | Large text and UI only. Fails for small text. |
-| Red `#E01E1E` on surface | 3.84 | Large text and UI only |
-| Red text `#FF5A5A` on base | 6.35 | AA |
+| Ink on paper | 16.76 | AAA (main text) |
+| Ink on white | 18.88 | AAA |
+| Ink 2 on paper | 7.87 | AAA, secondary text |
+| Ink 2 on white | 8.86 | AAA |
+| Ink on yellow | 11.30 | AAA |
+| Ink 2 on yellow | 5.30 | AA |
+| White on red (sticker, Used tag) | 4.80 | AA |
+| Red `#E01E1E` on white | 4.80 | AA; used for display-size prices only |
+| Red text `#B3120F` on white | 6.98 | AA |
+| White on WhatsApp green | 5.07 | AA (`#1FA855` 3.09 and `#168A44` 4.42 fail) |
+| White on ink (primary button) | 18.88 | AAA |
+| Yellow on night (footer phone) | 11.63 | AAA |
+| `white/70` on night | 9.58 | AAA |
 | White on yellow | 1.67 | Fail. Never use. |
-| Yellow on red | 2.87 | Fail. Never use. |
+| Red text on yellow | 4.18 | Fail for small text. Never use. |
 
-Rules that follow: small red text uses `brand-red-text`; red as a fill carries white text; yellow fills carry black text; never put white text on yellow.
+Rules: yellow carries ink text only; red fills carry white text; small red text uses `dia-red-text` on white or paper, never on yellow.
 
 ## 2. Typography
 
-- Headings: **Barlow Condensed**, loaded weights 200 and 700, uppercase (`.headline`). Use 700 (`font-bold`) for headings; 200 is for large decorative text only.
-- Body: **DM Sans**, 300 to 800. Body copy is 400, never 300 below 18px.
-- Line height: body 1.6, long reading text 1.7, UI and small text 1.5. Headings 0.9 to 1.05.
-- Scale: ratio 1.25 from 16px. Tailwind classes `text-s0` to `text-s7`.
+- Display: **Anton** 400 (`.display`), uppercase, line height 0.95, `font-synthesis: none`. Only for headings, prices and the sticker. Never for body, buttons or nav.
+- Text: **Figtree** 400 to 800 (`font-sans`). Body 17px (`1.0625rem`), line height 1.55. Buttons and nav 15 to 16px bold. Nothing functional below 12px.
+- Loaded through `next/font/google` in `RootDocument.tsx` (latin + latin-ext: ñ á é ¿ ¡ and ł ą ę ś ż ź ć ń).
+- Headings wrap with `text-wrap: balance`; paragraphs, list items, quotes and FAQ summaries with `text-wrap: pretty` and a 52ch measure (about 75 characters of Figtree). Set globally under `.dia` and `footer`.
 
-| Class | rem | px | Use |
-|---|---|---|---|
-| `text-s0` | 1 | 16 | Body |
-| `text-s1` | 1.25 | 20 | Lead paragraph, card title |
-| `text-s2` | 1.5625 | 25 | H3 |
-| `text-s3` | 1.953 | 31 | H2 mobile |
-| `text-s4` | 2.441 | 39 | H2 desktop, H1 mobile |
-| `text-s5` | 3.052 | 49 | H1 tablet |
-| `text-s6` | 3.815 | 61 | H1 desktop |
-| `text-s7` | 4.768 | 76 | Hero H1, large screens |
+| Class | Size | Use |
+|---|---|---|
+| `.h1-dia` | 44 / 56 / 72 / 76px | Home hero H1. Max 76px, stays under ~30% of a 900px screen. |
+| PageHero H1 | 40 / 52 / 64px | Inner page H1. |
+| `.h2-dia` | 36 / 44 / 52px | Section headings. |
+| `.h3-dia` | 24 / 28px | Every h3: card titles, step titles, FAQ questions, sub-heads. One size per level. |
+| Price | 56 / 64px display | Price tags. The largest thing in a card. |
+| Body | 17px | Copy. Lead lines 20 to 24px bold. |
+| Small | 14px | Tags, breadcrumb, "View service →". |
 
-Small caps labels (`.section-label`, 10 to 12px, tracked uppercase) are decoration for a heading, never the only carrier of meaning.
-
-One `<h1>` per page. Heading levels do not skip.
+No kickers or small labels over headings. One `<h1>` per page; levels h1 → h2 → h3 never skip.
 
 ## 3. Spacing, radius, shadow
 
-- Grid: 8px. Use Tailwind steps 2, 4, 6, 8, 10, 12, 16 (8 to 64px). 4px only inside tight UI.
-- Section spacing (`.section-pad`): 56px mobile, 80px tablet, 96px desktop, 128px wide desktop.
-- Container: `.container-site`, max 1152px, side gutter 16px mobile, 24px tablet, 32px desktop.
-- Radius: 0. The shape language is the sign: square edges with 8px corner cuts (`cut-sm`) on buttons, 12px (`cut-md`) on cards. Avoid rounded pills.
-- Shadows: none by default. The look is flat, edges are 1px `white/15` borders. `clip-path` cuts off box-shadows, so do not add them to cut elements. The mobile bar uses a 2px yellow top border instead of a shadow.
-- Imagery: WebP only, from `public/photos`. `images.unoptimized` is on, so the file you ship is the file users download: hero photos use the lighter `HERO_LITE` copies (640/800px, under 100 KB). `object-cover`, dark gradient over text. Hero photo is the only `priority` image.
+- Grid: 8px. Card padding 24px (`p-6`), gaps 16px between cards, 32px between heading and content (`mt-8`).
+- Section rhythm (`.dia-pad`): 64px mobile, 80px tablet, 96px desktop, top and bottom, on every section.
+- Container: `.container-site` (max 1152px). Side gutters always come from the section (`.dia-pad` or `.dia-gutter`: 16 / 24 / 32px), so header, hero, sections and footer share one left and one right edge. Never put gutters on the container itself in the light theme.
+- Two-column sections use a 12-column split (7 + 5): text left, real photo right.
+- Radius: 18px on cards and photos (`rounded-card`), 999px on buttons, tags and the sticker.
+- Outlines instead of shadows: 2px ink on price tags, step cards and the lead review (`.card-price`); 1px `ink/15` on regular cards (`.card-dia`). No shadows, no gradients, no glass.
 
 ## 4. Interaction states
 
-| Element | Default | Hover | Focus-visible | Active / disabled |
+| Element | Default | Hover | Focus-visible | Active |
 |---|---|---|---|---|
-| Primary button (`.btn-gold`, hero Call) | Yellow fill, black text | Fill goes white, text black | 2px yellow ring, 2px offset | Brightness 95% |
-| Secondary button (`.btn-outline`) | 1px `white/20` border, white text | Yellow fill, black text | Same ring | Same |
-| Quiet button (`.btn-quiet`) | Border `white/15`, `white/70` text | `white/4` fill, white text | Same ring | Same |
-| Text link | Yellow, underline on hover, 4px offset | Underline | Same ring | |
-| Card link | 1px `white/15` border | Border yellow at 60%, image scale 105% | Same ring | |
+| Primary: Call (`.pill-call`) | Ink fill, white text, 52px | `#2A2A2A` | 2px ink ring, 2px offset | Scale 0.98 |
+| WhatsApp (`.pill-wa`) | Green fill, white text, 52px | `#106B34` | Same ring | Same |
+| Secondary (`.pill-ghost`) | White, 2px ink outline, 52px | Yellow fill | Same ring | Same |
+| Text link (`.link-dia`) | Ink, bold, 3px yellow underline | Underline turns ink | Ink outline | |
+| Card link | Card outline | Lifts 2px, photo zooms 1.03 inside its frame | Ink ring | |
 
-- Every button and standalone link is at least 44 x 44px (`min-h-[44px]`, `min-w-[44px]`). Inline links inside a sentence are exempt.
-- A global `:focus-visible` rule gives a 2px yellow outline to anything without its own ring. Never remove outlines.
-- Motion: fade-up on load (0.7s), photo zoom on hero (2.2s), reveal on scroll (0.7s). All are off under `prefers-reduced-motion: reduce` (global rule in `globals.css`). Nothing animates layout.
+- One shape, one height (52px), one label size for every button. The same action always looks the same: Call is always ink, WhatsApp always green, every secondary action (directions, all services, more photos, reviews) is the outlined white pill.
+- Hero: at most two buttons (Call + WhatsApp). Directions sits as a text link next to the address.
+- Every button and standalone link is at least 44 × 44px. Inline links in a sentence are exempt.
+- Focus: ink outline in the light theme (yellow on paper is only 1.3:1). Skip link turns ink with a yellow halo. `scroll-padding` keeps focused items clear of the sticky header and the mobile bar.
+- Motion: the H1 rises 10px once on load (transform only, opacity stays 1) and only under `prefers-reduced-motion: no-preference`. Hover lifts and photo zooms as above. No scroll reveals: `Reveal` is a plain wrapper and nothing is hidden at rest.
 
 ## 5. Components
 
-All in `src/components`. Pages are made only from these. If a page needs a new block, add it here first.
+All in `src/components`. Pages are made only from these.
 
-### Hero (`Hero.tsx`, inner pages: `PageHero.tsx`)
-Full-bleed shop photo, dark gradient. Order: Google rating pill, H1, "Used Tires from $[CENA]" line, Call + Directions, open-today line. No founding year. The price comes from `USED_TIRE_PRICE_FROM` in `src/lib/constants.ts` and shows `$[CENA]` (EN) or `$[PRECIO]` (ES) until set. Inner pages use `PageHero`: breadcrumb, label, H1, intro, optional CTAs on a dimmed photo.
+### Header (`Header.tsx`)
+Opaque paper bar, sticky. Logo: yellow "LP" disc + "Los Paisas" in display + "Tires Shop" in 12px tracked caps (one line from 640px). Nav links 15px Figtree from 1280px, ES/EN/PL toggle, Call pill from 768px. Below 1280px a hamburger opens the full list with Call + WhatsApp.
 
-### InfoStrip (`InfoStrip.tsx`)
-Yellow band under the hero: walk-ins welcome, Spanish, English, open 7 days. Black text on yellow. Two columns on mobile, one row from `md`.
+### Hero (`HeroSplit.tsx`, inner pages `PageHero.tsx` with `tone="dia"`)
+7 + 5 split. Left: H1 (copy unchanged, second line under the yellow marker), tagline, Call + WhatsApp, subtitle, open-today line with address and the Directions link, Google rating from `BUSINESS`. Right: the real storefront photo is the hero; the red sticker "Usadas desde $65" (`UsedPriceLine`, price from `USED_TIRE_PRICE_FROM`) sits inside the photo's bottom-left corner, upright, never past the frame or the screen. On a 390px phone H1 → tagline → Call → WhatsApp land above the fold.
 
-### ServiceCards (`ServiceCards.tsx`)
-New and Used as two large photo cards (New: yellow tag; Used: red tag with white text), then five service cards with a photo and a yellow top rule. Real photos only. Never a worn tire for Used. Layouts: `default`, `list`, `bento`, `index`.
+### PriceStrip (`PriceStrip.tsx`)
+Three price tags on white, flush to the container: real photo on top, tag (red Used / yellow New / outlined Alignment), display price, one line of copy, "View service →". Copy from `t.design.priceStrip` only.
+
+### Services (`Services.tsx` + `ServiceCards.tsx layout="list"`)
+"Tire services" heading, 3 × 2 grid of photo cards (one family: photo, h3, one line, link). Under the grid: "All services" secondary pill and the cheapest-tires link.
+
+### Steps (`Steps.tsx`)
+Yellow band, three outlined cards, each with a real photo, a red step number and an h3.
+
+### Gallery (`GalleryStrip.tsx` + `PhotoStrip tone="dia"`)
+Even 2 / 3-column grid of six 4:3 shop photos, no card chrome, then "More photos" pill. Frames in `GALLERY_STRIP` are not repeated elsewhere on home.
 
 ### Reviews (`Reviews.tsx`)
-Quotes from `src/lib/reviews.ts` only (6 EN on EN pages, 6 ES on ES pages). Stars in yellow, "Google review" in `brand-red-text`. No review schema. Layouts: `grid`, `featured`, `scroll`, `columns`.
+Rating and count from `BUSINESS` only. Featured layout: storefront photo (5 cols) beside the lead quote (7 cols), other quotes in a 3-column grid aligned to the top. Quotes only from `src/lib/reviews.ts`. No review schema.
+
+### About, Key facts, FAQ (`HomeIntro.tsx`, `KeyFacts.tsx`, `Faq.tsx`)
+Two columns on the container grid: text on the left at the 52ch measure, a real photo on the right (pole sign, office, patch repair). Key-fact cards all use `.card-price` with an `.h3-dia` title. FAQ uses `<details>` cards.
 
 ### CTA (`CtaBand.tsx`, `CtaButtons.tsx`)
-`CtaBand` closes every inner page: headline, phone, hours, address, Call + Directions + WhatsApp. `CtaButtons` is the shared button row (Call yellow fill, Directions outline, WhatsApp quiet).
+`CtaBand` closes inner pages: yellow band, headline, phone, hours, address, Call + WhatsApp + Directions. `CtaButtons tone="dia"` is the one shared button row.
 
 ### MobileBar (`MobileBar.tsx`)
-Fixed to the bottom under 768px: Call (yellow), Directions, WhatsApp. 56px tall, respects the iOS safe area. `body` gets bottom padding so it never covers content.
+Fixed under 768px: Call + WhatsApp, same pills as everywhere, opaque paper, safe-area aware. `body` has 100px bottom padding so it never covers content.
 
 ## 6. Content rules
 
-- NAP is exact: `1114 S Military Trl, West Palm Beach, FL 33415`, `(561) 429-4041`.
-- No founding year anywhere. Prices only as the `$[CENA]` placeholder until the owner supplies one.
-- Meta, JSON-LD and `reviews.ts` are not touched by design work.
-- Preview routes `/preview/a|b|c` are EN only, `noindex`, and not in the sitemap. They are for choosing a direction and can be deleted.
+- NAP is exact everywhere it appears: `Los Paisas Tires Shop`, `1114 S Military Trl, West Palm Beach, FL 33415`, `(561) 429-4041`, open every day 8 AM – 7 PM. Phone, WhatsApp and Maps links always from `BUSINESS`.
+- Prices: used from `$65` (`USED_TIRE_PRICE_FROM`), new Cosmo from $120 (R15–R18), free alignment with 4 new tires. No R19 prices. No InStock, AggregateRating or Review schema.
+- Marketing copy comes from `docs-szkic/copy.md` 1:1. No new claims, numbers or guarantees.
+- Photos only from `public/photos` through `src/lib/photos.ts` / `src/lib/gallery.ts`. No stock, no generated images.
+- Meta, JSON-LD, hreflang and `content/blog` are not touched by design work.
 
 ## 7. Checklist for a new page
 
-1. One H1, headings in order.
-2. Starts with `PageHero` (or `Hero` on home), ends with `CtaBand`, inside `BlogShell`.
-3. Phone CTA visible without scrolling on desktop (header) and mobile (MobileBar).
-4. Real photo with descriptive `alt`, or `alt=""` if purely decorative.
-5. No horizontal scroll at 360, 390, 768, 1024, 1440px.
-6. Small text passes the contrast table above.
+1. One H1, headings in order, every h3 is `.h3-dia`.
+2. Starts with `PageHero tone="dia"` (or `HeroSplit` on home), ends with `CtaBand`.
+3. Sections use `.dia-pad` + `.container-site`; text blocks stay at the 52ch measure.
+4. Buttons only `.pill-call`, `.pill-wa`, `.pill-ghost`. No size overrides.
+5. A real photo in every section that has cards, quotes or FAQ.
+6. No horizontal scroll at 360, 390, 768, 1024, 1440px; nothing hidden at rest; contrast per the table above.

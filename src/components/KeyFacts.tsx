@@ -2,6 +2,8 @@
 
 import { blogPath, pick } from "@/lib/routes";
 import Link from "next/link";
+import Image from "next/image";
+import { PHOTOS, asCard } from "@/lib/photos";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { BUSINESS } from "@/lib/constants";
 import { contactPath, locationPath } from "@/lib/routes";
@@ -14,10 +16,11 @@ export default function KeyFacts() {
   return (
     <section
       id="key-facts"
-      className="dia-pad bg-white text-dia-ink"
+      className="dia-pad bg-dia-paper text-dia-ink"
       aria-labelledby="key-facts-heading"
     >
-      <div className="container-site relative max-w-3xl">
+      <div className="container-site grid gap-10 lg:grid-cols-12">
+       <div className="lg:col-span-7">
         <h2
           id="key-facts-heading"
           className="h2-dia"
@@ -25,8 +28,8 @@ export default function KeyFacts() {
           {kf.title}
         </h2>
 
-        <div className="card-price mt-8 bg-dia-paper p-5 sm:p-6">
-          <h3 className="display text-[1.6rem]">
+        <div className="card-price mt-8 p-6">
+          <h3 className="h3-dia">
             {kf.aboutHeading}
           </h3>
           <p className="mt-3 leading-relaxed text-dia-ink">
@@ -34,13 +37,13 @@ export default function KeyFacts() {
           </p>
         </div>
 
-        <div className="mt-8 space-y-6">
+        <div className="mt-4 space-y-4">
           {kf.blocks.map((block) => (
             <article
               key={block.question}
-              className="border-l-4 border-dia-yellow pl-4"
+              className="card-price p-6"
             >
-              <h3 className="text-lg font-bold text-dia-ink">
+              <h3 className="h3-dia text-dia-ink">
                 {block.question}
               </h3>
               <p className="mt-2 leading-relaxed text-dia-ink-2">
@@ -50,9 +53,23 @@ export default function KeyFacts() {
           ))}
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+       </div>
+
+       {/* Aside: real office frame + services and NAP, aligned to the same grid */}
+       <div className="flex flex-col gap-6 lg:col-span-5">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-dia-ink">
+            <Image
+              src={asCard(PHOTOS.office).src}
+              alt={PHOTOS.office.alt[locale]}
+              fill
+              sizes="(max-width: 1024px) 92vw, 440px"
+              loading="lazy"
+              className="object-cover"
+            />
+          </div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
           <div>
-            <h3 className="display text-[1.4rem]">
+            <h3 className="h3-dia">
               {kf.servicesHeading}
             </h3>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-dia-ink marker:text-dia-ink">
@@ -62,7 +79,7 @@ export default function KeyFacts() {
             </ul>
           </div>
           <div>
-            <h3 className="display text-[1.4rem]">
+            <h3 className="h3-dia">
               {kf.napHeading}
             </h3>
             <ul className="mt-3 space-y-1.5 text-dia-ink">
@@ -81,10 +98,10 @@ export default function KeyFacts() {
         </div>
 
         <nav
-          className="mt-8 flex flex-wrap gap-x-3 gap-y-0"
+          className="flex flex-wrap items-center gap-x-6 gap-y-0"
           aria-label={kf.linksLabel}
         >
-          <span className="w-full text-sm font-bold text-dia-ink-2 sm:mr-1 sm:w-auto">
+          <span className="w-full font-bold text-dia-ink">
             {kf.linksLabel}
           </span>
           <a
@@ -93,36 +110,24 @@ export default function KeyFacts() {
           >
             {t.nav.services}
           </a>
-          <span className="self-center text-dia-ink-2" aria-hidden>
-            ·
-          </span>
           <a
             href={locationPath(locale)}
             className="link-dia inline-flex min-h-[44px] items-center"
           >
             {t.nav.location}
           </a>
-          <span className="self-center text-dia-ink-2" aria-hidden>
-            ·
-          </span>
           <a
             href={contactPath(locale)}
             className="link-dia inline-flex min-h-[44px] items-center"
           >
             {t.nav.contact}
           </a>
-          <span className="self-center text-dia-ink-2" aria-hidden>
-            ·
-          </span>
           <a
             href="#faq"
             className="link-dia inline-flex min-h-[44px] items-center"
           >
             {t.nav.faq}
           </a>
-          <span className="self-center text-dia-ink-2" aria-hidden>
-            ·
-          </span>
           <Link
             href={blogHref}
             className="link-dia inline-flex min-h-[44px] items-center"
@@ -130,6 +135,7 @@ export default function KeyFacts() {
             {t.nav.blog}
           </Link>
         </nav>
+       </div>
       </div>
     </section>
   );

@@ -27,7 +27,7 @@ export default function CtaBand() {
               · {t.location.hoursNap} · {BUSINESS.address}
             </p>
           </div>
-          <CtaButtons tone="dia" size="lg" className="lg:max-w-xl" />
+          <CtaButtons tone="dia" className="lg:max-w-xl" />
         </div>
       </Reveal>
     </section>

@@ -38,13 +38,12 @@ main[id] {
   }
 }
 
+/* Hero entrance: a short rise only. Opacity stays 1, so nothing is ever hidden. */
 @keyframes fade-up {
   from {
-    opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(10px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
@@ -58,8 +57,10 @@ main[id] {
   }
 }
 
-.fade-up {
-  animation: fade-up 0.7s ease-out both;
+@media (prefers-reduced-motion: no-preference) {
+  .fade-up {
+    animation: fade-up 0.5s ease-out both;
+  }
 }
 
 .hero-zoom {
@@ -108,8 +109,27 @@ main[id] {
 
 .skip-to-content:focus {
   top: 1rem;
-  outline: 2px solid #f4c20d;
-  outline-offset: 2px;
+  background: #111111;
+  color: #ffffff;
+  outline: 3px solid #111111;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #f4c20d;
+}
+
+/* Light "Taller de Día" chrome: ink focus ring (yellow on paper is 1.3:1) */
+.dia :focus-visible,
+header :focus-visible {
+  outline-color: #111111;
+}
+
+/* Keep focused controls clear of the sticky header and the mobile action bar */
+html {
+  scroll-padding-top: 5.5rem;
+}
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 6.5rem;
+  }
 }
 
 @layer utilities {
@@ -349,12 +369,26 @@ main[id] {
     line-height: 1.55;
     font-weight: 400;
   }
-
-  .dia-pad {
-    @apply px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24;
+  /* Readable measure and even wrapping everywhere in the light theme */
+  /* Figtree runs wide: 52ch is ~75 characters of real text */
+  :where(.dia, footer) :where(p, li, blockquote, dd, summary) {
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+  :where(.dia, header, footer) :where(h1, h2, h3) {
+    text-wrap: balance;
   }
 
-  /* Huge flat uppercase display */
+  /* One section rhythm on the 8px grid: 64 / 80 / 96px */
+  .dia-pad {
+    @apply px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24;
+  }
+  /* Same side gutters as .dia-pad, for blocks that set their own vertical padding */
+  .dia-gutter {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Display face: flat uppercase, only for headings and prices */
   .display {
     @apply font-display uppercase;
     font-weight: 400;
@@ -362,8 +396,15 @@ main[id] {
     line-height: 0.95;
   }
 
+  /* Heading ramp: h1 hero 44 -> 76px, h2 36 -> 52px, h3 one size (24 -> 28px) */
+  .h1-dia {
+    @apply display text-[2.75rem] sm:text-[3.5rem] lg:text-[4.5rem] xl:text-[4.75rem];
+  }
   .h2-dia {
     @apply display text-[2.25rem] sm:text-[2.75rem] lg:text-[3.25rem];
+  }
+  .h3-dia {
+    @apply display text-[1.5rem] leading-[1.05] sm:text-[1.75rem];
   }
 
   /* Yellow marker behind a word or line; text stays ink */
@@ -375,7 +416,8 @@ main[id] {
     padding: 0 0.12em;
   }
 
-  /* Pill buttons: one look per action */
+  /* Pill buttons: one shape, one height (52px), one label size. One look per action:
+     call = ink, WhatsApp = green, everything secondary = white with an ink outline. */
   .pill {
     @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 text-base font-bold transition duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-ink focus-visible:ring-offset-2 focus-visible:ring-offset-dia-paper active:scale-[0.98];
   }
@@ -401,7 +443,6 @@ main[id] {
   /* Red round price sticker */
   .sticker {
     @apply inline-flex aspect-square flex-col items-center justify-center rounded-full bg-dia-red text-center text-white;
-    transform: rotate(-7deg);
   }
 
   .link-dia {

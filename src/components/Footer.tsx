@@ -24,8 +24,8 @@ export default function Footer() {
     "inline-flex items-center justify-center min-h-[48px] min-w-[48px] rounded-full border border-white/25 p-3 text-white transition hover:bg-dia-yellow hover:text-dia-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-dia-night";
 
   return (
-    <footer className="border-t-4 border-dia-yellow bg-dia-night text-white">
-      <div className="container-site px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <footer className="dia-gutter border-t-4 border-dia-yellow bg-dia-night text-white">
+      <div className="container-site py-16 sm:py-20">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="display text-[2.25rem] text-white sm:text-[2.75rem]">

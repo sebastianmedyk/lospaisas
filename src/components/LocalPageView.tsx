@@ -90,7 +90,7 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
             key={section.heading}
             className={`dia-pad ${sectionIndex % 2 === 0 ? "bg-white" : "bg-dia-paper"} text-dia-ink`}
           >
-            <div className="container-site max-w-3xl">
+            <div className="container-site [&>*]:max-w-3xl">
               <SectionHeading tone="dia" title={section.heading} />
               <div className="dia-prose mt-5 space-y-4 text-[1.0625rem] leading-relaxed">
                 {section.paragraphs.map((paragraph, index) => (
@@ -98,7 +98,7 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
                 ))}
               </div>
               {section.bullets && section.bullets.length > 0 ? (
-                <ul className="card-price mt-6 space-y-3 p-5 sm:p-6">
+                <ul className="card-price mt-6 space-y-3 p-6">
                   {section.bullets.map((item) => (
                     <li key={item} className="flex gap-3 text-[1.0625rem] leading-relaxed">
                       <span className="mt-1.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-dia-yellow text-xs font-bold text-dia-ink" aria-hidden>
@@ -129,12 +129,12 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
         ))}
 
         <section className="dia-pad bg-white text-dia-ink" aria-labelledby="page-faq">
-          <div className="container-site max-w-3xl">
+          <div className="container-site [&>*]:max-w-3xl">
             <SectionHeading tone="dia" id="page-faq" title={page.faqHeading} />
             <div className="mt-8 space-y-3">
               {page.faqs.map((faq) => (
-                <div key={faq.question} className="card-dia bg-dia-paper p-5 sm:p-6">
-                  <h3 className="display text-[1.6rem] leading-tight">{faq.question}</h3>
+                <div key={faq.question} className="card-dia bg-dia-paper p-6">
+                  <h3 className="h3-dia">{faq.question}</h3>
                   <p className="mt-3 leading-relaxed">{faq.answer}</p>
                 </div>
               ))}
@@ -145,7 +145,7 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
         <Reviews locale={page.locale} />
 
         <section className="dia-pad bg-white text-dia-ink" aria-labelledby="page-more">
-          <div className="container-site max-w-3xl">
+          <div className="container-site [&>*]:max-w-3xl">
             <SectionHeading tone="dia" id="page-more" title={page.moreHeading} />
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {page.links.map((link) => (
@@ -170,8 +170,8 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
 function NapCard({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   return (
-    <address className="card-price mt-6 not-italic text-dia-ink p-5 sm:p-6">
-      <p className="display text-[1.6rem]">{BUSINESS.name}</p>
+    <address className="card-price mt-6 not-italic text-dia-ink p-6">
+      <p className="h3-dia">{BUSINESS.name}</p>
       <p className="mt-3">{BUSINESS.address}</p>
       <p className="mt-2">
         <a href={BUSINESS.phoneTel} className="link-dia inline-flex min-h-[44px] items-center">

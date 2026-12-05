@@ -195,14 +195,15 @@ export function galleryPhoto(basePrefix: string): Photo | undefined {
   return item ? { src: galleryFile(item), width: item.width, height: item.height, alt: item.alt } : undefined;
 }
 
-/** Frames for the homepage gallery strip ("Taller de Día" sketch): storefront, team, bay, used tires, alignment, mounting. */
+/** Frames for the homepage gallery strip ("Taller de Día" sketch). None of them is used elsewhere on home
+ * (hero, price tags, services, steps, reviews, about, FAQ each have their own real frame). */
 export const GALLERY_STRIP: GalleryItem[] = [
-  "tire-shop-storefront-military-trail",
-  "team-member-new-tires-rack",
   "tire-installation-service-bay",
-  "used-tires-stacked-inside-shop",
-  "wheel-alignment-rack-bay",
-  "tire-mounting-machine-closeup",
+  "new-tires-rack-and-tire-changer",
+  "lug-nut-removal-tire-change",
+  "new-all-terrain-tires-rack",
+  "tire-leak-test-tank",
+  "used-all-terrain-tires-yard",
 ]
   .map((prefix) => GALLERY_ITEMS.find((g) => g.base.startsWith(prefix)))
   .filter((g): g is GalleryItem => Boolean(g));

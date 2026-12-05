@@ -32,11 +32,11 @@ export default function Header({ liveLocales }: { liveLocales?: Locale[] } = {})
     "focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-ink focus-visible:ring-offset-2 focus-visible:ring-offset-dia-paper";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-dia-ink/10 bg-dia-paper/95 text-dia-ink backdrop-blur-md">
+    <header className="dia-gutter sticky top-0 z-50 border-b border-dia-ink/10 bg-dia-paper text-dia-ink">
       <a href="#main-content" className="skip-to-content">
         {t.a11y.skipToContent}
       </a>
-      <div className="container-site flex items-center justify-between gap-2 px-4 py-2.5 sm:gap-4 sm:px-6 lg:px-8">
+      <div className="container-site flex items-center justify-between gap-2 py-2 sm:gap-4 xl:gap-8">
         <Link
           href={homePath(locale)}
           className={`flex min-h-[44px] min-w-0 items-center gap-2.5 rounded-lg ${focusRing}`}
@@ -44,20 +44,20 @@ export default function Header({ liveLocales }: { liveLocales?: Locale[] } = {})
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-dia-yellow font-display text-base text-dia-ink">
             LP
           </span>
-          <span className="display text-[1.35rem] leading-none sm:text-2xl">
-            Los Paisas
-            <span className="mt-0.5 block font-sans text-[0.62rem] font-bold uppercase tracking-[0.2em] text-dia-ink-2">
+          <span className="flex flex-col leading-none">
+            <span className="display whitespace-nowrap text-[1.35rem] sm:text-2xl">Los Paisas</span>
+            <span className="mt-1 whitespace-nowrap font-sans text-xs font-bold uppercase tracking-[0.14em] text-dia-ink-2">
               Tires Shop
             </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 xl:flex" aria-label={t.a11y.primaryNav}>
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label={t.a11y.primaryNav}>
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`inline-flex min-h-[44px] items-center rounded-full px-3.5 text-[0.95rem] font-semibold text-dia-ink transition hover:bg-dia-yellow ${focusRing}`}
+              className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-2.5 text-[0.9375rem] font-semibold text-dia-ink transition hover:bg-dia-yellow ${focusRing}`}
             >
               {link.label}
             </Link>
@@ -67,7 +67,7 @@ export default function Header({ liveLocales }: { liveLocales?: Locale[] } = {})
         <div className="flex shrink-0 items-center gap-2">
           <LanguageToggle liveLocales={liveLocales} />
           {/* Desktop only: mobile uses the sticky MobileBar */}
-          <a href={BUSINESS.phoneTel} className="pill-call hidden min-h-[44px] px-5 text-sm md:inline-flex">
+          <a href={BUSINESS.phoneTel} className="pill-call hidden md:inline-flex">
             <PhoneIcon className="h-4 w-4" />
             {t.nav.call}
           </a>
@@ -90,7 +90,7 @@ export default function Header({ liveLocales }: { liveLocales?: Locale[] } = {})
       </div>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-dia-ink/10 bg-dia-paper px-4 pb-5 pt-3 xl:hidden">
+        <div id="mobile-nav" className="container-site border-t border-dia-ink/10 bg-dia-paper pb-5 pt-3 xl:hidden">
           <nav className="flex flex-col" aria-label={t.a11y.mobileNav}>
             {links.map((link) => (
               <Link

@@ -72,12 +72,12 @@ export default function ServiceCards({
           : null;
     return (
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {[1, 0, 3, 2, 4, 6].map((index, i) => {
+        {[1, 0, 3, 2, 4, 6].map((index) => {
           const tag = diaTag(index);
           const photo = DIA_PHOTO[index] ?? PHOTO_BY_INDEX[index];
           return (
-            <li key={index}>
-              <Reveal delay={i * 50} className="h-full">
+            <li key={index} className="max-w-none">
+              <Reveal className="h-full">
                 <Link
                   href={serviceHref(locale, index)}
                   className="card-dia group flex h-full flex-col overflow-hidden transition hover:border-dia-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-ink focus-visible:ring-offset-2"
@@ -89,7 +89,7 @@ export default function ServiceCards({
                       fill
                       sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 360px"
                       loading="lazy"
-                      className="object-cover transition duration-500 group-hover:scale-105"
+                      className="object-cover transition duration-500 group-hover:scale-[1.03]"
                     />
                     {tag ? (
                       <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-sm font-bold uppercase tracking-wide ${tag.cls}`}>
@@ -97,8 +97,8 @@ export default function ServiceCards({
                       </span>
                     ) : null}
                   </span>
-                  <span className="flex flex-1 flex-col p-5">
-                    <Heading className="display text-[1.75rem] text-dia-ink">{items[index].title}</Heading>
+                  <span className="flex flex-1 flex-col p-6">
+                    <Heading className="h3-dia text-dia-ink">{items[index].title}</Heading>
                     <span className="mt-2 flex-1 text-[1.0625rem] leading-relaxed text-dia-ink-2">{items[index].description}</span>
                     <span className="mt-4 text-sm font-bold uppercase tracking-wide text-dia-ink" aria-hidden>
                       {t.services.view} →
