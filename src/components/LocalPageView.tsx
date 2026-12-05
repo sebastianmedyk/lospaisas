@@ -10,7 +10,7 @@ import type { LocalPage } from "@/lib/local-pages";
 import { breadcrumbJsonLd, faqPageJsonLd, newTireOffersJsonLd, pageServiceJsonLd } from "@/lib/seo";
 import NewTireCatalog from "@/components/NewTireCatalog";
 import { NEW_TIRES_EN_PATH } from "@/lib/new-tire-catalog";
-import { homePath, servicesPath } from "@/lib/routes";
+import { galleryPath, homePath, pick, servicesPath } from "@/lib/routes";
 import type { Locale } from "@/lib/i18n";
 import { absoluteUrl } from "@/lib/site";
 import PhotoStrip from "@/components/PhotoStrip";
@@ -71,6 +71,18 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
               <PhotoStrip photos={SERVICE_PHOTOS[page.paths.en]} locale={page.locale} />
             </div>
           </section>
+        ) : null}
+
+        {page.kind === "service" ? (
+          <p className="container-site max-w-3xl border-b border-white/15 py-4 text-sm font-semibold">
+            <Link href={galleryPath(page.locale)} className="inline-flex min-h-[44px] items-center text-brand-gold underline-offset-4 hover:underline">
+              {pick(page.locale, {
+                es: "Ver más fotos del taller →",
+                en: "See more photos of the shop →",
+                pl: "Zobacz więcej zdjęć warsztatu →",
+              })}
+            </Link>
+          </p>
         ) : null}
 
         {page.sections.map((section, sectionIndex) => (

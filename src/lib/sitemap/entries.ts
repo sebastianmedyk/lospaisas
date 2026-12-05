@@ -1,10 +1,14 @@
 import { getAllPosts, postModifiedDate } from "@/lib/blog";
 import { getAllLocalPages } from "@/lib/local-pages";
-import { blogPath, homePath, languageAlternates, LOCALES, PAGE_GROUPS, privacyPath, servicesPath, type Locale } from "@/lib/routes";
+import { GALLERY_ITEMS, galleryFile } from "@/lib/gallery";
+import { blogPath, galleryPath, homePath, languageAlternates, LOCALES, PAGE_GROUPS, privacyPath, servicesPath, type Locale } from "@/lib/routes";
 import { SITE_URL } from "@/lib/site";
 
 /** Last content change of home / hub / location / contact pages. Bump when they change. */
 const SITE_PAGES_UPDATED = "2026-11-19";
+
+/** Gallery published 2026-12-05; bump when photos change. */
+const GALLERY_UPDATED = "2026-12-05";
 
 const abs = (path: string) => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
 
@@ -18,6 +22,8 @@ export interface SitemapEntry {
   priority: number;
   section: SitemapSection;
   languages: Record<string, string>;
+  /** Absolute image URLs for the Google image sitemap extension (gallery pages). */
+  images?: string[];
 }
 
 function sectionFor(esPath: string): SitemapSection {
@@ -43,6 +49,7 @@ export function sitemapEntries(): SitemapEntry[] {
     if (page?.updated) return new Date(page.updated);
     // Privacy policy published 2026-11-29.
     if (path === privacyPath(locale)) return new Date("2026-11-29");
+    if (path === galleryPath(locale)) return new Date(GALLERY_UPDATED);
     // Home, hubs, location and contact: date of their last real content change.
     return new Date(SITE_PAGES_UPDATED);
   };
@@ -78,6 +85,7 @@ export function sitemapEntries(): SitemapEntry[] {
         priority: priority(group),
         section: sectionFor(group.es),
         languages,
+        ...(group.es === galleryPath("es") ? { images: GALLERY_ITEMS.map((i) => abs(galleryFile(i))) } : {}),
       };
     });
   });

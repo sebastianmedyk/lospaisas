@@ -52,10 +52,11 @@ export function sitemapSectionResponse(section: SitemapSection): Response {
         ...Object.entries(e.languages).map(
           ([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${esc(href)}" />`,
         ),
+        ...(e.images ?? []).map((src) => `    <image:image>\n      <image:loc>${esc(src)}</image:loc>\n    </image:image>`),
         "  </url>",
       ].join("\n"),
     );
   return xmlResponse(
-    `${HEAD}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${items.join("\n")}\n</urlset>\n`,
+    `${HEAD}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${items.join("\n")}\n</urlset>\n`,
   );
 }

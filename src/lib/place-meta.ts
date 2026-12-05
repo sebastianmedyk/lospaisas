@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n";
-import { catalogPath, contactPath, languageAlternates, LOCALES, locationPath, OG_LOCALE } from "@/lib/routes";
+import { catalogPath, contactPath, galleryPath, languageAlternates, LOCALES, locationPath, OG_LOCALE } from "@/lib/routes";
+import { GALLERY_OG } from "@/lib/gallery";
 import { absoluteUrl } from "@/lib/site";
 
 const OG = {
@@ -125,6 +126,53 @@ export function placeMetadata(kind: "location" | "contact", locale: Locale): Met
       title: copy.title,
       description: copy.description,
       images: [OG.url],
+    },
+  };
+}
+
+const GALLERY_META = {
+  en: {
+    title: "Photo Gallery – Los Paisas Tires Shop, West Palm Beach",
+    description:
+      "Real photos of Los Paisas Tires Shop at 1114 S Military Trl, West Palm Beach: storefront, shop, wheel balancing, tire repair and installation. Used tires from $65 with mounting and balancing.",
+    ogAlt: "Storefront of Los Paisas Tires Shop on S Military Trl, West Palm Beach",
+  },
+  es: {
+    title: "Galería de fotos – Los Paisas Tires Shop, West Palm Beach",
+    description:
+      "Fotos reales de Los Paisas Tires Shop en 1114 S Military Trl, West Palm Beach: fachada, taller, balanceo, reparación e instalación de llantas. Llantas usadas desde $65 con montaje y balanceo.",
+    ogAlt: "Fachada de Los Paisas Tires Shop en S Military Trl, West Palm Beach",
+  },
+  pl: {
+    title: "Galeria zdjęć – Los Paisas Tires Shop, West Palm Beach",
+    description:
+      "Prawdziwe zdjęcia Los Paisas Tires Shop przy 1114 S Military Trl w West Palm Beach: fasada, warsztat, wyważanie, naprawa i montaż opon. Opony używane od $65 z montażem i wyważaniem.",
+    ogAlt: "Fasada Los Paisas Tires Shop przy S Military Trl, West Palm Beach",
+  },
+} as const;
+
+export function galleryMetadata(locale: Locale): Metadata {
+  const copy = GALLERY_META[locale];
+  const path = galleryPath(locale);
+  const languages = languageAlternates({ es: galleryPath("es"), en: galleryPath("en"), pl: galleryPath("pl") });
+  return {
+    title: { absolute: copy.title },
+    description: copy.description,
+    alternates: { canonical: path, languages },
+    openGraph: {
+      title: copy.title,
+      description: copy.description,
+      url: absoluteUrl(path),
+      locale: OG_LOCALE[locale],
+      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+      siteName: "Los Paisas Tires Shop",
+      images: [{ ...GALLERY_OG, alt: copy.ogAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: copy.title,
+      description: copy.description,
+      images: [GALLERY_OG.url],
     },
   };
 }

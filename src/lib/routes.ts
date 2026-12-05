@@ -39,6 +39,8 @@ const LOCATION_SEGMENT: LocalePaths = { es: "ubicacion", en: "location", pl: "lo
 const CONTACT_SEGMENT: LocalePaths = { es: "contacto", en: "contact", pl: "kontakt" };
 const PRIVACY_SEGMENT: LocalePaths = { es: "politica-de-privacidad", en: "privacy-policy", pl: "polityka-prywatnosci" };
 const CATALOG_SEGMENT: LocalePaths = { es: "catalogo", en: "catalog", pl: "katalog" };
+/** Real shop photo gallery (2026-12-05). */
+const GALLERY_SEGMENT: LocalePaths = { es: "galeria", en: "gallery", pl: "galeria" };
 /** Cheap / cheapest tires price hub (2026-11-19). */
 const CHEAP_HUB_SEGMENT: LocalePaths = { es: "llantas-baratas-west-palm-beach", en: "cheap-tires-west-palm-beach", pl: "tanie-opony-west-palm-beach" };
 
@@ -97,6 +99,7 @@ export const locationPath = (l: Locale) => `${prefix(l)}/${LOCATION_SEGMENT[l]}`
 export const contactPath = (l: Locale) => `${prefix(l)}/${CONTACT_SEGMENT[l]}`;
 export const privacyPath = (l: Locale) => `${prefix(l)}/${PRIVACY_SEGMENT[l]}`;
 export const catalogPath = (l: Locale) => `${prefix(l)}/${CATALOG_SEGMENT[l]}`;
+export const galleryPath = (l: Locale) => `${prefix(l)}/${GALLERY_SEGMENT[l]}`;
 export const cheapHubPath = (l: Locale) => `${prefix(l)}/${CHEAP_HUB_SEGMENT[l]}`;
 export const blogPath = (l: Locale, slug?: string) => `${prefix(l)}/blog${slug ? `/${slug}` : ""}`;
 
@@ -109,6 +112,7 @@ export const PAGE_GROUPS: LocalePaths[] = [
   ...SERVICE_SLUGS.map((_, i) => all((l) => serviceHref(l, i))),
   ...MOBILE_CITIES.map((c) => all((l) => cityHref(l, c))),
   all(catalogPath),
+  all(galleryPath),
   all(cheapHubPath),
   all(locationPath),
   all(contactPath),

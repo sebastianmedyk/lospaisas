@@ -5,6 +5,7 @@ import ServicesListing from "@/components/ServicesListing";
 import LocalPageView from "@/components/LocalPageView";
 import PlacePage from "@/components/PlacePage";
 import CatalogPage from "@/components/CatalogPage";
+import GalleryPage from "@/components/GalleryPage";
 import CheapTiresHub from "@/components/CheapTiresHub";
 import PrivacyPolicy from "@/components/PrivacyPolicy";
 import BlogListing from "@/components/BlogListing";
@@ -12,7 +13,7 @@ import BlogArticle from "@/components/BlogArticle";
 import RootDocument from "@/components/RootDocument";
 import { getAllPosts, getPost, getPostSlugs } from "@/lib/blog";
 import { getLocalPage, localPageMetadata, localParams } from "@/lib/local-pages";
-import { catalogMetadata, placeMetadata } from "@/lib/place-meta";
+import { catalogMetadata, galleryMetadata, placeMetadata } from "@/lib/place-meta";
 import { baseMetadata, cheapHubMetadata, blogIndexMetadata, blogPostMetadata, homeMetadata, privacyMetadata, servicesIndexMetadata } from "@/lib/page-meta";
 import { servicesPath, type Locale } from "@/lib/routes";
 
@@ -89,6 +90,10 @@ export function placeRoute(locale: Locale, kind: "location" | "contact") {
 
 export function catalogRoute(locale: Locale) {
   return { metadata: catalogMetadata(locale), Page: () => <CatalogPage locale={locale} /> };
+}
+
+export function galleryRoute(locale: Locale) {
+  return { metadata: galleryMetadata(locale), Page: () => <GalleryPage locale={locale} /> };
 }
 
 export function blogIndexRoute(locale: Locale) {
