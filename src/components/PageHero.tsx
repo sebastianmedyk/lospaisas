@@ -41,6 +41,8 @@ export default function PageHero({
           src={asCard(PHOTOS.storefront).src}
           alt={PHOTOS.storefront.alt[locale]}
           fill
+          priority
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-[60%_center] opacity-25"
         />

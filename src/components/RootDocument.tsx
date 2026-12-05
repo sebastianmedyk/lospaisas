@@ -9,10 +9,12 @@ import "@/app/globals.css";
 const bodyFont = DM_Sans({
   subsets: ["latin", "latin-ext"],
   // Only weights used in UI (body 300, text 400/600/700/800). Dropping unused 500 cuts a render-blocking font file.
+  // Do not preload every weight: six woff2 preloads were competing with the LCP image.
+  // display: swap still loads them as soon as CSS needs them.
   weight: ["300", "400", "600", "700", "800"],
   variable: "--font-body",
   display: "swap",
-  preload: true,
+  preload: false,
   adjustFontFallback: true,
   fallback: ["system-ui", "Segoe UI", "Roboto", "sans-serif"],
 });

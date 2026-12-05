@@ -39,6 +39,7 @@ export default function HeroSplit() {
               alt={HERO_LITE.exterior.alt[locale]}
               fill
               priority
+              fetchPriority="high"
               sizes="(max-width: 768px) 90vw, 40vw"
               className="object-cover object-center"
             />
