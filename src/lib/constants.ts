@@ -1,3 +1,5 @@
+import reviewsData from "@/data/reviews.json";
+
 export const BUSINESS = {
   name: "Los Paisas Tires Shop",
   /** Exact street form shown in the GBP / Google Maps address field (checked 2026-10-14) */
@@ -50,10 +52,16 @@ export const BUSINESS = {
     latitude: 26.6607391,
     longitude: -80.1121155,
   },
-  /** As shown on Google Maps 2026-12-04; update by hand, never in schema */
-  ratingValue: "4.4",
-  reviewCount: "303",
-} as const;
+  /**
+   * Google rating + count. Single source of truth: src/data/reviews.json,
+   * refreshed from the Google Business Profile API by scripts/update-reviews.py.
+   * Never edit the numbers anywhere else; never use them in schema markup.
+   */
+  ratingValue: reviewsData.ratingValue,
+  /** Same rating with a decimal comma (PL copy) */
+  ratingValuePl: reviewsData.ratingValue.replace(".", ","),
+  reviewCount: String(reviewsData.reviewCount),
+};
 
 /** Real shop photos, used first in the TireShop schema `image`. */
 export const SHOP_PHOTOS: string[] = [

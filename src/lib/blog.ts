@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { marked } from "marked";
 
 import type { Locale } from "@/lib/routes";
+import { BUSINESS } from "@/lib/constants";
 
 export type BlogLocale = Locale;
 
@@ -97,7 +98,12 @@ function isLocale(value: unknown): value is BlogLocale {
 
 function parsePost(filePath: string): BlogPost | null {
   const raw = fs.readFileSync(filePath, "utf8");
-  const { data, content } = matter(raw);
+  const { data, content: rawContent } = matter(raw);
+  // Review stats live in src/data/reviews.json; posts use {{rating}}, {{ratingPl}}, {{reviewCount}}.
+  const content = rawContent
+    .replaceAll("{{ratingPl}}", BUSINESS.ratingValuePl)
+    .replaceAll("{{rating}}", BUSINESS.ratingValue)
+    .replaceAll("{{reviewCount}}", BUSINESS.reviewCount);
 
   const title = typeof data.title === "string" ? data.title : "";
   const description =

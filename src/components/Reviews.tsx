@@ -62,10 +62,26 @@ export default function Reviews({ locale, layout = "grid" }: { locale: Locale; l
         >
           <p className="mt-4 max-w-2xl text-white/70">
             {pick(locale, {
-              es: `${BUSINESS.ratingValue} estrellas en Google, ${BUSINESS.reviewCount} reseñas. Algunas opiniones de nuestros clientes:`,
-              en: `${BUSINESS.ratingValue} stars on Google from ${BUSINESS.reviewCount} reviews. A few things customers wrote:`,
-              pl: `${BUSINESS.ratingValue.replace(".", ",")} gwiazdki w Google na podstawie ${BUSINESS.reviewCount} opinii. Kilka z nich:`,
+              es: "Algunas opiniones de nuestros clientes en Google:",
+              en: "A few things customers wrote on Google:",
+              pl: "Kilka opinii naszych klientów z Google:",
             })}
+          </p>
+          <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="headline text-5xl font-bold leading-none text-white">
+              {locale === "pl" ? BUSINESS.ratingValuePl : BUSINESS.ratingValue}
+            </span>
+            <span className="text-xl leading-none tracking-[0.15em] text-brand-gold" aria-hidden>
+              {"★".repeat(Math.round(Number(BUSINESS.ratingValue)))}
+              <span className="text-white/20">{"★".repeat(5 - Math.round(Number(BUSINESS.ratingValue)))}</span>
+            </span>
+            <span className="text-sm font-semibold text-white/70">
+              {pick(locale, {
+                es: `${BUSINESS.reviewCount} reseñas en Google`,
+                en: `${BUSINESS.reviewCount} Google reviews`,
+                pl: `${BUSINESS.reviewCount} opinii w Google`,
+              })}
+            </span>
           </p>
           {locale === "pl" ? (
             <p className="mt-2 text-sm font-semibold text-white/60">Opinie klientów z Google (oryginalny język)</p>
@@ -135,7 +151,7 @@ export default function Reviews({ locale, layout = "grid" }: { locale: Locale; l
             rel="noopener noreferrer"
             className="btn-gold min-h-[48px] w-full sm:w-auto"
           >
-            {pick(locale, { es: "Déjanos tu opinión", en: "Leave a review", pl: "Zostaw opinię" })}
+            {pick(locale, { es: "Déjenos su reseña en Google", en: "Leave us a Google review", pl: "Zostaw opinię w Google" })}
           </a>
           <a
             href={BUSINESS.reviewsListUrl}
@@ -143,7 +159,7 @@ export default function Reviews({ locale, layout = "grid" }: { locale: Locale; l
             rel="noopener noreferrer"
             className="btn-outline min-h-[48px] w-full sm:w-auto"
           >
-            {pick(locale, { es: `Ver reseñas en Google (${BUSINESS.ratingValue} ★, ${BUSINESS.reviewCount})`, en: `See Google reviews (${BUSINESS.ratingValue} ★, ${BUSINESS.reviewCount})`, pl: `Zobacz opinie w Google (${BUSINESS.ratingValue.replace(".", ",")} ★, ${BUSINESS.reviewCount})` })}
+            {pick(locale, { es: `Ver reseñas en Google (${BUSINESS.ratingValue} ★, ${BUSINESS.reviewCount})`, en: `See Google reviews (${BUSINESS.ratingValue} ★, ${BUSINESS.reviewCount})`, pl: `Zobacz opinie w Google (${BUSINESS.ratingValuePl} ★, ${BUSINESS.reviewCount})` })}
           </a>
         </div>
       </div>

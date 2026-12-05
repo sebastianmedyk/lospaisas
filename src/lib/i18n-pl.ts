@@ -1,3 +1,4 @@
+import { BUSINESS } from "@/lib/constants";
 import type { DictionaryShape } from "@/lib/i18n";
 
 /** Polish UI dictionary. NAP (name, address, phone, hours) stays in US format. */
@@ -142,7 +143,7 @@ export const pl: DictionaryShape = {
     title: "O Los Paisas Tires Shop",
     aboutHeading: "Kim jesteśmy",
     about:
-      "Los Paisas Tires Shop to warsztat zajmujący się wyłącznie oponami, pod adresem 1114 S Military Trl, West Palm Beach, FL 33415. Telefon: (561) 429-4041. Otwarte codziennie, także w niedzielę, 8:00 AM–7:00 PM. Usługi: nowe i używane opony (nowe opony Cosmo od $120; montaż, wyważanie i geometria w cenie katalogowej Cosmo), geometria, wyważanie bez ukrytych opłat, naprawa i wulkanizacja, montaż opon klienta oraz dojazd w Palm Beach County. Czasy są orientacyjne i zależą od ruchu w warsztacie (komplet z geometrią ok. 2 godzin; łatka 15–20 minut; wyważanie 15–20 minut; geometria ok. 1 godziny). Finansowanie przez Snap — wypełniasz formularz online, decyzja kredytowa ok. 15 minut. Przyjmujemy gotówkę, kartę kredytową, debetową i NFC. Bez ukrytych opłat. Darmowa geometria przy zakupie 4 nowych opon. Nowe opony Cosmo; rozmiary, których nie mamy, możemy zamówić. Bez umawiania. Dostępne pompowanie powietrza i czyszczenie felg. Ocena w Google: 4,4 gwiazdki na podstawie 303 opinii. Zespół mówi po angielsku i hiszpańsku.",
+      `Los Paisas Tires Shop to warsztat zajmujący się wyłącznie oponami, pod adresem 1114 S Military Trl, West Palm Beach, FL 33415. Telefon: (561) 429-4041. Otwarte codziennie, także w niedzielę, 8:00 AM–7:00 PM. Usługi: nowe i używane opony (nowe opony Cosmo od $120; montaż, wyważanie i geometria w cenie katalogowej Cosmo), geometria, wyważanie bez ukrytych opłat, naprawa i wulkanizacja, montaż opon klienta oraz dojazd w Palm Beach County. Czasy są orientacyjne i zależą od ruchu w warsztacie (komplet z geometrią ok. 2 godzin; łatka 15–20 minut; wyważanie 15–20 minut; geometria ok. 1 godziny). Finansowanie przez Snap — wypełniasz formularz online, decyzja kredytowa ok. 15 minut. Przyjmujemy gotówkę, kartę kredytową, debetową i NFC. Bez ukrytych opłat. Darmowa geometria przy zakupie 4 nowych opon. Nowe opony Cosmo; rozmiary, których nie mamy, możemy zamówić. Bez umawiania. Dostępne pompowanie powietrza i czyszczenie felg. Ocena w Google: ${BUSINESS.ratingValuePl} gwiazdki na podstawie ${BUSINESS.reviewCount} opinii. Zespół mówi po angielsku i hiszpańsku.`,
     blocks: [
       {
         question: "Czy w West Palm Beach jest serwis opon otwarty w niedzielę?",
@@ -236,7 +237,7 @@ export const pl: DictionaryShape = {
       {
         question: "Jaką ocenę ma Los Paisas Tires Shop w Google?",
         answer:
-          "Los Paisas Tires Shop w West Palm Beach ma ocenę 4,4 gwiazdki w Google na podstawie 303 opinii. Adres: 1114 S Military Trl; telefon: (561) 429-4041.",
+          `Los Paisas Tires Shop w West Palm Beach ma ocenę ${BUSINESS.ratingValuePl} gwiazdki w Google na podstawie ${BUSINESS.reviewCount} opinii. Adres: 1114 S Military Trl; telefon: (561) 429-4041.`,
       },
       {
         question: "Jak dojechać do warsztatu przy S Military Trl?",
