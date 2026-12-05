@@ -16,6 +16,19 @@ const config: Config = {
           /** Lighter red for small text on black (6.35:1). Brand red fails AA below 24px. */
           "red-text": "#FF5A5A",
         },
+        /* "Taller de Día" (szkic 1): light paper theme, see docs-szkic/brand.md */
+        dia: {
+          paper: "#F6F1E6",
+          card: "#FFFFFF",
+          ink: "#111111",
+          "ink-2": "#4A4A4A",
+          yellow: "#F4C20D",
+          red: "#E01E1E",
+          "red-text": "#B3120F",
+          night: "#0D0D0D",
+          /* #1FA855 is 3.09:1 and #168A44 4.42:1 with white; #157F3F passes at 5.07:1 */
+          wa: "#157F3F",
+        },
       },
       /* Type scale, ratio 1.25 from 16px (see DESIGN.md) */
       fontSize: {
@@ -27,6 +40,9 @@ const config: Config = {
         s5: ["3.0518rem", { lineHeight: "1" }],
         s6: ["3.8147rem", { lineHeight: "0.95" }],
         s7: ["4.7684rem", { lineHeight: "0.9" }],
+      },
+      borderRadius: {
+        card: "18px",
       },
       fontFamily: {
         sans: ["var(--font-body)", "system-ui", "sans-serif"],

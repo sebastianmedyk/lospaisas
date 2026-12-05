@@ -1,4 +1,4 @@
-import { BUSINESS } from "@/lib/constants";
+import { BUSINESS, USED_TIRE_PRICE_FROM } from "@/lib/constants";
 import type { Locale } from "@/lib/routes";
 export type { Locale };
 import { pl } from "@/lib/i18n-pl";
@@ -35,13 +35,29 @@ export const translations = {
       whatsapp: "WhatsApp",
       home: "Home",
     },
+    /* "Taller de Día" sketch copy: docs-szkic/copy.md, pasted 1:1. Used price comes from USED_TIRE_PRICE_FROM. */
+    design: {
+      priceStrip: [
+        { label: "Used", from: "from", price: `$${USED_TIRE_PRICE_FROM}`, text: "Mounting and balancing included. We inspect every tire before mounting it." },
+        { label: "New Cosmo", from: "from", price: "$120", text: "Catalog sizes R15–R18, with mounting and balancing. If we don't have your size, we order it." },
+        { label: "Alignment", from: "", price: "Free", text: "Buy 4 new tires and the alignment is on us." },
+      ],
+      steps: {
+        title: "How it works",
+        items: [
+          { title: "Walk in, no appointment", text: "We're at 1114 S Military Trl, open 8 to 7 every day." },
+          { title: "Tell us your size", text: "We explain the work and the price before we start." },
+          { title: "Mounted and balanced", text: "Your tire leaves mounted and balanced, no hidden fees." },
+        ],
+      },
+    },
     hero: {
       badge: "Open now · S Military Trl",
       titleLine1: "Tire Shop in West Palm Beach",
       titleLine2: "New & Used Tires, 7 Days a Week",
-      tagline: "Same-day tire work. Honest shop.",
+      tagline: `Used tires from $${USED_TIRE_PRICE_FROM}. Mounting and balancing included.`,
       subtitle:
-        "Flat, used, or new — our team explains the work before we start. English & Spanish. Open 7 days on Military Trl.",
+        "Walk in, no appointment, tell us your size and roll out today. We speak English and Spanish. Open 7 days, Sunday too.",
       ctaCall: "Call Now",
       ctaWhatsApp: "WhatsApp",
       ctaDirections: "Directions",
@@ -414,13 +430,29 @@ export const translations = {
       whatsapp: "WhatsApp",
       home: "Inicio",
     },
+    /* "Taller de Día" sketch copy: docs-szkic/copy.md, pasted 1:1. Used price comes from USED_TIRE_PRICE_FROM. */
+    design: {
+      priceStrip: [
+        { label: "Usadas", from: "desde", price: `$${USED_TIRE_PRICE_FROM}`, text: "Montaje y balanceo incluidos. Revisamos cada llanta antes de montarla." },
+        { label: "Nuevas Cosmo", from: "desde", price: "$120", text: "Medidas de catálogo R15–R18, con montaje y balanceo. Si no tenemos tu medida, la pedimos." },
+        { label: "Alineación", from: "", price: "Gratis", text: "Al comprar 4 llantas nuevas, la alineación va por nuestra cuenta." },
+      ],
+      steps: {
+        title: "Así de fácil",
+        items: [
+          { title: "Llega sin cita", text: "Estamos en 1114 S Military Trl, abiertos de 8 a 7 todos los días." },
+          { title: "Dinos tu medida", text: "Te explicamos el trabajo y el precio antes de empezar." },
+          { title: "Montaje y balanceo", text: "Tu llanta sale montada y balanceada, sin cargos ocultos." },
+        ],
+      },
+    },
     hero: {
       badge: "Abierto · S Military Trl",
       titleLine1: "Llantas usadas y nuevas",
       titleLine2: "en West Palm Beach",
-      tagline: "Llantas el mismo día. Taller honesto.",
+      tagline: `Llantas usadas desde $${USED_TIRE_PRICE_FROM}. Montaje y balanceo incluidos.`,
       subtitle:
-        "Ponchadura, usadas o nuevas — el equipo explica el trabajo antes de empezar. Inglés y español. Abierto 7 días en Military Trl.",
+        "Entra sin cita, dinos tu medida y sales rodando hoy. Hablamos español e inglés. Abierto los 7 días, también domingo.",
       ctaCall: "Llamar Ahora",
       ctaWhatsApp: "WhatsApp",
       ctaDirections: "Cómo Llegar",

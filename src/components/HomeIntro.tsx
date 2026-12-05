@@ -4,8 +4,7 @@ import { BUSINESS } from "@/lib/constants";
 import { contactPath, locationPath, pick, serviceHref, servicesPath } from "@/lib/routes";
 
 /* serviceHref indexes: 0 new, 1 used, 2 alignment, 3 balancing, 4 repair, 5 install, 6 mobile */
-const linkCls =
-  "font-semibold text-brand-gold underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold";
+const linkCls = "link-dia focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-ink";
 
 export default function HomeIntro({ locale }: { locale: Locale }) {
   const L = (i: number) => serviceHref(locale, i);
@@ -14,14 +13,13 @@ export default function HomeIntro({ locale }: { locale: Locale }) {
     <section
       id="about"
       aria-labelledby="intro-heading"
-      className="section-pad relative border-b border-white/15"
+      className="dia-pad bg-dia-paper text-dia-ink"
     >
       <div className="container-site">
         <div className="mx-auto max-w-3xl">
-          <p className="section-label mb-3">{pick(locale, { es: "El taller", en: "The shop", pl: "Warsztat" })}</p>
           <h2
             id="intro-heading"
-            className="headline text-4xl font-bold leading-[0.92] tracking-tight text-white sm:text-5xl lg:text-6xl"
+            className="h2-dia"
           >
             {pick(locale, {
               es: "Un taller solo de llantas en S Military Trl",
@@ -29,17 +27,16 @@ export default function HomeIntro({ locale }: { locale: Locale }) {
               pl: "Warsztat tylko od opon przy S Military Trl",
             })}
           </h2>
-          <span className="accent-rule" aria-hidden />
 
           {locale === "es" ? (
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-white/80">
+            <div className="mt-6 space-y-4 text-[1.0625rem] leading-relaxed text-dia-ink">
               <p>
                 Los Paisas Tires Shop está en {BUSINESS.address}, sobre el corredor de Military Trail.
                 Nos dedicamos solo a llantas: vender, montar, reparar y alinear. No hacemos cambios de
                 aceite, frenos ni aire acondicionado, así que cuando entras sabes exactamente de qué
                 vamos a hablar. El equipo atiende en español y en inglés.
               </p>
-              <h3 className="headline pt-2 text-2xl text-white">Llantas usadas y nuevas</h3>
+              <h3 className="display pt-3 text-[1.75rem] text-dia-ink">Llantas usadas y nuevas</h3>
               <p>
                 Muchos clientes llegan buscando{" "}
                 <Link href={L(1)} className={linkCls}>llantas usadas en West Palm Beach</Link>{" "}
@@ -50,7 +47,7 @@ export default function HomeIntro({ locale }: { locale: Locale }) {
                 <Link href={L(0)} className={linkCls}>llantas nuevas para tu vehículo</Link>. Te
                 explicamos las dos opciones y la decisión es tuya.
               </p>
-              <h3 className="headline pt-2 text-2xl text-white">Reparación, balanceo y alineación</h3>
+              <h3 className="display pt-3 text-[1.75rem] text-dia-ink">Reparación, balanceo y alineación</h3>
               <p>
                 Si traes una ponchadura, primero miramos si la llanta se puede{" "}
                 <Link href={L(4)} className={linkCls}>reparar o vulcanizar</Link> de forma segura antes
@@ -62,7 +59,7 @@ export default function HomeIntro({ locale }: { locale: Locale }) {
                 También las{" "}
                 <Link href={L(5)} className={linkCls}>montamos e instalamos</Link>.
               </p>
-              <h3 className="headline pt-2 text-2xl text-white">Abiertos los 7 días y servicio móvil</h3>
+              <h3 className="display pt-3 text-[1.75rem] text-dia-ink">Abiertos los 7 días y servicio móvil</h3>
               <p>
                 Abrimos de lunes a domingo, de 8 AM a 7 PM, también el domingo, cuando muchos talleres
                 están cerrados. Si el carro no se puede mover, ofrecemos{" "}
@@ -80,7 +77,7 @@ export default function HomeIntro({ locale }: { locale: Locale }) {
               {/* TODO(Sebastian): "Sobre nosotros" — año de apertura, dueño/equipo, formas de pago confirmadas. No inventar. */}
             </div>
           ) : locale === "pl" ? (
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-white/80">
+            <div className="mt-6 space-y-4 text-[1.0625rem] leading-relaxed text-dia-ink">
               <p>
                 Los Paisas Tires Shop mieści się pod adresem {BUSINESS.address}, przy Military Trail.
                 Zajmujemy się wyłącznie oponami: sprzedajemy, montujemy, naprawiamy i ustawiamy
@@ -88,7 +85,7 @@ export default function HomeIntro({ locale }: { locale: Locale }) {
                 podjeżdżasz, wiesz dokładnie, o czym będziemy rozmawiać. Zespół mówi po hiszpańsku
                 i po angielsku.
               </p>
-              <h3 className="headline pt-2 text-2xl text-white">Używane i nowe opony</h3>
+              <h3 className="display pt-3 text-[1.75rem] text-dia-ink">Używane i nowe opony</h3>
               <p>
                 Wielu kierowców przyjeżdża do nas po{" "}
                 <Link href={L(1)} className={linkCls}>używane opony w West Palm Beach</Link>, bo muszą
@@ -99,7 +96,7 @@ export default function HomeIntro({ locale }: { locale: Locale }) {
                 <Link href={L(0)} className={linkCls}>nowe opony dobrane do Twojego auta</Link>.
                 Omawiamy obie opcje, a decyzja należy do Ciebie.
               </p>
-              <h3 className="headline pt-2 text-2xl text-white">Naprawa, wyważanie i geometria</h3>
+              <h3 className="display pt-3 text-[1.75rem] text-dia-ink">Naprawa, wyważanie i geometria</h3>
               <p>
                 Przy złapanej gumie najpierw sprawdzamy, czy oponę da się bezpiecznie{" "}
                 <Link href={L(4)} className={linkCls}>naprawić lub zwulkanizować</Link>, zanim w ogóle
@@ -110,7 +107,7 @@ export default function HomeIntro({ locale }: { locale: Locale }) {
                 bok albo opony zużywają się nierówno. Kupiłeś opony gdzie indziej? Też je{" "}
                 <Link href={L(5)} className={linkCls}>zamontujemy</Link>.
               </p>
-              <h3 className="headline pt-2 text-2xl text-white">Otwarte 7 dni w tygodniu i serwis mobilny</h3>
+              <h3 className="display pt-3 text-[1.75rem] text-dia-ink">Otwarte 7 dni w tygodniu i serwis mobilny</h3>
               <p>
                 Jesteśmy otwarci od poniedziałku do niedzieli, 8 AM–7 PM, także w niedzielę, kiedy
                 wiele warsztatów jest zamkniętych. Jeśli auto nie nadaje się do jazdy, oferujemy{" "}
@@ -128,14 +125,14 @@ export default function HomeIntro({ locale }: { locale: Locale }) {
               </p>
             </div>
           ) : (
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-white/80">
+            <div className="mt-6 space-y-4 text-[1.0625rem] leading-relaxed text-dia-ink">
               <p>
                 Los Paisas Tires Shop sits at {BUSINESS.address}, on the Military Trail corridor. We
                 work on tires and nothing else: selling, mounting, repairing and aligning. No oil
                 changes, no brakes, no A/C, so when you pull in you know exactly what the conversation
                 is about. The team speaks English and Spanish.
               </p>
-              <h3 className="headline pt-2 text-2xl text-white">Used tires and new tires</h3>
+              <h3 className="display pt-3 text-[1.75rem] text-dia-ink">Used tires and new tires</h3>
               <p>
                 A lot of drivers come to us for{" "}
                 <Link href={L(1)} className={linkCls}>used tires in West Palm Beach</Link> because they
@@ -146,7 +143,7 @@ export default function HomeIntro({ locale }: { locale: Locale }) {
                 <Link href={L(0)} className={linkCls}>new tires matched to your vehicle</Link>. We walk
                 you through both options and you make the call.
               </p>
-              <h3 className="headline pt-2 text-2xl text-white">Repair, balancing and alignment</h3>
+              <h3 className="display pt-3 text-[1.75rem] text-dia-ink">Repair, balancing and alignment</h3>
               <p>
                 With a flat, we first check whether the tire can be safely{" "}
                 <Link href={L(4)} className={linkCls}>repaired or vulcanized</Link> before anyone talks
@@ -157,7 +154,7 @@ export default function HomeIntro({ locale }: { locale: Locale }) {
                 side or the tires wear unevenly. Bought your tires somewhere else? We{" "}
                 <Link href={L(5)} className={linkCls}>mount and install customer tires</Link> too.
               </p>
-              <h3 className="headline pt-2 text-2xl text-white">Open 7 days, plus mobile service</h3>
+              <h3 className="display pt-3 text-[1.75rem] text-dia-ink">Open 7 days, plus mobile service</h3>
               <p>
                 We are open Monday through Sunday, 8 AM to 7 PM, Sunday included, when a lot of shops
                 are closed. If the car can&apos;t be driven, we offer{" "}

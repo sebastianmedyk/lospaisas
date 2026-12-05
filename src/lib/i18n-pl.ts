@@ -1,4 +1,4 @@
-import { BUSINESS } from "@/lib/constants";
+import { BUSINESS, USED_TIRE_PRICE_FROM } from "@/lib/constants";
 import type { DictionaryShape } from "@/lib/i18n";
 
 /** Polish UI dictionary. NAP (name, address, phone, hours) stays in US format. */
@@ -31,13 +31,29 @@ export const pl: DictionaryShape = {
     whatsapp: "WhatsApp",
     home: "Strona główna",
   },
+  /* "Taller de Día" sketch copy: docs-szkic/copy.md, pasted 1:1. Used price comes from USED_TIRE_PRICE_FROM. */
+  design: {
+    priceStrip: [
+      { label: "Używane", from: "od", price: `$${USED_TIRE_PRICE_FROM}`, text: "Montaż i wyważanie w cenie. Każdą oponę sprawdzamy przed montażem." },
+      { label: "Nowe Cosmo", from: "od", price: "$120", text: "Rozmiary katalogowe R15–R18, z montażem i wyważaniem. Jeśli nie mamy Twojego rozmiaru, zamawiamy." },
+      { label: "Geometria", from: "", price: "Gratis", text: "Przy zakupie 4 nowych opon geometria jest na nasz koszt." },
+    ],
+    steps: {
+      title: "Jak to działa",
+      items: [
+        { title: "Wpadnij bez umówienia", text: "Jesteśmy pod 1114 S Military Trl, otwarci codziennie od 8 do 19." },
+        { title: "Podaj rozmiar", text: "Wyjaśniamy pracę i cenę, zanim zaczniemy." },
+        { title: "Montaż i wyważanie", text: "Opona wyjeżdża zamontowana i wyważona, bez ukrytych opłat." },
+      ],
+    },
+  },
   hero: {
     badge: "Otwarte teraz · S Military Trl",
     titleLine1: "Serwis opon w West Palm Beach",
     titleLine2: "Nowe i używane opony, 7 dni w tygodniu",
-    tagline: "Opony od ręki. Uczciwy warsztat.",
+    tagline: `Opony używane od $${USED_TIRE_PRICE_FROM}. Montaż i wyważanie w cenie.`,
     subtitle:
-      "Złapana guma, używane czy nowe opony — zanim zaczniemy, mówimy, co i za ile zrobimy. Obsługa po angielsku i hiszpańsku. Otwarte 7 dni w tygodniu przy Military Trl.",
+      "Wpadnij bez umówienia, podaj rozmiar i wyjedź jeszcze dziś. Mówimy po hiszpańsku i angielsku. Otwarte 7 dni w tygodniu, także w niedzielę.",
     ctaCall: "Zadzwoń",
     ctaWhatsApp: "WhatsApp",
     ctaDirections: "Dojazd",

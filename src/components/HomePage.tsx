@@ -2,12 +2,12 @@ import Header from "@/components/Header";
 import HeroSplit from "@/components/HeroSplit";
 import Services from "@/components/Services";
 import HomeIntro from "@/components/HomeIntro";
-import Channels from "@/components/Channels";
 import Reviews from "@/components/Reviews";
 import Location from "@/components/Location";
-import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import InfoStrip from "@/components/InfoStrip";
+import PriceStrip from "@/components/PriceStrip";
+import Steps from "@/components/Steps";
+import GalleryStrip from "@/components/GalleryStrip";
 import MobileBar from "@/components/MobileBar";
 import Faq from "@/components/Faq";
 import KeyFacts from "@/components/KeyFacts";
@@ -19,7 +19,7 @@ import {
 } from "@/lib/seo";
 import { HTML_LANG, type Locale } from "@/lib/routes";
 
-/** Homepage for every locale: split hero, numbered service list, FAQ + KeyFacts for AI citation. */
+/** Homepage for every locale ("Taller de Día" sketch): hero, price tags, services, steps, gallery, reviews, FAQ + KeyFacts, location. */
 export default function HomePage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
 
@@ -28,17 +28,17 @@ export default function HomePage({ locale }: { locale: Locale }) {
       <JsonLd data={faqPageJsonLd(t.faq.items)} />
       {locale === "en" ? <JsonLd data={flatTireSundayHowToJsonLd()} /> : null}
       <Header />
-      <main id="main-content" lang={HTML_LANG[locale]}>
+      <main id="main-content" lang={HTML_LANG[locale]} className="dia">
         <HeroSplit />
-        <InfoStrip />
+        <PriceStrip />
         <Services layout="list" />
-        <Channels locale={locale} />
+        <Steps />
+        <GalleryStrip />
         <Reviews locale={locale} layout="featured" />
-        <KeyFacts />
         <HomeIntro locale={locale} />
+        <KeyFacts />
         <Faq />
         <Location />
-        <Contact />
       </main>
       <Footer />
       <MobileBar />

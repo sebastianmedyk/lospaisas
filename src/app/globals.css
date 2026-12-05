@@ -13,6 +13,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Anton has one weight: never fake a bold. Italic synthesis stays on for body copy. */
+  font-synthesis: style;
 }
 
 body {
@@ -332,5 +334,86 @@ main[id] {
   }
   .blog-prose td {
     @apply border-b border-white/10 px-3 py-2 align-top;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * "Taller de Día" (szkic 1) — light paper theme. docs-szkic/brand.md
+ * Every themed section sets its own background, so pages outside the
+ * sketch (blog, catalog, gallery) keep working on the dark body.
+ * ------------------------------------------------------------------ */
+@layer components {
+  .dia {
+    @apply bg-dia-paper text-dia-ink;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+
+  .dia-pad {
+    @apply px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24;
+  }
+
+  /* Huge flat uppercase display */
+  .display {
+    @apply font-display uppercase;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: 0.95;
+  }
+
+  .h2-dia {
+    @apply display text-[2.25rem] sm:text-[2.75rem] lg:text-[3.25rem];
+  }
+
+  /* Yellow marker behind a word or line; text stays ink */
+  .marker {
+    @apply text-dia-ink;
+    background: linear-gradient(transparent 58%, #f4c20d 58%, #f4c20d 92%, transparent 92%);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 0 0.12em;
+  }
+
+  /* Pill buttons: one look per action */
+  .pill {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 text-base font-bold transition duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-ink focus-visible:ring-offset-2 focus-visible:ring-offset-dia-paper active:scale-[0.98];
+  }
+  .pill-call {
+    @apply pill bg-dia-ink text-white hover:bg-[#2a2a2a];
+  }
+  .pill-wa {
+    @apply pill bg-dia-wa text-white hover:bg-[#106b34];
+  }
+  .pill-ghost {
+    @apply pill border-2 border-dia-ink bg-white text-dia-ink hover:bg-dia-yellow;
+  }
+
+  /* Cards */
+  .card-dia {
+    @apply rounded-card border border-dia-ink/15 bg-white;
+  }
+  /* Price tag card: thick ink outline */
+  .card-price {
+    @apply rounded-card border-2 border-dia-ink bg-white;
+  }
+
+  /* Red round price sticker */
+  .sticker {
+    @apply inline-flex aspect-square flex-col items-center justify-center rounded-full bg-dia-red text-center text-white;
+    transform: rotate(-7deg);
+  }
+
+  .link-dia {
+    @apply font-semibold text-dia-ink underline decoration-dia-yellow decoration-[3px] underline-offset-4 hover:decoration-dia-ink;
+  }
+
+  /* Long-form copy inside the light theme */
+  .dia-prose p,
+  .dia-prose li {
+    @apply text-dia-ink;
+  }
+  .dia-prose a {
+    @apply link-dia;
   }
 }

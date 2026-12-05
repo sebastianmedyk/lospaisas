@@ -1,5 +1,6 @@
 import { BUSINESS } from "@/lib/constants";
 import type { Locale } from "@/lib/routes";
+import type { Photo } from "@/lib/photos";
 
 /**
  * Real photos of Los Paisas Tires Shop (shot by the shop team; no stock, no AI).
@@ -187,3 +188,21 @@ export const GALLERY_COPY: Record<
   },
 };
 
+
+/** A gallery item as a `Photo` (full-size file; use asThumb/asCard for the 480/800 copies). Lookup by file-name prefix. */
+export function galleryPhoto(basePrefix: string): Photo | undefined {
+  const item = GALLERY_ITEMS.find((g) => g.base.startsWith(basePrefix));
+  return item ? { src: galleryFile(item), width: item.width, height: item.height, alt: item.alt } : undefined;
+}
+
+/** Frames for the homepage gallery strip ("Taller de Día" sketch): storefront, team, bay, used tires, alignment, mounting. */
+export const GALLERY_STRIP: GalleryItem[] = [
+  "tire-shop-storefront-military-trail",
+  "team-member-new-tires-rack",
+  "tire-installation-service-bay",
+  "used-tires-stacked-inside-shop",
+  "wheel-alignment-rack-bay",
+  "tire-mounting-machine-closeup",
+]
+  .map((prefix) => GALLERY_ITEMS.find((g) => g.base.startsWith(prefix)))
+  .filter((g): g is GalleryItem => Boolean(g));
