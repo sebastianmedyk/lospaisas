@@ -22,6 +22,7 @@ export const pl: DictionaryShape = {
     services: "Usługi",
     whyUs: "Dlaczego my",
     catalog: "Katalog",
+    gallery: "Galeria",
     location: "Lokalizacja",
     contact: "Kontakt",
     blog: "Blog",
