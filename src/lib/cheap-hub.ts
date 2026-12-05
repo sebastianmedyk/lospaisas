@@ -83,7 +83,7 @@ export const CHEAP_HUB: Record<Locale, HubCopy> = {
         id: "compare",
         heading: "Compare the full price, not just the tire",
         paragraphs: [
-          "The cheapest place to get tires mounted and balanced is not always the one with the lowest number on the sign. A tire price that leaves out mounting, balancing or a fee at the end can cost more by the time you drive away. Before you pay anywhere, ask the same short list of questions and compare the total. Our guide to [how to compare cheap tire prices in West Palm Beach](/en/blog/compare-cheap-tire-prices-west-palm-beach) walks through it. New to the Spanish words for tires? See [gomas, llantas and neumáticos explained](/en/blog/gomas-llantas-neumaticos-spanish-tire-words).",
+          "The cheapest place to get tires mounted and balanced is not always the one with the lowest number on the sign. A tire price that leaves out mounting, balancing or a fee at the end can cost more by the time you drive away. Before you pay anywhere, ask the same short list of questions and compare the total. Our guide to [how to compare cheap tire prices in West Palm Beach](/en/blog/compare-cheap-tire-prices-west-palm-beach) walks through it. Need tires on a weekend? Read [cheap tires open Sunday in West Palm Beach](/en/blog/cheap-tires-open-sunday-west-palm-beach). New to the Spanish words for tires? See [gomas, llantas and neumáticos explained](/en/blog/gomas-llantas-neumaticos-spanish-tire-words).",
           "At Los Paisas Tires Shop the answer is simple: when you buy the tire from us, mounting and balancing are in the price and there are no hidden fees. Used tires start from $65 and new Cosmo tires from $120.",
         ],
         bullets: [
@@ -245,7 +245,7 @@ export const CHEAP_HUB: Record<Locale, HubCopy> = {
         id: "compare",
         heading: "Compara el precio completo, no solo la llanta",
         paragraphs: [
-          "El lugar más barato para montar y balancear llantas no siempre es el que pone el número más bajo en el letrero. Si el precio no incluye montaje, balanceo o hay un cargo al final, la llanta “barata” sale cara. Antes de pagar en cualquier taller, haz estas preguntas y compara el total. Nuestra guía para [comparar precios de llantas baratas en West Palm Beach](/blog/comparar-precios-llantas-baratas-west-palm-beach) lo explica paso a paso. Si buscas [gomas baratas en West Palm Beach atendidas en español](/blog/gomas-baratas-west-palm-beach), también lo tenemos explicado.",
+          "El lugar más barato para montar y balancear llantas no siempre es el que pone el número más bajo en el letrero. Si el precio no incluye montaje, balanceo o hay un cargo al final, la llanta “barata” sale cara. Antes de pagar en cualquier taller, haz estas preguntas y compara el total. Nuestra guía para [comparar precios de llantas baratas en West Palm Beach](/blog/comparar-precios-llantas-baratas-west-palm-beach) lo explica paso a paso. ¿Necesitas llantas en domingo? Mira [llantas baratas abiertos en domingo en West Palm Beach](/blog/llantas-baratas-abierto-domingo-west-palm-beach). Si buscas [gomas baratas en West Palm Beach atendidas en español](/blog/gomas-baratas-west-palm-beach), también lo tenemos explicado.",
           "En Los Paisas Tires Shop la respuesta es corta: si nos compras la llanta, el montaje y el balanceo van incluidos y no hay cargos ocultos. Usadas desde $65 y Cosmo nuevas desde $120.",
         ],
         bullets: [
