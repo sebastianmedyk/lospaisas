@@ -11,13 +11,13 @@ export default function Location() {
   const { t, locale } = useLanguage();
 
   return (
-    <section id="location" aria-labelledby="location-heading" className="dia-pad bg-dia-paper text-dia-ink">
+    <section id="location" aria-labelledby="location-heading" className="dia-pad dia-section">
       <div className="container-site">
         <div className="mb-8">
           <h2 id="location-heading" className="h2-dia">
             {t.location.title}
           </h2>
-          <p className="mt-4 text-dia-ink-2">{t.location.subtitle}</p>
+          <p className="mt-4 text-white/80">{t.location.subtitle}</p>
           <p className="mt-2">
             <Link href={locationPath(locale)} className="link-dia inline-flex min-h-[44px] items-center">
               {t.location.pageLink}
@@ -28,16 +28,16 @@ export default function Location() {
         <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
           <div className="card-price flex flex-col gap-6 p-6">
             <div>
-              <p className="flex items-center gap-2 text-sm font-bold text-dia-ink-2">
-                <MapPinIcon className="h-5 w-5 text-dia-ink" />
+              <p className="flex items-center gap-2 text-sm font-bold text-white/80">
+                <MapPinIcon className="h-5 w-5 text-dia-yellow" />
                 {t.location.addressLabel}
               </p>
               <p className="h3-dia mt-1">{BUSINESS.address}</p>
-              <p className="mt-1 text-dia-ink-2">{t.location.servingNote}</p>
+              <p className="mt-1 text-white/80">{t.location.servingNote}</p>
             </div>
-            <div className="border-t border-dia-ink/15 pt-4">
-              <p className="flex items-center gap-2 text-sm font-bold text-dia-ink-2">
-                <ClockIcon className="h-5 w-5 text-dia-ink" />
+            <div className="border-t border-white/15 pt-4">
+              <p className="flex items-center gap-2 text-sm font-bold text-white/80">
+                <ClockIcon className="h-5 w-5 text-dia-yellow" />
                 {t.location.hoursLabel}
               </p>
               <p className="mt-1 text-lg font-bold">{t.location.hoursValue}</p>
@@ -45,9 +45,9 @@ export default function Location() {
                 {t.location.sundayNote}
               </p>
             </div>
-            <div className="border-t border-dia-ink/15 pt-4">
-              <p className="flex items-center gap-2 text-sm font-bold text-dia-ink-2">
-                <PhoneIcon className="h-5 w-5 text-dia-ink" />
+            <div className="border-t border-white/15 pt-4">
+              <p className="flex items-center gap-2 text-sm font-bold text-white/80">
+                <PhoneIcon className="h-5 w-5 text-dia-yellow" />
                 {t.location.phoneLabel}
               </p>
               <a href={BUSINESS.phoneTel} className="display inline-flex min-h-[44px] items-center text-[1.75rem] hover:underline">
@@ -65,7 +65,7 @@ export default function Location() {
             </a>
           </div>
 
-          <div className="overflow-hidden rounded-card border-2 border-dia-ink bg-white">
+          <div className="overflow-hidden rounded-card border-2 border-white/15 bg-dia-card">
             <iframe
               title={t.location.mapTitle}
               src={BUSINESS.mapsEmbed}

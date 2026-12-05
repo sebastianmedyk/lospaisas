@@ -13,7 +13,7 @@ export default function RatingBadge({ className = "" }: { className?: string }) 
       href={BUSINESS.reviewsListUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex min-h-[44px] items-center gap-2 rounded-full text-dia-ink underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-ink ${className}`}
+      className={`inline-flex min-h-[44px] items-center gap-2 rounded-full text-white underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-yellow ${className}`}
       aria-label={`${t.hero.statRatingLabel} ${rating}, ${BUSINESS.reviewCount} ${t.hero.statReviewsLabel}`}
     >
       <span className="flex gap-0.5 rounded-full bg-dia-yellow px-2 py-1 text-dia-ink" aria-hidden>
@@ -22,7 +22,7 @@ export default function RatingBadge({ className = "" }: { className?: string }) 
         ))}
       </span>
       <span className="font-bold">{rating}</span>
-      <span className="text-[0.95rem] text-dia-ink-2">
+      <span className="text-[0.95rem] text-white/80">
         Google · {BUSINESS.reviewCount} {t.hero.statReviewsLabel.toLowerCase()}
       </span>
     </a>

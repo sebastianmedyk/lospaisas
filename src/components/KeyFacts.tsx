@@ -16,7 +16,7 @@ export default function KeyFacts() {
   return (
     <section
       id="key-facts"
-      className="dia-pad bg-dia-paper text-dia-ink"
+      className="dia-pad dia-section"
       aria-labelledby="key-facts-heading"
     >
       <div className="container-site grid gap-10 lg:grid-cols-12">
@@ -32,7 +32,7 @@ export default function KeyFacts() {
           <h3 className="h3-dia">
             {kf.aboutHeading}
           </h3>
-          <p className="mt-3 leading-relaxed text-dia-ink">
+          <p className="mt-3 leading-relaxed text-white/80">
             {kf.about}
           </p>
         </div>
@@ -43,10 +43,10 @@ export default function KeyFacts() {
               key={block.question}
               className="card-price p-6"
             >
-              <h3 className="h3-dia text-dia-ink">
+              <h3 className="h3-dia text-white">
                 {block.question}
               </h3>
-              <p className="mt-2 leading-relaxed text-dia-ink-2">
+              <p className="mt-2 leading-relaxed text-white/80">
                 {block.answer}
               </p>
             </article>
@@ -72,7 +72,7 @@ export default function KeyFacts() {
             <h3 className="h3-dia">
               {kf.servicesHeading}
             </h3>
-            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-dia-ink marker:text-dia-ink">
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-white/80 marker:text-dia-yellow">
               {kf.servicesBullets.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -82,7 +82,7 @@ export default function KeyFacts() {
             <h3 className="h3-dia">
               {kf.napHeading}
             </h3>
-            <ul className="mt-3 space-y-1.5 text-dia-ink">
+            <ul className="mt-3 space-y-1.5 text-white/80">
               <li>{BUSINESS.name}</li>
               <li>{BUSINESS.address}</li>
               <li>{BUSINESS.phoneDisplay}</li>
@@ -101,7 +101,7 @@ export default function KeyFacts() {
           className="flex flex-wrap items-center gap-x-6 gap-y-0"
           aria-label={kf.linksLabel}
         >
-          <span className="w-full font-bold text-dia-ink">
+          <span className="w-full font-bold text-white">
             {kf.linksLabel}
           </span>
           <a

@@ -13,7 +13,7 @@ export default function Services({ layout = "default" }: { layout?: ServiceLayou
   if (layout === "list") {
     /* "Taller de Día" home section. Heading names the thing (tire services), no keyword stacking. */
     return (
-      <section id="services" className="dia-pad bg-dia-paper text-dia-ink" aria-labelledby="services-heading">
+      <section id="services" className="dia-pad dia-section" aria-labelledby="services-heading">
         <div className="container-site">
           <SectionHeading
             id="services-heading"
@@ -27,7 +27,7 @@ export default function Services({ layout = "default" }: { layout?: ServiceLayou
             <Link href={servicesPath(locale)} className="pill-ghost self-start">
               {t.services.all}
             </Link>
-            <p className="text-dia-ink-2">
+            <p className="text-white/80">
               <Link href={cheapHubPath(locale)} className="link-dia inline-flex min-h-[44px] items-center">
                 {pick(locale, {
                   en: "Cheapest tires near me",

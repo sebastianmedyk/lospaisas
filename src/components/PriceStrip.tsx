@@ -22,7 +22,7 @@ export default function PriceStrip() {
   return (
     <section
       aria-label={pick(locale, { es: "Precios", en: "Prices", pl: "Ceny" })}
-      className="dia-pad bg-white text-dia-ink"
+      className="dia-pad dia-section"
     >
       <ul className="container-site grid gap-4 md:grid-cols-3">
         {t.design.priceStrip.map((item, i) => {
@@ -31,10 +31,10 @@ export default function PriceStrip() {
             <li key={item.label} className="max-w-none">
               <Link
                 href={serviceHref(locale, HREF_INDEX[i])}
-                className="card-price group flex h-full flex-col overflow-hidden transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-ink focus-visible:ring-offset-2"
+                className="card-price group flex h-full flex-col overflow-hidden transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-dia-night"
               >
                 {photo ? (
-                  <span className="relative block aspect-[16/9] overflow-hidden border-b-2 border-dia-ink bg-dia-ink">
+                  <span className="relative block aspect-[16/9] overflow-hidden border-b-2 border-dia-yellow bg-dia-ink">
                     <Image
                       src={asThumb(photo).src}
                       alt={photo.alt[locale]}
@@ -48,19 +48,19 @@ export default function PriceStrip() {
                 <span className="flex flex-1 flex-col p-6">
                   <span
                     className={`self-start rounded-full px-3 py-1 text-sm font-bold uppercase tracking-wide ${
-                      i === 0 ? "bg-dia-red text-white" : i === 1 ? "bg-dia-yellow text-dia-ink" : "border-2 border-dia-ink text-dia-ink"
+                      i === 2 ? "border-2 border-dia-yellow text-white" : "bg-dia-yellow text-dia-ink"
                     }`}
                   >
                     {item.label}
                   </span>
                   <span className="mt-4 flex items-baseline gap-2">
-                    {item.from ? <span className="text-lg font-semibold text-dia-ink-2">{item.from}</span> : null}
-                    <span className={`display text-[3.5rem] leading-none sm:text-[4rem] ${i === 0 ? "text-dia-red" : ""}`}>
+                    {item.from ? <span className="text-lg font-semibold text-white/80">{item.from}</span> : null}
+                    <span className={`display text-[3.5rem] leading-none sm:text-[4rem] ${i === 2 ? "" : "text-dia-yellow"}`}>
                       {i === 2 ? <span className="marker">{item.price}</span> : item.price}
                     </span>
                   </span>
-                  <span className="mt-4 flex-1 text-[1.0625rem] leading-relaxed text-dia-ink-2">{item.text}</span>
-                  <span className="mt-4 text-sm font-bold uppercase tracking-wide text-dia-ink" aria-hidden>
+                  <span className="mt-4 flex-1 text-[1.0625rem] leading-relaxed text-white/80">{item.text}</span>
+                  <span className="mt-4 text-sm font-bold uppercase tracking-wide text-dia-yellow" aria-hidden>
                     {t.services.view} →
                   </span>
                 </span>

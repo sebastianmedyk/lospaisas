@@ -2,45 +2,48 @@
 
 Source of truth for how the site looks. Tokens live in `tailwind.config.ts` (`dia.*` colors, `rounded-card`) and `src/app/globals.css` (the "Taller de Día" component layer); components in `src/components`. Change a value there first, then update this file.
 
-Principles: daylight instead of a dark sign. A price tag in a tire shop: paper, black ink, a yellow marker and a red price sticker. Huge flat uppercase type for headings and prices, a plain neutral face for everything else. Real shop photos lead the hero and every card. Color only where it means something: prices, the open-now signal, the WhatsApp action. Content is always visible: no scroll reveals, no carousels, no effects.
+Principles: black and yellow like the shop sign (owner feedback v2: "black, yellow and black. Like the business."). A deep near-black canvas everywhere, cards one step lighter, and the brand yellow carrying every main action and every price, always with ink text on it. Huge flat uppercase type for headings and prices, a plain neutral face for everything else. Real shop photos lead the hero and every card. Color only where it means something: Call, prices, the sticker, the WhatsApp action. Content is always visible: no scroll reveals, no carousels, no effects. Dark is the only theme of the sketch: no paper, cream or white section bands, no red.
+
+Style reference: `docs-szkic/DESIGN-ref-binance.md` for principles only (dark canvas by default, yellow on CTAs and value moments, dark text on yellow, cards slightly lighter than the ground, hairlines on dark). None of its colors, logo, fonts or trading green/red.
 
 ## 1. Color
 
 | Token | Value | Tailwind | Use |
 |---|---|---|---|
-| Paper | `#F6F1E6` | `bg-dia-paper` | Page ground, alternating section ground. |
-| Card | `#FFFFFF` | `bg-white` / `dia-card` | Cards, alternating section ground. |
-| Ink | `#111111` | `dia-ink` | Text, headings, primary button, card outlines. |
-| Ink 2 | `#4A4A4A` | `dia-ink-2` | Secondary text. Never lighter. |
-| Yellow | `#F4C20D` | `dia-yellow` | Marker under a key word, the "Steps" band, the CTA band, star pills. Text on it is always ink. |
-| Red | `#E01E1E` | `dia-red` | The round price sticker, the "Used" tag, the used price. Fills and large text only. |
-| Red (text) | `#B3120F` | `dia-red-text` | Red text below 24px on white or paper ("Google review", step numbers). |
-| Night | `#0D0D0D` | `dia-night` | Footer only (the one dark band), with a 4px yellow top rule. |
-| WhatsApp | `#157F3F` | `dia-wa` | WhatsApp button and the open-now dot. The only green. |
+| Night | `#0D0D0D` | `bg-dia-night` | Page ground: header, hero, every section except the two yellow bands, mobile bar, footer. |
+| Card | `#141414` | `bg-dia-card` | Cards, price tags, FAQ items, step cards, map frame. |
+| Yellow | `#F4C20D` | `dia-yellow` | Call button, prices, price sticker, tags, marker block, star pill, card-price outline, the Steps band and the CTA band, focus ring, link underline. Text on it is always ink. |
+| Ink | `#111111` | `dia-ink` | Text on yellow only (and the Call pill inside a yellow band). Never text on black. |
+| White | `#FFFFFF` | `text-white` | Headings and strong text on black. |
+| White 80 | `rgba(255,255,255,.80)` | `text-white/80` | Body and secondary text on black. Secondary never below `white/70`. |
+| Hairline | `rgba(255,255,255,.15)` | `border-white/15` | Card borders, dividers; `white/10` for section seams (`.dia-section`). |
+| WhatsApp | `#157F3F` | `dia-wa` | WhatsApp button (white text) and the open-now dot. The only green. |
 
-Each section sets its own ground (paper / white / yellow), so pages outside the light theme still work on the old dark body. Home rhythm: hero paper, prices white, services paper, steps yellow, gallery white, reviews paper, about white, key facts paper, FAQ white, location paper, footer night.
+No red anywhere in the sketch: sticker, Used tag and used price are yellow with ink text. `brand.*` tokens stay only for pages outside the sketch (blog, catalog, places).
 
-### Contrast (WCAG 2.1, computed from the hex values)
+Home rhythm: header night (2px yellow bottom rule), hero night, prices, services night, steps **yellow**, gallery, reviews, about, key facts, FAQ, location night, footer night (4px yellow top rule). Black sections are separated by a `white/10` hairline (`.dia-section`), not by alternating grounds. Inner pages: PageHero night, content sections night, CtaBand **yellow**.
+
+### Contrast (WCAG 2.1, computed from the hex values; alpha colors blended on their ground)
 
 | Foreground on background | Ratio | Verdict |
 |---|---|---|
-| Ink on paper | 16.76 | AAA (main text) |
-| Ink on white | 18.88 | AAA |
-| Ink 2 on paper | 7.87 | AAA, secondary text |
-| Ink 2 on white | 8.86 | AAA |
-| Ink on yellow | 11.30 | AAA |
-| Ink 2 on yellow | 5.30 | AA |
-| White on red (sticker, Used tag) | 4.80 | AA |
-| Red `#E01E1E` on white | 4.80 | AA; used for display-size prices only |
-| Red text `#B3120F` on white | 6.98 | AA |
+| White on night | 19.44 | AAA (headings) |
+| White on card | 18.42 | AAA |
+| `white/80` on night | 12.48 | AAA (body) |
+| `white/80` on card | 11.94 | AAA |
+| `white/70` on night | 9.58 | AAA (floor for secondary text) |
+| Ink on yellow (Call, sticker, tags, bands) | 11.30 | AAA |
+| Yellow on night (prices, links hover, focus ring) | 11.63 | AAA |
+| Yellow on card (prices in tags) | 11.03 | AAA |
+| Yellow on ink (Call inside a yellow band) | 11.30 | AAA |
+| Ink on Call hover `#FFD43A` | 13.25 | AAA |
 | White on WhatsApp green | 5.07 | AA (`#1FA855` 3.09 and `#168A44` 4.42 fail) |
-| White on ink (primary button) | 18.88 | AAA |
-| Yellow on night (footer phone) | 11.63 | AAA |
-| `white/70` on night | 9.58 | AAA |
+| WhatsApp green on night (open dot, non-text) | 3.83 | Passes 3:1 |
 | White on yellow | 1.67 | Fail. Never use. |
-| Red text on yellow | 4.18 | Fail for small text. Never use. |
+| Card vs night | 1.05 | Not a boundary on its own: every card also has a hairline or yellow outline. |
+| `white/15` hairline on night | 1.49 | Decorative only; controls never depend on it (labels/icons carry 11:1+). |
 
-Rules: yellow carries ink text only; red fills carry white text; small red text uses `dia-red-text` on white or paper, never on yellow.
+Rules: yellow carries ink text only; white text only on black or WhatsApp green; never white on yellow, never ink on black.
 
 ## 2. Typography
 
@@ -68,22 +71,24 @@ No kickers or small labels over headings. One `<h1>` per page; levels h1 → h2 
 - Container: `.container-site` (max 1152px). Side gutters always come from the section (`.dia-pad` or `.dia-gutter`: 16 / 24 / 32px), so header, hero, sections and footer share one left and one right edge. Never put gutters on the container itself in the light theme.
 - Two-column sections use a 12-column split (7 + 5): text left, real photo right.
 - Radius: 18px on cards and photos (`rounded-card`), 999px on buttons, tags and the sticker.
-- Outlines instead of shadows: 2px ink on price tags, step cards and the lead review (`.card-price`); 1px `ink/15` on regular cards (`.card-dia`). No shadows, no gradients, no glass.
+- Outlines instead of shadows: 2px yellow on price tags, key facts, location card and the lead review (`.card-price`, card ground `#141414`); 2px ink on step cards inside the yellow band; 1px `white/15` on regular cards (`.card-dia`). No shadows, no gradients, no glass.
 
 ## 4. Interaction states
 
 | Element | Default | Hover | Focus-visible | Active |
 |---|---|---|---|---|
-| Primary: Call (`.pill-call`) | Ink fill, white text, 52px | `#2A2A2A` | 2px ink ring, 2px offset | Scale 0.98 |
+| Primary: Call (`.pill-call`) | Yellow fill, ink text, 52px | `#FFD43A` | 2px yellow ring, 2px night offset | Scale 0.98 |
+| Call inside a yellow band (`.on-yellow .pill-call`) | Ink fill, yellow text | `#2A2A2A` | 2px ink ring, yellow offset | Same |
 | WhatsApp (`.pill-wa`) | Green fill, white text, 52px | `#106B34` | Same ring | Same |
-| Secondary (`.pill-ghost`) | White, 2px ink outline, 52px | Yellow fill | Same ring | Same |
-| Text link (`.link-dia`) | Ink, bold, 3px yellow underline | Underline turns ink | Ink outline | |
-| Card link | Card outline | Lifts 2px, photo zooms 1.03 inside its frame | Ink ring | |
+| Secondary (`.pill-ghost`) | Transparent, 2px yellow outline, white text, 52px | Yellow fill, ink text | Same ring | Same |
+| Secondary in a yellow band | 2px ink outline, ink text | Ink fill, yellow text | Ink ring | Same |
+| Text link (`.link-dia`) | White, bold, 3px yellow underline | Text turns yellow | Yellow outline | |
+| Card link | Card outline | Lifts 2px, outline turns yellow, photo zooms 1.03 inside its frame | Yellow ring | |
 
-- One shape, one height (52px), one label size for every button. The same action always looks the same: Call is always ink, WhatsApp always green, every secondary action (directions, all services, more photos, reviews) is the outlined white pill.
+- One shape, one height (52px), one label size for every button. The same action always looks the same: Call is always yellow (ink only where the ground itself is yellow), WhatsApp always green, every secondary action (directions, all services, more photos, reviews) is the yellow-outlined pill.
 - Hero: at most two buttons (Call + WhatsApp). Directions sits as a text link next to the address.
 - Every button and standalone link is at least 44 × 44px. Inline links in a sentence are exempt.
-- Focus: ink outline in the light theme (yellow on paper is only 1.3:1). Skip link turns ink with a yellow halo. `scroll-padding` keeps focused items clear of the sticky header and the mobile bar.
+- Focus: yellow outline on black (11.63:1), ink outline inside `.on-yellow` bands (11.30:1). Skip link is a yellow block with ink text and an ink halo. `scroll-padding` keeps focused items clear of the sticky header and the mobile bar.
 - Motion: the H1 rises 10px once on load (transform only, opacity stays 1) and only under `prefers-reduced-motion: no-preference`. Hover lifts and photo zooms as above. No scroll reveals: `Reveal` is a plain wrapper and nothing is hidden at rest.
 
 ## 5. Components
@@ -91,19 +96,19 @@ No kickers or small labels over headings. One `<h1>` per page; levels h1 → h2 
 All in `src/components`. Pages are made only from these.
 
 ### Header (`Header.tsx`)
-Opaque paper bar, sticky. Logo: yellow "LP" disc + "Los Paisas" in display + "Tires Shop" in 12px tracked caps (one line from 640px). Nav links 15px Figtree from 1280px, ES/EN/PL toggle, Call pill from 768px. Below 1280px a hamburger opens the full list with Call + WhatsApp.
+Opaque night bar with a 2px yellow bottom rule, sticky. Logo: yellow "LP" disc + "Los Paisas" in display + "Tires Shop" in 12px tracked caps (one line from 640px). Nav links 15px Figtree from 1280px, ES/EN/PL toggle, Call pill from 768px. ES/EN/PL toggle: active language yellow with ink. Below 1280px a hamburger opens the full list with Call + WhatsApp.
 
 ### Hero (`HeroSplit.tsx`, inner pages `PageHero.tsx` with `tone="dia"`)
-7 + 5 split. Left: H1 (copy unchanged, second line under the yellow marker), tagline, Call + WhatsApp, subtitle, open-today line with address and the Directions link, Google rating from `BUSINESS`. Right: the real storefront photo is the hero; the red sticker "Usadas desde $65" (`UsedPriceLine`, price from `USED_TIRE_PRICE_FROM`) sits inside the photo's bottom-left corner, upright, never past the frame or the screen. On a 390px phone H1 → tagline → Call → WhatsApp land above the fold.
+7 + 5 split. Left: H1 (copy unchanged, second line on a full-height yellow marker block with ink text), tagline, Call + WhatsApp, subtitle, open-today line with address and the Directions link, Google rating from `BUSINESS`. Right: the real storefront photo is the hero; the yellow sticker "Usadas desde $65" (ink text, 4px ink ring) (`UsedPriceLine`, price from `USED_TIRE_PRICE_FROM`) sits inside the photo's bottom-left corner, upright, never past the frame or the screen. On a 390px phone H1 → tagline → Call → WhatsApp land above the fold.
 
 ### PriceStrip (`PriceStrip.tsx`)
-Three price tags on white, flush to the container: real photo on top, tag (red Used / yellow New / outlined Alignment), display price, one line of copy, "View service →". Copy from `t.design.priceStrip` only.
+Three price tags (`.card-price`) on night, flush to the container: real photo on top over a 2px yellow rule, tag (yellow Used / yellow New / yellow-outlined Alignment), yellow display price (Alignment price on the marker block), one line of `white/80` copy, yellow "View service →". Copy from `t.design.priceStrip` only.
 
 ### Services (`Services.tsx` + `ServiceCards.tsx layout="list"`)
-"Tire services" heading, 3 × 2 grid of photo cards (one family: photo, h3, one line, link). Under the grid: "All services" secondary pill and the cheapest-tires link.
+"Tire services" heading, 3 × 2 grid of `#141414` photo cards (one family: photo, yellow Used/New tag, white h3, one line, yellow link). Under the grid: "All services" secondary pill and the cheapest-tires link.
 
 ### Steps (`Steps.tsx`)
-Yellow band, three outlined cards, each with a real photo, a red step number and an h3.
+Yellow band (`.on-yellow`, ink heading), three `#141414` cards with a 2px ink outline, each with a real photo, a yellow step number and a white h3.
 
 ### Gallery (`GalleryStrip.tsx` + `PhotoStrip tone="dia"`)
 Even 2 / 3-column grid of six 4:3 shop photos, no card chrome, then "More photos" pill. Frames in `GALLERY_STRIP` are not repeated elsewhere on home.
@@ -112,13 +117,13 @@ Even 2 / 3-column grid of six 4:3 shop photos, no card chrome, then "More photos
 Rating and count from `BUSINESS` only. Featured layout: storefront photo (5 cols) beside the lead quote (7 cols), other quotes in a 3-column grid aligned to the top. Quotes only from `src/lib/reviews.ts`. No review schema.
 
 ### About, Key facts, FAQ (`HomeIntro.tsx`, `KeyFacts.tsx`, `Faq.tsx`)
-Two columns on the container grid: text on the left at the 52ch measure, a real photo on the right (pole sign, office, patch repair). Key-fact cards all use `.card-price` with an `.h3-dia` title. FAQ uses `<details>` cards.
+Two columns on the container grid: text on the left at the 52ch measure, a real photo on the right (pole sign, office, patch repair). Key-fact cards all use `.card-price` with an `.h3-dia` title. FAQ uses `<details>` cards on `#141414`; an open item gets a 2px yellow outline.
 
 ### CTA (`CtaBand.tsx`, `CtaButtons.tsx`)
-`CtaBand` closes inner pages: yellow band, headline, phone, hours, address, Call + WhatsApp + Directions. `CtaButtons tone="dia"` is the one shared button row.
+`CtaBand` closes inner pages: yellow band (`.on-yellow`), ink headline, phone, hours, address, Call + WhatsApp + Directions. `CtaButtons tone="dia"` is the one shared button row.
 
 ### MobileBar (`MobileBar.tsx`)
-Fixed under 768px: Call + WhatsApp, same pills as everywhere, opaque paper, safe-area aware. `body` has 100px bottom padding so it never covers content.
+Fixed under 768px: Call + WhatsApp, same pills as everywhere, opaque night with a `white/15` top hairline, safe-area aware. `body` has 100px bottom padding so it never covers content.
 
 ## 6. Content rules
 
@@ -135,4 +140,5 @@ Fixed under 768px: Call + WhatsApp, same pills as everywhere, opaque paper, safe
 3. Sections use `.dia-pad` + `.container-site`; text blocks stay at the 52ch measure.
 4. Buttons only `.pill-call`, `.pill-wa`, `.pill-ghost`. No size overrides.
 5. A real photo in every section that has cards, quotes or FAQ.
-6. No horizontal scroll at 360, 390, 768, 1024, 1440px; nothing hidden at rest; contrast per the table above.
+6. Sections use `.dia-section` (night + hairline) or `.on-yellow`; never paper, cream, white or red grounds.
+7. No horizontal scroll at 360, 390, 768, 1024, 1440px; nothing hidden at rest; contrast per the table above.

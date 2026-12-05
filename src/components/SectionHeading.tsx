@@ -1,7 +1,7 @@
 import Reveal from "./Reveal";
 
 /**
- * Section headline. tone "dia" ("Taller de Día" sketch): big flat uppercase, ink, no kicker label.
+ * Section headline. tone "dia" ("Taller de Día" sketch): big flat uppercase, white, no kicker label.
  * tone "dark": previous look (label + accent rule) for pages outside the sketch.
  */
 export default function SectionHeading({
@@ -22,7 +22,7 @@ export default function SectionHeading({
   if (tone === "dia") {
     return (
       <Reveal>
-        <Tag id={id} className="h2-dia text-dia-ink">
+        <Tag id={id} className="h2-dia text-white">
           {title}
         </Tag>
         {children}

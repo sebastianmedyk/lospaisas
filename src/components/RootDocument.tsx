@@ -30,7 +30,7 @@ const displayFont = Anton({
 export const viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#0D0D0D" },
-    { media: "(prefers-color-scheme: light)", color: "#F6F1E6" },
+    { media: "(prefers-color-scheme: light)", color: "#0D0D0D" },
   ],
   colorScheme: "dark",
 } as const;

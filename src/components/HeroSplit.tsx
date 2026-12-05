@@ -11,12 +11,12 @@ import UsedPriceLine from "./UsedPriceLine";
 
 /**
  * "Taller de Día" hero: huge uppercase H1 on paper, tagline + subtitle (docs-szkic/copy.md),
- * Call / WhatsApp / Directions pills above the fold on a 390px phone, real shop photo with the red price sticker.
+ * Call / WhatsApp / Directions pills above the fold on a 390px phone, real shop photo with the yellow price sticker.
  */
 export default function HeroSplit() {
   const { t, locale } = useLanguage();
   return (
-    <section id="top" className="dia-gutter relative overflow-hidden bg-dia-paper text-dia-ink">
+    <section id="top" className="dia-gutter relative overflow-hidden bg-dia-night text-white">
       <div className="container-site grid gap-8 pb-16 pt-6 sm:pt-10 md:grid-cols-12 md:items-center md:gap-10 md:pb-20 md:pt-12">
         <div className="md:col-span-7">
           <h1 className="fade-up h1-dia">
@@ -27,15 +27,15 @@ export default function HeroSplit() {
           </h1>
           <p className="mt-6 text-xl font-bold leading-snug sm:text-2xl">{t.hero.tagline}</p>
           <CtaButtons tone="dia" size="lg" directions={false} className="mt-6" />
-          <p className="mt-6 text-[1.0625rem] leading-relaxed text-dia-ink-2 sm:text-lg">{t.hero.subtitle}</p>
+          <p className="mt-6 text-[1.0625rem] leading-relaxed text-white/80 sm:text-lg">{t.hero.subtitle}</p>
           <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-semibold">
             <span className="inline-flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-dia-wa" aria-hidden />
               {pick(locale, { es: "Abierto hoy", en: "Open today", pl: "Dziś otwarte" })} {BUSINESS.hoursShort}
             </span>
-            <span aria-hidden className="text-dia-ink-2">·</span>
-            <span className="text-dia-ink-2">{BUSINESS.address}</span>
-            <span aria-hidden className="text-dia-ink-2">·</span>
+            <span aria-hidden className="text-white/80">·</span>
+            <span className="text-white/80">{BUSINESS.address}</span>
+            <span aria-hidden className="text-white/80">·</span>
             <a
               href={BUSINESS.mapsDirectionsUrl}
               target="_blank"

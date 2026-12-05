@@ -1,34 +1,41 @@
-# brand.md — kierunek "Taller de Día" (szkic 1)
+# brand.md — kierunek "Taller de Día" v2 (czarno-żółty, jak biznes)
 
-Idea: dzienne światło zamiast ciemnego letrero. Dzisiejsza strona jest czarna z żółtym i czerwonym (szyld sklepu). Szkic robi z niej jasny, ciepły, bardzo czytelny na słońcu na telefonie projekt "cenówki w warsztacie": papier, czarny tusz, żółty marker i czerwona naklejka cenowa. Duża, płaska typografia, prawdziwe zdjęcia warsztatu, ceny jako główni bohaterowie.
+Idea: te same elementy co v1 (duża typografia, cenówki, prawdziwe zdjęcia, CTA nad foldem), ale kolory jak szyld Los Paisas: czarne tło, żółty akcent, czarny tekst na żółtym. Żadnego papieru, kremu ani białych pasów sekcji. Właściciel (Hernan): „the colors should be black, yellow and black. Like the business.”
 
 ## Ton
 Prosty, ciepły, konkretny, po ludzku (hiszpański "tú" jak dotąd). Krótko. Zero żargonu, zero korporacyjnych sloganów.
 
-## Paleta
-- Papier (tło strony): #F6F1E6
-- Biel (karty): #FFFFFF
-- Tusz (tekst, przyciski główne): #111111; drugorzędny tekst #4A4A4A (≥7:1 na papierze)
-- Żółty marka: #F4C20D (marker/tło wyróżnień; tekst na nim ZAWSZE #111111; nigdy biały)
-- Czerwień marka: #E01E1E (naklejka cenowa "Usadas", akcenty; biały tekst na wypełnieniu; mały tekst czerwony tylko #B3120F)
-- Ciemny pas (stopka, 1 sekcja kontrastu): #0D0D0D z tekstem #FFFFFF i żółtym akcentem
-- WhatsApp: przycisk w zielonym #1FA855 z białym tekstem (jedyne użycie zieleni) — jeśli kontrast <4.5:1 użyj #168A44.
+## Paleta (dokładne hexy z żywej strony / logo / poprzedniego DESIGN.md marki)
+- Tło strony i header / hero / większość sekcji: `#0D0D0D` (`dia-night` / dawny `brand-bg`)
+- Powierzchnia kart: `#141414` (jak dawny surface na live)
+- Żółty marka: `#F4C20D` (akcent, CTA główne, marker pod słowem, pasek kroków, pasek CTA, gwiazdki, obrysy cenówek). Tekst na żółtym ZAWSZE `#111111`. Nigdy biały na żółtym (kontrast 1.67 — fail).
+- Tusz na żółtym / w przycisku głównym: `#111111`
+- Tekst na czarnym: `#FFFFFF` (nagłówki), `rgba(255,255,255,0.80)` ciało (≥7:1). Drugorzędny nie jaśniejszy niż `rgba(255,255,255,0.70)` (AAA).
+- Hairline na czarnym: `rgba(255,255,255,0.15)`
+- WhatsApp: `#157F3F` z białym tekstem (5,07:1) — jedyne użycie zieleni, zostaje.
+- Czerwień `#E01E1E` WYPADA z interfejsu szkicu (naklejka i tagi "Usadas" idą w czarno-żółty). Nie używaj czerwieni do cen, naklejek ani tagów.
 
-## Typografia (max 2 rodziny, next/font/google, subset latin + latin-ext — potrzebne ñ á é í ó ú ¿ ¡ oraz ł ą ę ś ż ź ć ń ó)
-- Display: wąski, ciężki, uppercase, mocny charakter (propozycje: Anton, Big Shoulders Display, Archivo Narrow/Archivo ExtraCondensed). NIE: Inter, Fraunces, Space Grotesk, Roboto, Poppins.
-- Tekst: czytelny humanist/grotesk (propozycje: Figtree, Onest, Public Sans). 
-- Skala: H1 hero 56–96px display (mobile 44–52), H2 36–52, body 17–18px, line-height 1.55.
+## Naklejka i tagi
+- Naklejka „Usadas desde $65”: żółte koło, czarny tekst, ewentualnie czarny pierścień 4px. Siedzi w rogu zdjęcia, nie wystaje poza kadr, bez obrotu.
+- Tag „USADAS” / „NUEVAS COSMO”: żółte tło, czarny tekst (albo czarny tag z żółtym tekstem — jeden styl, konsekwentnie).
+
+## Typografia (bez zmian względem v1 po polerowaniu)
+- Display: **Anton** 400, uppercase (już w RootDocument).
+- Tekst: **Figtree** 400–800, latin + latin-ext.
+- H1 max 76px, jeden rozmiar h3, text-wrap: balance na nagłówkach, pretty na tekście, miara ok. 52ch / <80 znaków. Nic funkcjonalnego poniżej 12px.
 
 ## Kształty
-Radius 14–20px na kartach, przyciski pill (999px). Grube 2px obrysy tuszem na kartach cenowych (styl "cenówka"). Cienie minimalne. Bez gradientów-ozdobników, bez glassmorphism, bez ikon w kolorowych kółkach, bez kickerów (małych etykiet nad nagłówkami).
+Bez zmian: radius 18px na kartach, przyciski pill 999px, obrys 2px na kartach cenowych, cienie minimalne / brak. Bez gradientów-ozdobników, glass, kickerów, scroll-reveal.
 
-## Przyciski (jeden styl każdego typu, zawsze ten sam wygląd tej samej akcji)
-- Główny: czarny pill, biały tekst, "Llamar ahora (561) 429-4041".
-- WhatsApp: zielony pill.
-- Drugorzędny: biały pill z obrysem 2px tuszu ("Cómo llegar").
+## Przyciski (jeden styl każdego typu)
+- Główny „Llamar”: żółty pill `#F4C20D`, czarny tekst `#111111` (jak na żywej stronie).
+- WhatsApp: zielony pill `#157F3F`, biały tekst.
+- Drugorzędny: przezroczysty / czarny pill z obrysem 2px żółtym lub białym 15%, tekst biały lub żółty (jeden wariant, kontrast AA). Hover: wypełnienie żółte, tekst czarny.
 
 ## Referencja stylu
-docs-szkic/DESIGN-ref-nike.md (awesome-design-md, MIT) — bierz: kontrast ogromnego display uppercase z neutralnym chrome, pill CTA, ciasne siatki 8px, fotografia jako bohater, kolor tylko na ceny/sygnały. NIE bierz: kolorów marki, logo, zdjęć, nazw.
+`docs-szkic/DESIGN-ref-binance.md` (awesome-design-md, VoltAgent, MIT) — bierz: głębokie prawie-czarne płótno, żółty niesie każde główne CTA i moment wartości (ceny), ciemny motyw jako domyślny, czarny tekst na żółtym, powierzchnie kart nieco jaśniejsze od tła, hairline na ciemnym. NIE bierz: kolorów Binance (`#FCD535` itd.), logo, typografii BinanceNova, motywów trading green/red, jasnego trybu transakcyjnego.
 
-## Zdjęcia (tylko z public/photos, przez src/lib/photos.ts / gallery.ts)
-Hero: fasada/szyld lub montaż. Usługi: odpowiednie kadry. Pasek galerii: 4–6 kadrów + link do /galeria.
+Nike (v1) odpada: był wzorcem dla jasnego chrome. Renault ma żółto-czarne, ale za dużo białego płótna — Hernan chce czarne tła.
+
+## Zdjęcia
+Bez zmian: tylko public/photos przez photos.ts / gallery.ts.

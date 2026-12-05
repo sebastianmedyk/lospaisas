@@ -12,7 +12,7 @@ export type ReviewsLayout = "grid" | "featured" | "scroll" | "columns";
 function QuoteCard({ q, locale, large = false, className = "" }: { q: Quote; locale: Locale; large?: boolean; className?: string }) {
   return (
     <figure
-      className={`card-dia flex h-full flex-col p-6 ${large ? "border-2 border-dia-ink sm:p-8" : ""} ${className}`}
+      className={`card-dia flex h-full flex-col p-6 ${large ? "border-2 border-dia-yellow sm:p-8" : ""} ${className}`}
       lang={q.locale}
     >
       <p
@@ -23,14 +23,14 @@ function QuoteCard({ q, locale, large = false, className = "" }: { q: Quote; loc
         <span className="text-dia-ink/30">{"★".repeat(5 - q.stars)}</span>
       </p>
       <blockquote
-        className={`mt-3 flex-1 whitespace-pre-wrap text-dia-ink ${large ? "text-xl font-semibold leading-snug sm:text-2xl" : ""}`}
+        className={`mt-3 flex-1 whitespace-pre-wrap text-white ${large ? "text-xl font-semibold leading-snug sm:text-2xl" : ""}`}
       >
         &ldquo;{q.quote}&rdquo;
       </blockquote>
-      <figcaption className="mt-4 border-t border-dia-ink/15 pt-3">
-        <span className="block font-bold text-dia-ink">{q.author}</span>
-        <span className="mt-1 block text-sm text-dia-ink-2">
-          <span className="font-semibold text-dia-red-text">{pick(locale, { es: "Reseña de Google", en: "Google review", pl: "Opinia z Google" })}</span> · {q.date}
+      <figcaption className="mt-4 border-t border-white/15 pt-3">
+        <span className="block font-bold text-white">{q.author}</span>
+        <span className="mt-1 block text-sm text-white/80">
+          <span className="font-semibold text-dia-yellow">{pick(locale, { es: "Reseña de Google", en: "Google review", pl: "Opinia z Google" })}</span> · {q.date}
         </span>
       </figcaption>
     </figure>
@@ -54,7 +54,7 @@ export default function Reviews({ locale, layout = "grid" }: { locale: Locale; l
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="dia-pad bg-dia-paper text-dia-ink"
+      className="dia-pad dia-section"
     >
       <div className="container-site">
         <SectionHeading
@@ -62,7 +62,7 @@ export default function Reviews({ locale, layout = "grid" }: { locale: Locale; l
           tone="dia"
           title={pick(locale, { es: "Lo que dicen en Google", en: "What drivers say on Google", pl: "Co piszą kierowcy w Google" })}
         >
-          <p className="mt-4 text-dia-ink-2">
+          <p className="mt-4 text-white/80">
             {pick(locale, {
               es: "Algunas opiniones de nuestros clientes en Google:",
               en: "A few things customers wrote on Google:",
@@ -70,14 +70,14 @@ export default function Reviews({ locale, layout = "grid" }: { locale: Locale; l
             })}
           </p>
           <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="display text-[3.5rem] leading-none">
+            <span className="display text-[2.25rem] leading-none md:text-[3.5rem]">
               {locale === "pl" ? BUSINESS.ratingValuePl : BUSINESS.ratingValue}
             </span>
             <span className="rounded-full bg-dia-yellow px-2.5 py-1 text-lg leading-none tracking-[0.15em] text-dia-ink" aria-hidden>
               {"★".repeat(Math.round(Number(BUSINESS.ratingValue)))}
               <span className="text-dia-ink/30">{"★".repeat(5 - Math.round(Number(BUSINESS.ratingValue)))}</span>
             </span>
-            <span className="font-semibold text-dia-ink-2">
+            <span className="font-semibold text-white/80">
               {pick(locale, {
                 es: `${BUSINESS.reviewCount} reseñas en Google`,
                 en: `${BUSINESS.reviewCount} Google reviews`,
@@ -86,7 +86,7 @@ export default function Reviews({ locale, layout = "grid" }: { locale: Locale; l
             </span>
           </p>
           {locale === "pl" ? (
-            <p className="mt-2 text-sm font-semibold text-dia-ink-2">Opinie klientów z Google (oryginalny język)</p>
+            <p className="mt-2 text-sm font-semibold text-white/80">Opinie klientów z Google (oryginalny język)</p>
           ) : null}
         </SectionHeading>
 

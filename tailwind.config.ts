@@ -16,16 +16,16 @@ const config: Config = {
           /** Lighter red for small text on black (6.35:1). Brand red fails AA below 24px. */
           "red-text": "#FF5A5A",
         },
-        /* "Taller de Día" (szkic 1): light paper theme, see docs-szkic/brand.md */
+        /* "Taller de Día" v2 (szkic 1): black-and-yellow like the shop sign, see DESIGN.md */
         dia: {
-          paper: "#F6F1E6",
-          card: "#FFFFFF",
-          ink: "#111111",
-          "ink-2": "#4A4A4A",
-          yellow: "#F4C20D",
-          red: "#E01E1E",
-          "red-text": "#B3120F",
+          /* Page ground: header, hero, almost every section, footer */
           night: "#0D0D0D",
+          /* Cards, a step lighter than the ground */
+          card: "#141414",
+          /* Ink: text on yellow only (11.30:1), never text on black */
+          ink: "#111111",
+          /* Brand yellow: Call, prices, sticker, tags, steps band, CTA band. Carries ink text only. */
+          yellow: "#F4C20D",
           /* #1FA855 is 3.09:1 and #168A44 4.42:1 with white; #157F3F passes at 5.07:1 */
           wa: "#157F3F",
         },

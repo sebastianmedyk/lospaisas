@@ -66,7 +66,7 @@ export default function ServiceCards({
     /* "Taller de Día" home grid: used, new, balancing, alignment, repair, mobile */
     const diaTag = (index: number) =>
       index === 1
-        ? { text: pick(locale, { es: "Usadas", en: "Used", pl: "Używane" }), cls: "bg-dia-red text-white" }
+        ? { text: pick(locale, { es: "Usadas", en: "Used", pl: "Używane" }), cls: "bg-dia-yellow text-dia-ink" }
         : index === 0
           ? { text: pick(locale, { es: "Nuevas", en: "New", pl: "Nowe" }), cls: "bg-dia-yellow text-dia-ink" }
           : null;
@@ -80,7 +80,7 @@ export default function ServiceCards({
               <Reveal className="h-full">
                 <Link
                   href={serviceHref(locale, index)}
-                  className="card-dia group flex h-full flex-col overflow-hidden transition hover:border-dia-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-ink focus-visible:ring-offset-2"
+                  className="card-dia group flex h-full flex-col overflow-hidden transition hover:border-dia-yellow focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-dia-night"
                 >
                   <span className="relative block aspect-[4/3] overflow-hidden bg-dia-ink">
                     <Image
@@ -98,9 +98,9 @@ export default function ServiceCards({
                     ) : null}
                   </span>
                   <span className="flex flex-1 flex-col p-6">
-                    <Heading className="h3-dia text-dia-ink">{items[index].title}</Heading>
-                    <span className="mt-2 flex-1 text-[1.0625rem] leading-relaxed text-dia-ink-2">{items[index].description}</span>
-                    <span className="mt-4 text-sm font-bold uppercase tracking-wide text-dia-ink" aria-hidden>
+                    <Heading className="h3-dia text-white">{items[index].title}</Heading>
+                    <span className="mt-2 flex-1 text-[1.0625rem] leading-relaxed text-white/80">{items[index].description}</span>
+                    <span className="mt-4 text-sm font-bold uppercase tracking-wide text-dia-yellow" aria-hidden>
                       {t.services.view} →
                     </span>
                   </span>

@@ -10,7 +10,7 @@ export default function MobileBar() {
   return (
     <nav
       aria-label={t.hero.floatingCallAria}
-      className="fixed inset-x-0 bottom-0 z-[60] grid grid-cols-2 gap-2 border-t border-dia-ink/15 bg-dia-paper px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-[60] grid grid-cols-2 gap-2 border-t border-white/15 bg-dia-night px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
     >
       <a href={BUSINESS.phoneTel} className="pill-call px-3">
         <PhoneIcon className="h-5 w-5" />

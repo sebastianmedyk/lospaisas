@@ -14,3 +14,6 @@
 
 ## Podstrona: Llantas usadas (/servicios/llantas-usadas)
 Hero z H1 usługi, naklejka "$65 desde", CTA, zdjęcie. Sekcja "Qué incluye" (z istniejącej treści strony), cena + warunki, zdjęcie, FAQ, pasek CTA (Llamar + WhatsApp), linki do pokrewnych usług. Ten sam system komponentów co home.
+
+## v2 paleta (struktura bez zmian)
+Te same sekcje co wyżej. Tła: prawie wszystkie `#0D0D0D`. Karty `#141414`. Jeden mocny pas żółty zostaje przy krokach („Así de fácil”) i przy końcowym CTA band — czarny tekst. Header i stopka czarne, żółty akcent (logo LP, linia, CTA).

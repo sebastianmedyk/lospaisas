@@ -6,7 +6,7 @@ import { MapPinIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
 
 /**
  * Call + WhatsApp + Directions. Shared by hero, page heroes and CTA band.
- * tone "dia" (Taller de Día sketch): black pill = call, green pill = WhatsApp, white outlined pill = directions.
+ * tone "dia" (Taller de Día sketch): yellow pill = call (ink pill inside a yellow band), green pill = WhatsApp, yellow-outlined pill = directions.
  * tone "dark": the previous look, kept for pages outside the sketch.
  */
 export default function CtaButtons({
@@ -31,7 +31,7 @@ export default function CtaButtons({
         <a href={BUSINESS.phoneTel} className="pill-call col-span-2">
           <PhoneIcon className="h-5 w-5 shrink-0" />
           <span>
-            {t.hero.ctaCall} <span className="whitespace-nowrap font-semibold text-white/80">{BUSINESS.phoneDisplay}</span>
+            {t.hero.ctaCall} <span className="whitespace-nowrap font-semibold">{BUSINESS.phoneDisplay}</span>
           </span>
         </a>
         <a

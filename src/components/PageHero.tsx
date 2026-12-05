@@ -36,19 +36,19 @@ export default function PageHero({
   extra?: ReactNode;
   cta?: boolean;
   locale?: Locale;
-  /** "dia" = Taller de Día sketch: paper background, two columns with a real photo. */
+  /** "dia" = Taller de Día sketch: black background, two columns with a real photo. */
   tone?: "dark" | "dia";
   photo?: Photo;
-  /** Decorative element pinned to the photo (e.g. the red price sticker). */
+  /** Decorative element pinned to the photo (e.g. the yellow price sticker). */
   sticker?: ReactNode;
 }) {
   if (tone === "dia") {
     const img = asCard(photo ?? PHOTOS.storefront);
     return (
-      <header className="dia-gutter bg-dia-paper text-dia-ink">
+      <header className="dia-gutter bg-dia-night text-white">
         <div className="container-site grid gap-8 pb-16 pt-6 sm:pt-8 md:grid-cols-12 md:items-center md:gap-10 md:pb-20">
           <div className="md:col-span-7">
-            <nav className="mb-4 flex flex-wrap items-center gap-x-2 text-sm font-semibold text-dia-ink-2" aria-label={breadcrumbLabel}>
+            <nav className="mb-4 flex flex-wrap items-center gap-x-2 text-sm font-semibold text-white/80" aria-label={breadcrumbLabel}>
               {crumbs.map((crumb, index) => (
                 <span key={`${crumb.name}-${index}`} className="inline-flex items-center gap-2">
                   {index > 0 ? <span aria-hidden>/</span> : null}
@@ -57,7 +57,7 @@ export default function PageHero({
                       {crumb.name}
                     </Link>
                   ) : (
-                    <span className="text-dia-ink">{crumb.name}</span>
+                    <span className="text-white">{crumb.name}</span>
                   )}
                 </span>
               ))}

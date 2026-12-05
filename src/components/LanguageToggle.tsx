@@ -22,7 +22,7 @@ export default function LanguageToggle({ liveLocales }: { liveLocales?: Locale[]
 
   return (
     <div
-      className="inline-flex rounded-full border-2 border-dia-ink bg-white"
+      className="inline-flex rounded-full border-2 border-white/25 bg-transparent"
       role="group"
       aria-label={t.a11y.language}
     >
@@ -33,8 +33,8 @@ export default function LanguageToggle({ liveLocales }: { liveLocales?: Locale[]
             key={code}
             type="button"
             onClick={() => switchTo(code)}
-            className={`min-h-[44px] min-w-[44px] rounded-full px-2 text-xs font-bold uppercase tracking-wide transition focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-ink ${
-              active ? "bg-dia-ink text-white" : "text-dia-ink hover:bg-dia-yellow"
+            className={`min-h-[44px] min-w-[44px] rounded-full px-2 text-xs font-bold uppercase tracking-wide transition focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-yellow ${
+              active ? "bg-dia-yellow text-dia-ink" : "text-white hover:bg-white/10"
             }`}
             aria-pressed={active}
           >

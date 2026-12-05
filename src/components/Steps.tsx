@@ -17,7 +17,7 @@ export default function Steps() {
   const { t, locale } = useLanguage();
   const s = t.design.steps;
   return (
-    <section id="steps" aria-labelledby="steps-heading" className="dia-pad bg-dia-yellow text-dia-ink">
+    <section id="steps" aria-labelledby="steps-heading" className="dia-pad on-yellow">
       <div className="container-site">
         <h2 id="steps-heading" className="h2-dia">
           {s.title}
@@ -26,7 +26,7 @@ export default function Steps() {
           {s.items.map((step, i) => {
             const photo = STEP_PHOTOS[i];
             return (
-              <li key={step.title} className="flex max-w-none flex-col overflow-hidden rounded-card border-2 border-dia-ink bg-white">
+              <li key={step.title} className="flex max-w-none flex-col overflow-hidden rounded-card border-2 border-dia-ink bg-dia-card text-white">
                 {photo ? (
                   <span className="relative block aspect-[16/9] border-b-2 border-dia-ink bg-dia-ink">
                     <Image
@@ -41,12 +41,12 @@ export default function Steps() {
                 ) : null}
                 <span className="flex flex-1 flex-col p-6">
                   <span className="flex items-baseline gap-3">
-                    <span className="display text-[2.5rem] leading-none text-dia-red-text" aria-hidden>
+                    <span className="display text-[2.5rem] leading-none text-dia-yellow" aria-hidden>
                       {i + 1}
                     </span>
                     <h3 className="h3-dia">{step.title}</h3>
                   </span>
-                  <p className="mt-3 text-[1.0625rem] leading-relaxed text-dia-ink-2">{step.text}</p>
+                  <p className="mt-3 text-[1.0625rem] leading-relaxed text-white/80">{step.text}</p>
                 </span>
               </li>
             );

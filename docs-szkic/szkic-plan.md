@@ -52,3 +52,28 @@ CTA Llamar + WhatsApp nad foldem (hero: H1 → naklejka → CTA → zdjęcie). M
 - Opinie: zdjęcie + wyróżniona opinia, reszta w siatce wyrównanej do góry (bez pustych pól).
 - Focus ink zamiast żółtego (1.3:1 na papierze), skip link ciemny, `scroll-padding` pod sticky header i MobileBar; MobileBar i header nieprzezroczyste.
 - DESIGN.md opisuje teraz system Taller de Día. Wynik: tsc + build OK, `impeccable detect` 0 anty-wzorców na / i /servicios/llantas-usadas (przed: 12).
+
+## v2 czarno-żółty (przed implementacją)
+Feedback Hernana: kolory jak biznes — czarny, żółty, czarny. Zachować layout, karty cen, zdjęcia, copy i wygrane polerowania v1 (brak reveal, H1 ≤76px, linie <80, jeden styl CTA, naklejka w kadrze, zdjęcia w sekcjach). Paleta i tokeny `dia.*` przechodzą na `#0D0D0D` / `#141414` / `#F4C20D` / biały tekst. Czerwień i papier wychodzą. Referencja: DESIGN-ref-binance.md (zasady, nie kolory Binance). Szczegóły po wdrożeniu dopisać tutaj.
+
+## v2 implementacja
+- Tokeny `dia.*`: night #0D0D0D · card #141414 · yellow #F4C20D · ink #111111 (tylko na żółtym) · wa #157F3F. Usunięte: paper, red, red-text, ink-2, białe karty.
+- globals.css: `.dia` = night + biały tekst; `.dia-section` (night + hairline white/10 zamiast naprzemiennych teł); `.on-yellow` (Steps, CtaBand) z wariantem pigułek: Llamar ink/żółty tekst, ghost z obrysem ink.
+- Pigułki: Llamar żółty/ink (hover #FFD43A), WhatsApp zielony/biały, ghost przezroczysty z 2px żółtym obrysem (hover żółty/ink). Rozmiar 52px bez zmian.
+- `.marker` = pełny żółty blok z tekstem ink (półmarker zostawiłby górę liter czarną na czarnym). `.sticker` i tagi Usadas/Nuevas żółte z ink, naklejka z 4px pierścieniem ink.
+- Karty `.card-price` 2px żółty obrys na #141414, `.card-dia` 1px white/15; ceny żółte; numery kroków i „Reseña de Google” żółte. Focus: żółty na czarnym, ink w pasach żółtych; skip link żółty.
+- Header night + 2px żółta linia, LanguageToggle aktywny żółty/ink, MobileBar night; themeColor light → #0D0D0D.
+- Zmienione komponenty: HeroSplit, PageHero, PriceStrip, Services, ServiceCards, Steps, Reviews, HomeIntro, KeyFacts, Faq, Location, GalleryStrip, LocalPageView, CtaBand, CtaButtons, RatingBadge, LanguageToggle, MobileBar, SectionHeading, UsedPriceLine, Header, RootDocument. Copy/i18n bez zmian.
+- Kontrast: biały/night 19.44, white/80 12.48, ink/żółty 11.30, żółty/night 11.63, biały/WA 5.07. Granice kart opierają się na obrysach (card vs night 1.05).
+- Poza zakresem: favicon `src/app/icon.svg` (czerwona kropka, produkcyjny asset) i `brand.*` dla stron spoza szkicu.
+- Wynik: `tsc --noEmit` + `next build` OK.
+
+## v2 polerowanie (2026-12-05, Taste + Impeccable na buildzie :3931)
+- Taste (quick, 1440+390): 52 FAIL/52 WARN → 50/51; Impeccable `/` i `/servicios/llantas-usadas`: 0 anty-wzorców na końcu.
+- H1: żółty marker inline przy lh 0.95 zasłaniał dół „Y NUEVAS” → w H1 jeden żółty blok (inline-block, lh 1.1, padding 0.2em); cut-text PASS.
+- H1 desktop 76 → 68px (lg 64px), bo poprawiony marker podniósł H1 i Impeccable zgłosił oversized-h1; mieści się w limicie ≤76px.
+- Ocena „4.4” w opiniach: 56px → 36px na mobile (była większa od H1, heading-scale FAIL), 56px od md.
+- Fokus: `:focus-visible { transition: none }` — ring pojawia się od razu (wcześniej fade-in box-shadow).
+- Przycisk „Menú”: obrys biały 25% → żółty 2px, jeden styl drugorzędny jak pill-ghost.
+- Bez zmian: reguły „sekcja = 1 ekran”, container-edges, no-visual/card-visual, copy nagłówków — wymagają przebudowy layoutu/copy lub nowych grafik.
+- Do zrobienia osobno: `/contacto` ma etykiety 10,4px (poniżej brandu ≥12px) i eyebrow nad H1; baner cookies GTM generuje fałszywe FAIL-e.

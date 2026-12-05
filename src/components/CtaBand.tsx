@@ -11,7 +11,7 @@ export default function CtaBand() {
   const { t, locale } = useLanguage();
   return (
     <section
-      className="dia-pad bg-dia-yellow text-dia-ink"
+      className="dia-pad on-yellow"
       aria-label={pick(locale, { es: "Contacto rápido", en: "Quick contact", pl: "Szybki kontakt" })}
     >
       <Reveal className="container-site">
@@ -20,7 +20,7 @@ export default function CtaBand() {
             <p className="display text-[2.5rem] sm:text-[3.25rem]">
               {pick(locale, { es: "¿Necesitas llantas hoy?", en: "Need tires today?", pl: "Potrzebujesz opon dziś?" })}
             </p>
-            <p className="mt-3 text-dia-ink">
+            <p className="mt-3">
               <a href={BUSINESS.phoneTel} className="font-bold underline underline-offset-4">
                 {BUSINESS.phoneDisplay}
               </a>{" "}

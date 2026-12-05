@@ -29,10 +29,10 @@ export default function Header({ liveLocales }: { liveLocales?: Locale[] } = {})
   ];
 
   const focusRing =
-    "focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-ink focus-visible:ring-offset-2 focus-visible:ring-offset-dia-paper";
+    "focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-dia-night";
 
   return (
-    <header className="dia-gutter sticky top-0 z-50 border-b border-dia-ink/10 bg-dia-paper text-dia-ink">
+    <header className="dia-gutter sticky top-0 z-50 border-b-2 border-dia-yellow bg-dia-night text-white">
       <a href="#main-content" className="skip-to-content">
         {t.a11y.skipToContent}
       </a>
@@ -46,7 +46,7 @@ export default function Header({ liveLocales }: { liveLocales?: Locale[] } = {})
           </span>
           <span className="flex flex-col leading-none">
             <span className="display whitespace-nowrap text-[1.35rem] sm:text-2xl">Los Paisas</span>
-            <span className="mt-1 whitespace-nowrap font-sans text-xs font-bold uppercase tracking-[0.14em] text-dia-ink-2">
+            <span className="mt-1 whitespace-nowrap font-sans text-xs font-bold uppercase tracking-[0.14em] text-white/80">
               Tires Shop
             </span>
           </span>
@@ -57,7 +57,7 @@ export default function Header({ liveLocales }: { liveLocales?: Locale[] } = {})
             <Link
               key={link.href}
               href={link.href}
-              className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-2.5 text-[0.9375rem] font-semibold text-dia-ink transition hover:bg-dia-yellow ${focusRing}`}
+              className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-2.5 text-[0.9375rem] font-semibold text-white transition hover:bg-dia-yellow hover:text-dia-ink ${focusRing}`}
             >
               {link.label}
             </Link>
@@ -73,7 +73,7 @@ export default function Header({ liveLocales }: { liveLocales?: Locale[] } = {})
           </a>
           <button
             type="button"
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-dia-ink bg-white text-dia-ink xl:hidden ${focusRing}`}
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-dia-yellow bg-transparent text-white xl:hidden ${focusRing}`}
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={t.a11y.menu}
@@ -90,14 +90,14 @@ export default function Header({ liveLocales }: { liveLocales?: Locale[] } = {})
       </div>
 
       {open && (
-        <div id="mobile-nav" className="container-site border-t border-dia-ink/10 bg-dia-paper pb-5 pt-3 xl:hidden">
+        <div id="mobile-nav" className="container-site border-t border-white/15 bg-dia-night pb-5 pt-3 xl:hidden">
           <nav className="flex flex-col" aria-label={t.a11y.mobileNav}>
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className={`flex min-h-[52px] items-center border-b border-dia-ink/10 px-1 display text-[1.6rem] text-dia-ink ${focusRing}`}
+                className={`flex min-h-[52px] items-center border-b border-white/15 px-1 display text-[1.6rem] text-white ${focusRing}`}
               >
                 {link.label}
               </Link>

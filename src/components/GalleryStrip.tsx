@@ -11,7 +11,7 @@ export default function GalleryStrip() {
   const { t, locale } = useLanguage();
   const photos = GALLERY_STRIP.map((g) => ({ src: galleryFile(g), width: g.width, height: g.height, alt: g.alt }));
   return (
-    <section id="gallery" aria-labelledby="gallery-heading" className="dia-pad bg-white text-dia-ink">
+    <section id="gallery" aria-labelledby="gallery-heading" className="dia-pad dia-section">
       <div className="container-site">
         <h2 id="gallery-heading" className="h2-dia">
           {t.nav.gallery}

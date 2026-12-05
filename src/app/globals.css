@@ -6,7 +6,6 @@
   --brand-bg: #0d0d0d;
   --brand-surface: #141414;
   --brand-gold: #f4c20d;
-  --brand-red: #e01e1e;
   --cut-sm: 8px;
   --cut-md: 12px;
 }
@@ -109,17 +108,26 @@ main[id] {
 
 .skip-to-content:focus {
   top: 1rem;
-  background: #111111;
-  color: #ffffff;
-  outline: 3px solid #111111;
+  background: #f4c20d;
+  color: #111111;
+  outline: 3px solid #f4c20d;
   outline-offset: 3px;
-  box-shadow: 0 0 0 3px #f4c20d;
+  box-shadow: 0 0 0 3px #111111;
 }
 
-/* Light "Taller de Día" chrome: ink focus ring (yellow on paper is 1.3:1) */
+/* "Taller de Día" v2: yellow focus on black (11.63:1), ink focus inside yellow bands (11.30:1) */
 .dia :focus-visible,
-header :focus-visible {
+header :focus-visible,
+footer :focus-visible {
+  outline-color: #f4c20d;
+}
+.on-yellow :focus-visible {
   outline-color: #111111;
+}
+
+/* v2: the focus ring appears at once (no fade-in via `transition` on box-shadow) */
+:focus-visible {
+  transition: none !important;
 }
 
 /* Keep focused controls clear of the sticky header and the mobile action bar */
@@ -358,18 +366,18 @@ html {
 }
 
 /* ------------------------------------------------------------------
- * "Taller de Día" (szkic 1) — light paper theme. docs-szkic/brand.md
- * Every themed section sets its own background, so pages outside the
- * sketch (blog, catalog, gallery) keep working on the dark body.
+ * "Taller de Día" v2 (szkic 1) — black and yellow like the shop sign.
+ * Ground #0D0D0D, cards #141414, yellow #F4C20D with ink #111111 text.
+ * White text only on black; yellow carries ink text only. See DESIGN.md.
  * ------------------------------------------------------------------ */
 @layer components {
   .dia {
-    @apply bg-dia-paper text-dia-ink;
+    @apply bg-dia-night text-white;
     font-size: 1.0625rem;
     line-height: 1.55;
     font-weight: 400;
   }
-  /* Readable measure and even wrapping everywhere in the light theme */
+  /* Readable measure and even wrapping everywhere in the sketch */
   /* Figtree runs wide: 52ch is ~75 characters of real text */
   :where(.dia, footer) :where(p, li, blockquote, dd, summary) {
     max-width: 52ch;
@@ -387,6 +395,14 @@ html {
   .dia-gutter {
     @apply px-4 sm:px-6 lg:px-8;
   }
+  /* Black section: same ground as the page, a hairline marks the seam between sections */
+  .dia-section {
+    @apply border-t border-white/10 bg-dia-night text-white;
+  }
+  /* Yellow band (steps, closing CTA): ink text, ink focus, ink buttons */
+  .on-yellow {
+    @apply bg-dia-yellow text-dia-ink;
+  }
 
   /* Display face: flat uppercase, only for headings and prices */
   .display {
@@ -396,9 +412,9 @@ html {
     line-height: 0.95;
   }
 
-  /* Heading ramp: h1 hero 44 -> 76px, h2 36 -> 52px, h3 one size (24 -> 28px) */
+  /* Heading ramp: h1 hero 44 -> 68px (v2, brand cap 76), h2 36 -> 52px, h3 one size (24 -> 28px) */
   .h1-dia {
-    @apply display text-[2.75rem] sm:text-[3.5rem] lg:text-[4.5rem] xl:text-[4.75rem];
+    @apply display text-[2.75rem] sm:text-[3.5rem] lg:text-[4rem] xl:text-[4.25rem];
   }
   .h2-dia {
     @apply display text-[2.25rem] sm:text-[2.75rem] lg:text-[3.25rem];
@@ -407,52 +423,71 @@ html {
     @apply display text-[1.5rem] leading-[1.05] sm:text-[1.75rem];
   }
 
-  /* Yellow marker behind a word or line; text stays ink */
+  /* Yellow block behind a word or line, like the sign; text is always ink.
+     Full height: a half marker would leave the top of ink letters on black. */
   .marker {
-    @apply text-dia-ink;
-    background: linear-gradient(transparent 58%, #f4c20d 58%, #f4c20d 92%, transparent 92%);
+    @apply bg-dia-yellow text-dia-ink;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
-    padding: 0 0.12em;
+    padding: 0.04em 0.14em 0;
+  }
+  /* v2: in the tight H1 (line-height 0.95) an inline marker that wraps paints over the line above;
+     one solid block instead */
+  .h1-dia .marker {
+    display: inline-block;
+    line-height: 1.1;
+    padding: 0.2em 0.14em;
   }
 
   /* Pill buttons: one shape, one height (52px), one label size. One look per action:
-     call = ink, WhatsApp = green, everything secondary = white with an ink outline. */
+     call = yellow with ink, WhatsApp = green with white, secondary = black with a yellow outline. */
   .pill {
-    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 text-base font-bold transition duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-ink focus-visible:ring-offset-2 focus-visible:ring-offset-dia-paper active:scale-[0.98];
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 text-base font-bold transition duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-dia-night active:scale-[0.98];
   }
   .pill-call {
-    @apply pill bg-dia-ink text-white hover:bg-[#2a2a2a];
+    @apply pill bg-dia-yellow text-dia-ink hover:bg-[#FFD43A];
   }
   .pill-wa {
     @apply pill bg-dia-wa text-white hover:bg-[#106b34];
   }
   .pill-ghost {
-    @apply pill border-2 border-dia-ink bg-white text-dia-ink hover:bg-dia-yellow;
+    @apply pill border-2 border-dia-yellow bg-transparent text-white hover:bg-dia-yellow hover:text-dia-ink;
+  }
+  /* Inside a yellow band the yellow pill would vanish: Call turns ink with yellow text,
+     secondary turns ink-outlined. Same shape and size. */
+  .on-yellow .pill-call {
+    @apply bg-dia-ink text-dia-yellow hover:bg-[#2a2a2a];
+  }
+  .on-yellow .pill-ghost {
+    @apply border-dia-ink text-dia-ink hover:bg-dia-ink hover:text-dia-yellow;
+  }
+  .on-yellow .pill:focus-visible {
+    --tw-ring-color: #111111;
+    --tw-ring-offset-color: #f4c20d;
   }
 
-  /* Cards */
+  /* Cards: a step lighter than the ground */
   .card-dia {
-    @apply rounded-card border border-dia-ink/15 bg-white;
+    @apply rounded-card border border-white/15 bg-dia-card;
   }
-  /* Price tag card: thick ink outline */
+  /* Price tag card: 2px yellow outline */
   .card-price {
-    @apply rounded-card border-2 border-dia-ink bg-white;
+    @apply rounded-card border-2 border-dia-yellow bg-dia-card;
   }
 
-  /* Red round price sticker */
+  /* Round price sticker: yellow, ink text, ink ring so it reads on any photo */
   .sticker {
-    @apply inline-flex aspect-square flex-col items-center justify-center rounded-full bg-dia-red text-center text-white;
+    @apply inline-flex aspect-square flex-col items-center justify-center rounded-full bg-dia-yellow text-center text-dia-ink;
   }
 
   .link-dia {
-    @apply font-semibold text-dia-ink underline decoration-dia-yellow decoration-[3px] underline-offset-4 hover:decoration-dia-ink;
+    @apply font-semibold text-white underline decoration-dia-yellow decoration-[3px] underline-offset-4 hover:text-dia-yellow;
   }
 
-  /* Long-form copy inside the light theme */
+  /* Long-form copy inside the sketch */
   .dia-prose p,
   .dia-prose li {
-    @apply text-dia-ink;
+    @apply text-white/80;
   }
   .dia-prose a {
     @apply link-dia;
