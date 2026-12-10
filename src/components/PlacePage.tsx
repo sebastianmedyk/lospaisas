@@ -1,4 +1,3 @@
-import MapFacade from "@/components/MapFacade";
 import PhotoStrip from "@/components/PhotoStrip";
 import { PHOTOS } from "@/lib/photos";
 import Link from "next/link";
@@ -175,7 +174,14 @@ function LocationBody({ locale }: { locale: Locale }) {
   return (
     <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
       <div className="cut-md order-first overflow-hidden rounded-none border border-white/15 bg-black/40 lg:order-last lg:sticky lg:top-24 lg:self-start">
-        <MapFacade locale={locale} title={t.location.mapTitle} className="h-[300px] min-h-[300px] sm:h-[380px] lg:h-[480px]" />
+        <iframe
+          title={t.location.mapTitle}
+          src={BUSINESS.mapsEmbed}
+          className="h-[300px] w-full min-h-[300px] border-0 sm:h-[380px] lg:h-[480px]"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
       </div>
       <div className="space-y-6">
         <NapFacts locale={locale} />
@@ -258,7 +264,14 @@ function ContactBody({ locale }: { locale: Locale }) {
       </div>
       <div className="relative mx-auto w-full max-w-md lg:max-w-none">
         <div className="cut-md mb-6 overflow-hidden rounded-none border border-white/15 bg-black/40">
-          <MapFacade locale={locale} title={t.location.mapTitle} className="h-[280px] min-h-[280px] sm:h-[360px] sm:min-h-[360px]" />
+          <iframe
+            title={t.location.mapTitle}
+            src={BUSINESS.mapsEmbed}
+            className="h-[280px] w-full min-h-[280px] border-0 sm:h-[360px] sm:min-h-[360px]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         </div>
         <PhotoStrip photos={[PHOTOS.office]} locale={locale} className="mb-6" />
         <PromoPanel imageSrc={`/brand/locale/balance-${promoLocale(locale)}.webp`} alt={t.promo.balance} />
