@@ -1,5 +1,6 @@
 ---
-title: "Llantas LT para trocas de trabajo y SUVs en West Palm Beach"
+title: "Llantas LT para trocas de trabajo y SUVs"
+h1: "Llantas LT para trocas de trabajo y SUVs en West Palm Beach"
 description: "Las trocas de trabajo necesitan llantas LT, hechas para más carga. Diferencia entre LT y P, y medidas LT disponibles en Los Paisas, montadas y balanceadas."
 date: "2026-12-15"
 locale: es

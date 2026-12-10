@@ -1,5 +1,6 @@
 ---
-title: "Opona traci powietrze po burzy? Szukamy nieszczelności"
+title: "Opona traci powietrze po burzy? Znajdź ubytek"
+h1: "Opona traci powietrze po burzy? Szukamy nieszczelności"
 description: "Po burzy na drogach leżą gwoździe i gruz, a powolny wyciek pojawia się dzień później. Jak Los Paisas znajduje nieszczelność, naprawia lub wymienia oponę."
 date: "2026-12-22"
 locale: pl

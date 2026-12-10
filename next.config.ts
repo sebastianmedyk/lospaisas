@@ -50,6 +50,7 @@ const SECURITY_HEADERS: { key: string; value: string }[] = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: { globalNotFound: true },
   images: {
     unoptimized: true,
   },

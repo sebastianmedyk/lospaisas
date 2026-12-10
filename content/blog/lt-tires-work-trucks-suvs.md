@@ -1,5 +1,6 @@
 ---
-title: "LT Tires for Work Trucks and SUVs in West Palm Beach"
+title: "LT Tires for Work Trucks and SUVs"
+h1: "LT Tires for Work Trucks and SUVs in West Palm Beach"
 description: "Light trucks need LT tires built for heavier loads and daily work. How LT differs from P-metric, and LT sizes at Los Paisas, mounted and balanced."
 date: "2026-12-14"
 locale: en
