@@ -1,5 +1,6 @@
 ---
-title: "Hurricane Season in Palm Beach County: Tire Prep Checklist"
+title: "Hurricane Season Tire Prep, Palm Beach County"
+h1: "Hurricane Season in Palm Beach County: Tire Prep Checklist"
 description: "Get tires ready before a storm in Palm Beach County: pressure, tread, the spare, and what to keep in the car. Checklist from Los Paisas Tires Shop."
 date: "2026-10-23"
 locale: en

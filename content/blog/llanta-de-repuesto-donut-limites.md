@@ -1,5 +1,6 @@
 ---
-title: "¿Andas con la llanta de repuesto? Conoce sus límites"
+title: "Llanta de repuesto donut: sus límites"
+h1: "¿Andas con la llanta de repuesto? Conoce sus límites"
 description: "La llanta de repuesto tipo donut sirve para llegar al taller, no para todos los días. Sus límites de velocidad y distancia y cómo volver a tu llanta normal."
 date: "2026-11-27"
 locale: es

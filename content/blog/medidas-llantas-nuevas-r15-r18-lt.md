@@ -1,5 +1,6 @@
 ---
-title: "Llantas nuevas R15 a R18 y LT en West Palm Beach"
+title: "Llantas nuevas R15–R18 y LT en West Palm Beach"
+h1: "Llantas nuevas R15 a R18 y LT en West Palm Beach"
 description: "En Los Paisas Tires Shop tenemos llantas nuevas en medidas comunes de R15 a R18 y LT para trocas y SUVs. Mándanos la medida; montamos y balanceamos."
 date: "2026-10-27"
 locale: es
@@ -18,7 +19,7 @@ Buscar llantas nuevas en West Palm Beach casi siempre empieza con una pregunta: 
 - **R17 y R18:** la mayoría de sedanes medianos, minivans y crossovers
 - **Medidas LT:** trocas y SUVs que cargan peso o remolcan
 
-El inventario cambia cada día, así que lo más rápido es mandar la medida antes de venir.
+Lo más rápido es mandar la medida antes de venir para confirmarla.
 
 ## Cómo encontrar tu medida
 
@@ -42,7 +43,7 @@ Página del servicio: [llantas nuevas](/servicios/llantas-nuevas). Relacionado: 
 
 ### ¿Tienen llantas más grandes que R18?
 
-El inventario normal cubre medidas comunes de R15 a R18 y LT. Llama o escribe por WhatsApp con tu medida para revisar otras.
+Las medidas comunes van de R15 a R18 y LT. Llama o escribe por WhatsApp con tu medida para confirmarla.
 
 ### ¿Puedo comprar llantas nuevas sin cita?
 

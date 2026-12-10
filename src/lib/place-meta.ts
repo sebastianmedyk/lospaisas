@@ -57,7 +57,7 @@ const CATALOG_COPY = {
   en: {
     title: "New Tire Prices from $120 – Cosmo Catalog | Los Paisas",
     description:
-      "Cosmo new tire prices from $120 per tire, R15–R18 and SUV/LT. Mounting and balancing included. Call or WhatsApp to confirm your size is in stock.",
+      "Cosmo new tire prices from $120 per tire, R15–R18 and SUV/LT. Mounting and balancing included. Call or WhatsApp to confirm your size before you come.",
     ogAlt: "Cosmo new tire catalog at Los Paisas Tires Shop, West Palm Beach",
   },
   es: {
@@ -67,9 +67,9 @@ const CATALOG_COPY = {
     ogAlt: "Catálogo de llantas nuevas Cosmo en Los Paisas Tires Shop, West Palm Beach",
   },
   pl: {
-    title: "Katalog nowych opon od $120 | Los Paisas Tires Shop, West Palm Beach",
+    title: "Katalog nowych opon Cosmo od $120 | Los Paisas",
     description:
-      "Nowe opony Cosmo R15–R18, od $120 za oponę. Cena z katalogu obejmuje geometrię i wyważanie. Los Paisas Tires Shop, West Palm Beach. Zadzwoń lub napisz na WhatsApp: (561) 429-4041.",
+      "Nowe opony Cosmo R15–R18 od $120 za oponę, z montażem i wyważaniem. Los Paisas Tires Shop, West Palm Beach. Zadzwoń, potwierdzimy Twój rozmiar.",
     ogAlt: "Katalog nowych opon Cosmo w Los Paisas Tires Shop, West Palm Beach",
   },
 } as const;
@@ -134,19 +134,19 @@ const GALLERY_META = {
   en: {
     title: "Tire Shop Photos in West Palm Beach | Los Paisas Tires Shop",
     description:
-      "Real photos of Los Paisas Tires Shop at 1114 S Military Trl, West Palm Beach: storefront, used and new tires, mount and balance, flat tire repair and alignment. Open Sunday. Used tires from $65 with mounting and balancing.",
+      "Real photos of Los Paisas Tires Shop at 1114 S Military Trl, West Palm Beach: storefront, used and new tires, mounting, balancing and repair. Open 7 days.",
     ogAlt: "Storefront of Los Paisas Tires Shop on S Military Trl, West Palm Beach",
   },
   es: {
     title: "Fotos del taller de llantas en West Palm Beach | Los Paisas",
     description:
-      "Fotos reales de Los Paisas Tires Shop, llantera en 1114 S Military Trl, West Palm Beach: fachada, llantas usadas y nuevas, montaje, balanceo y reparación. Abierto también el domingo. Llantas usadas desde $65 con montaje y balanceo.",
+      "Fotos reales de Los Paisas Tires Shop, 1114 S Military Trl, West Palm Beach: fachada, llantas usadas y nuevas, montaje, balanceo y reparación. Abierto 7 días.",
     ogAlt: "Fachada de la llantera Los Paisas Tires Shop en S Military Trl, West Palm Beach",
   },
   pl: {
     title: "Zdjęcia serwisu opon w West Palm Beach | Los Paisas",
     description:
-      "Prawdziwe zdjęcia Los Paisas Tires Shop przy 1114 S Military Trl w West Palm Beach: fasada, opony używane i nowe, montaż, wyważanie i wulkanizacja. Otwarte też w niedzielę. Opony używane od $65 z montażem i wyważaniem.",
+      "Prawdziwe zdjęcia Los Paisas Tires Shop przy 1114 S Military Trl w West Palm Beach: fasada, opony używane i nowe, montaż, wyważanie, naprawa. Czynne 7 dni.",
     ogAlt: "Fasada serwisu opon Los Paisas Tires Shop przy S Military Trl, West Palm Beach",
   },
 } as const;

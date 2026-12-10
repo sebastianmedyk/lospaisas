@@ -30,7 +30,7 @@ Every used tire is checked for tread, sidewall, and DOT date before we sell it. 
 
 ## Key facts
 
-- Used tires from $65, each checked before sale; new tires also in stock.
+- Used tires from $65, each checked before sale; new tires too: call to confirm your size.
 - 1114 S Military Trl, West Palm Beach, FL 33415; open 7 days, 8:00 AM – 7:00 PM; no appointment needed.
 
 **Los Paisas Tires Shop**, **1114 S Military Trl, West Palm Beach, FL 33415** · **(561) 429-4041** (call or WhatsApp) · open **7 days a week, 8:00 AM – 7:00 PM**.

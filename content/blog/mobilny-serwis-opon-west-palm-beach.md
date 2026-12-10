@@ -1,6 +1,6 @@
 ---
 title: "Mobilny serwis opon: co nam powiedzieć"
-description: "Mobilny serwis opon w Palm Beach County z warsztatu przy S Military Trl: West Palm Beach, Greenacres, Palm Springs i okolice. Co nam powiedzieć, zanim przyjedziemy."
+description: "Mobilny serwis opon w Palm Beach County z warsztatu przy S Military Trl: West Palm Beach, Greenacres, Palm Springs. Co nam powiedzieć, zanim przyjedziemy."
 date: "2026-07-15"
 updated: "2026-10-19"
 locale: pl

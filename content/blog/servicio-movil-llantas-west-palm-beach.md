@@ -1,6 +1,6 @@
 ---
 title: "Servicio móvil de llantas: qué decirnos antes"
-description: "¿Necesitas llantas sin llegar al taller? Los Paisas ofrece servicio móvil en Palm Beach County desde S Military Trl — West Palm Beach, Greenacres, Palm Springs y cerca."
+description: "¿Necesitas llantas sin llegar al taller? Servicio móvil en Palm Beach County desde S Military Trl: West Palm Beach, Greenacres y Palm Springs. Qué decirnos."
 date: "2026-07-15"
 updated: "2026-11-05"
 locale: es

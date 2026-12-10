@@ -1,5 +1,6 @@
 ---
-title: "Temporada de huracanes: prepara tus llantas en Palm Beach"
+title: "Huracanes: prepara tus llantas en Palm Beach"
+h1: "Temporada de huracanes: prepara tus llantas en Palm Beach"
 description: "Prepara las llantas antes de un huracán en Palm Beach County: presión, dibujo, llanta de repuesto y qué llevar en el carro. Lista de Los Paisas."
 date: "2026-10-23"
 locale: es

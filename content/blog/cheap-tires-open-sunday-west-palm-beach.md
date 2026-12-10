@@ -48,7 +48,7 @@ Call or WhatsApp **(561) 429-4041** with:
 2. **Used or new**, or ask us to tell you both prices.
 3. **What happened**: nail, slow leak, cut, shaking, or just worn out.
 
-We will tell you what we have in stock and the price before you drive over. If you are not sure about the size, bring the car and we will read it for you.
+We will confirm your size and the price before you drive over. If you are not sure about the size, bring the car and we will read it for you.
 
 ## Sunday on a budget: repair, used or new?
 

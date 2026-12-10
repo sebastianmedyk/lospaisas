@@ -1,5 +1,6 @@
 ---
-title: "Uderzenie w krawężnik lub dziurę? Sprawdź geometrię"
+title: "Krawężnik lub dziura? Sprawdź geometrię"
+h1: "Uderzenie w krawężnik lub dziurę? Sprawdź geometrię"
 description: "Jedno mocne uderzenie w krawężnik lub dziurę może przestawić geometrię kół. Objawy, zużycie jednej krawędzi opony i kontrola przy S Military Trl."
 date: "2026-10-19"
 locale: pl

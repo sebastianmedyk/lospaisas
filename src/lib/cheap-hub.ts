@@ -46,9 +46,9 @@ const XAVIER =
 
 export const CHEAP_HUB: Record<Locale, HubCopy> = {
   en: {
-    title: "Cheapest Tires Near Me in West Palm Beach – Used from $65",
+    title: "Cheap Tires Near Me in West Palm Beach | Used from $65",
     description:
-      "Cheapest tires near me in West Palm Beach: used from $65, new Cosmo from $120. Mounting and balancing included, no hidden fees. Open 7 days incl. Sunday.",
+      "Cheap tires near me in West Palm Beach: used from $65 with mounting and balancing included, new Cosmo from $120. Open 7 days, walk-ins welcome.",
     h1: "Cheapest Tires Near Me in West Palm Beach – Used from $65",
     eyebrow: "1114 S Military Trl · open 7 days",
     crumb: "Cheap tires",
@@ -114,7 +114,7 @@ export const CHEAP_HUB: Record<Locale, HubCopy> = {
         id: "open",
         heading: "Open 7 days, Sunday too – walk in",
         paragraphs: [
-          "We are open Monday through Sunday, 8:00 AM to 7:00 PM. No appointment needed: walk in, or call (561) 429-4041 first with your tire size if you want us to check stock before you drive over. Same-day repairs.",
+          "We are open Monday through Sunday, 8:00 AM to 7:00 PM. No appointment needed: walk in, or call (561) 429-4041 first with your tire size if you want us to confirm your size before you drive over. Same-day repairs.",
           "Approximate times, which depend on traffic in the shop: patch about 15–20 minutes, balancing about 15–20 minutes, alignment about 1 hour, a full set with alignment about 2 hours.",
         ],
       },
@@ -208,9 +208,9 @@ export const CHEAP_HUB: Record<Locale, HubCopy> = {
   },
 
   es: {
-    title: "Las llantas más baratas en West Palm Beach desde $65",
+    title: "Llantas baratas cerca de mí en West Palm Beach | Desde $65",
     description:
-      "Las llantas más baratas cerca de mí en West Palm Beach: usadas desde $65, nuevas desde $120. Montaje y balanceo incluidos. Abierto 7 días, también domingo.",
+      "Llantas baratas cerca de mí: usadas desde $65 con montaje y balanceo incluidos, nuevas Cosmo desde $120. Abierto 7 días, sin cita, también domingo.",
     h1: "Las llantas más baratas en West Palm Beach – usadas desde $65",
     eyebrow: "1114 S Military Trl · abierto 7 días",
     crumb: "Llantas baratas",
@@ -356,9 +356,9 @@ export const CHEAP_HUB: Record<Locale, HubCopy> = {
   },
 
   pl: {
-    title: "Najtańsze opony w West Palm Beach – używane od $65",
+    title: "Tanie opony w West Palm Beach | Używane od $65, 7 dni",
     description:
-      "Najtańsze opony w West Palm Beach: używane od $65, nowe Cosmo od $120. Montaż i wyważenie w cenie, bez ukrytych opłat. Otwarte 7 dni, także w niedzielę.",
+      "Tanie opony w West Palm Beach: używane od $65 z montażem i wyważaniem, nowe Cosmo od $120. Czynne 7 dni, bez umawiania, także w niedzielę.",
     h1: "Najtańsze opony w pobliżu w West Palm Beach – używane od $65",
     eyebrow: "1114 S Military Trl · otwarte 7 dni",
     crumb: "Tanie opony",

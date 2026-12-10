@@ -1,5 +1,6 @@
 ---
-title: "Hit a Curb or Pothole? Check Alignment and Balance"
+title: "Hit a Curb or Pothole? Check Your Alignment"
+h1: "Hit a Curb or Pothole? Check Alignment and Balance"
 description: "One hard hit on a curb or pothole can shift wheel alignment. Signs to watch, why it wears one tire edge, and how Los Paisas checks it on S Military Trl."
 date: "2026-10-19"
 locale: en

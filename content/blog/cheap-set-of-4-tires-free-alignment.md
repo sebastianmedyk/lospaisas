@@ -31,7 +31,7 @@ We tell you honestly whether you need two or four, and we do not push a full set
 
 New Cosmo tires at Los Paisas start **from $120 per tire**. The price depends on the size. You can see sizes and prices for R15 to R18, plus SUV and LT sizes, in the [new tire catalog](/en/catalog).
 
-With every new tire you buy from us, **mounting and balancing are included**. There are **no hidden fees** added at the end. The price you hear before we start is what you pay. If we do not have your size in stock, ask us: we can often order it.
+With every new tire you buy from us, **mounting and balancing are included**. There are **no hidden fees** added at the end. The price you hear before we start is what you pay. If we do not have your size, ask us: we can often order it.
 
 When you compare a set of 4 at different shops, compare the full price for the job: four tires, mounted, balanced, and ideally aligned. That total tells you much more than the price of one tire on its own.
 
@@ -61,7 +61,7 @@ For a side-by-side comparison of used, new and your own tires, see [cheapest tir
 
 ## Walk in any day
 
-Los Paisas Tires Shop is open **7 days a week, 8:00 AM to 7:00 PM**, Sunday included. No appointment needed. The team speaks English and Spanish. Call or WhatsApp **(561) 429-4041** with your size to check stock and price before you come. We take cards, tap-to-pay and cash. We are a tire shop only, so no oil changes, brakes or A/C.
+Los Paisas Tires Shop is open **7 days a week, 8:00 AM to 7:00 PM**, Sunday included. No appointment needed. The team speaks English and Spanish. Call or WhatsApp **(561) 429-4041** with your size to confirm your size and price before you come. We take cards, tap-to-pay and cash. We are a tire shop only, so no oil changes, brakes or A/C.
 
 **Los Paisas Tires Shop** · **1114 S Military Trl, West Palm Beach, FL 33415** · **(561) 429-4041** (call or WhatsApp) · open **Mon–Sun, 8:00 AM – 7:00 PM**.
 
@@ -77,7 +77,7 @@ New tires have a warranty of 4 months or 4,000 miles. Used tires are sold withou
 
 ### Do you have my size?
 
-Check the [new tire catalog](/en/catalog) for sizes and prices, then call or WhatsApp (561) 429-4041 to confirm stock. If we do not have it, we can often order it.
+Check the [new tire catalog](/en/catalog) for sizes and prices, then call or WhatsApp (561) 429-4041 to confirm your size. If we do not have it, we can often order it.
 
 ### How much does a set of 4 new tires cost?
 

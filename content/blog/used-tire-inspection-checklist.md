@@ -1,5 +1,6 @@
 ---
-title: "How We Inspect Used Tires: Tread, Sidewall, DOT Date"
+title: "How We Inspect Used Tires: Tread, Sidewall, DOT"
+h1: "How We Inspect Used Tires: Tread, Sidewall, DOT Date"
 description: "How do you know a used tire is safe? Los Paisas Tires Shop checks tread depth, the sidewall, and the DOT date code on every used tire before sale. From $65."
 date: "2026-11-03"
 locale: en

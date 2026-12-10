@@ -1,5 +1,6 @@
 ---
-title: "New Tires R15 to R18 and LT Sizes in West Palm Beach"
+title: "New Tires R15–R18 and LT in West Palm Beach"
+h1: "New Tires R15 to R18 and LT Sizes in West Palm Beach"
 description: "Los Paisas Tires Shop keeps new tires in common sizes from R15 to R18 plus LT sizes for trucks and SUVs. Send your size, we mount and balance on site."
 date: "2026-10-27"
 locale: en
@@ -12,13 +13,13 @@ keywords:
 
 Looking for new tires in West Palm Beach usually starts with one question: do they have my size? At **Los Paisas Tires Shop** on S Military Trl we keep **new tires in common sizes from R15 to R18**, plus **LT sizes for trucks and SUVs**.
 
-## Which sizes are in stock?
+## Which sizes can I ask for?
 
 - **R15 and R16:** many compact cars and older sedans
 - **R17 and R18:** most midsize sedans, minivans, and crossovers
 - **LT sizes:** pickups and SUVs that carry weight or tow
 
-Stock changes every day, so the fastest way is to send your size before you come.
+The fastest way is to send your size before you come so we can confirm it.
 
 ## How to find your size
 
@@ -42,7 +43,7 @@ Service page: [new tires](/en/services/new-tires). Related: [buying new tires: s
 
 ### Do you have tires bigger than R18?
 
-Our regular stock covers common sizes from R15 to R18 and LT sizes. Call or WhatsApp with your size to check anything else.
+Common sizes run from R15 to R18, plus LT sizes. Call or WhatsApp with your size to confirm it.
 
 ### Can I get new tires without an appointment?
 

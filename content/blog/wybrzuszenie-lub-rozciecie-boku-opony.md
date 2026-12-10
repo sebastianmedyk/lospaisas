@@ -1,5 +1,6 @@
 ---
-title: "Wybrzuszenie lub rozcięcie boku opony: czemu bez naprawy"
+title: "Wybrzuszenie boku opony: czemu bez naprawy"
+h1: "Wybrzuszenie lub rozcięcie boku opony: czemu bez naprawy"
 description: "Wybrzuszenia ani rozcięcia boku opony nie da się bezpiecznie naprawić. Dlaczego łata działa tylko w bieżniku i jak wymieniamy oponę podczas jednej wizyty."
 date: "2026-11-14"
 locale: pl

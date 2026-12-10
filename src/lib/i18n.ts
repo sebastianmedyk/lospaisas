@@ -6,9 +6,9 @@ import { pl } from "@/lib/i18n-pl";
 export const translations = {
   en: {
     meta: {
-      title: "Tire Shop West Palm Beach – Cheap Used Tires from $65 | Los Paisas",
+      title: "Tire Shop in West Palm Beach, Open 7 Days | Used from $65",
       description:
-        "Tire shop in West Palm Beach with cheap used tires from $65 and new from $120, mounting and balancing included. Open 7 days, Sunday too, at 1114 S Military Trl.",
+        "Open 7 days, walk-ins welcome. Used tires from $65 with mounting and balancing included, new Cosmo from $120. 1114 S Military Trl, West Palm Beach.",
       keywords: [
         "tire shop West Palm Beach",
         "used tires Military Trl",
@@ -323,9 +323,9 @@ export const translations = {
             "No. There are no extra fees and no hidden fees at Los Paisas Tires Shop. Balancing and other work is quoted before we start. Call (561) 429-4041.",
         },
         {
-          question: "Can you order a tire size you do not have in stock?",
+          question: "Can you order a tire size that is not on the list?",
           answer:
-            "Yes. New Cosmo tires start at $120 including mounting and balancing (R15–R18 catalog sizes; catalog price includes alignment). If we do not have your size in stock, we can order it. Call (561) 429-4041.",
+            "Yes. New Cosmo tires start at $120 including mounting and balancing (R15–R18 catalog sizes; catalog price includes alignment). If we do not have your size, we can order it. Call (561) 429-4041 to confirm your size.",
         },
         {
           question: "Do you offer air and rim cleaning?",
@@ -384,9 +384,9 @@ export const translations = {
   },
   es: {
     meta: {
-      title: "Llantera en West Palm Beach: llantas baratas desde $65",
+      title: "Llantera en West Palm Beach abierta 7 días | Desde $65",
       description:
-        "Llantera en West Palm Beach con llantas baratas: usadas desde $65, nuevas desde $120, montaje y balanceo incluidos. Abierto 7 días, también domingo.",
+        "Llantera abierta 7 días, sin cita. Llantas usadas desde $65 con montaje y balanceo incluidos, nuevas Cosmo desde $120. 1114 S Military Trl, West Palm Beach.",
       keywords: [
         "llantera West Palm Beach",
         "llantas West Palm Beach",
@@ -702,7 +702,7 @@ export const translations = {
             "No. En Los Paisas Tires Shop no hay cargos extras ni cargos ocultos. El balanceo y el resto del trabajo se cotizan antes de empezar. Llama al (561) 429-4041.",
         },
         {
-          question: "¿Pueden pedir una medida que no tienen en stock?",
+          question: "¿Pueden pedir una medida que no aparece en la lista?",
           answer:
             "Sí. Las llantas nuevas Cosmo empiezan en $120 con montaje y balanceo incluidos (medidas de catálogo R15–R18; el precio de catálogo incluye alineación). Si no tenemos tu medida, la podemos pedir. Llama al (561) 429-4041.",
         },

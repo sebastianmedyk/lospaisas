@@ -4,9 +4,9 @@ import type { DictionaryShape } from "@/lib/i18n";
 /** Polish UI dictionary. NAP (name, address, phone, hours) stays in US format. */
 export const pl: DictionaryShape = {
   meta: {
-    title: "Wulkanizacja West Palm Beach – tanie opony od $65 | Los Paisas",
+    title: "Serwis opon w West Palm Beach, czynny 7 dni | Od $65",
     description:
-      "Wulkanizacja i tanie opony w West Palm Beach: używane od $65, nowe od $120, montaż i wyważanie w cenie. 1114 S Military Trl, także w niedzielę, 8–19.",
+      "Czynne 7 dni, bez umawiania. Używane opony od $65 z montażem i wyważaniem, nowe Cosmo od $120. 1114 S Military Trl, West Palm Beach. Tel. (561) 429-4041.",
     keywords: [
       "serwis opon West Palm Beach",
       "wulkanizacja West Palm Beach",
@@ -282,7 +282,7 @@ export const pl: DictionaryShape = {
           "Nie. W Los Paisas Tires Shop nie ma dodatkowych ani ukrytych opłat. Wyważanie i inne prace wyceniamy przed startem. Telefon: (561) 429-4041.",
       },
       {
-        question: "Czy możecie zamówić rozmiar, którego nie macie na stanie?",
+        question: "Czy możecie zamówić rozmiar, którego nie ma na liście?",
         answer:
           "Tak. Nowe opony Cosmo od $120 z montażem i wyważaniem (rozmiary katalogowe R15–R18; cena katalogowa obejmuje geometrię). Jeśli nie mamy Twojego rozmiaru, możemy go zamówić. Zadzwoń pod (561) 429-4041.",
       },

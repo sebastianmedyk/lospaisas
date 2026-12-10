@@ -1,5 +1,6 @@
 ---
-title: "¿Compraste llantas en línea? Antes de instalarlas"
+title: "¿Compraste llantas en línea? Antes de instalar"
+h1: "¿Compraste llantas en línea? Antes de instalarlas"
 description: "¿Compraste llantas en línea u otro lugar? Los Paisas Tires Shop en S Military Trl instala llantas del cliente — montaje, opción de balanceo, abiertos 7 días."
 date: "2026-08-12"
 updated: "2026-10-19"

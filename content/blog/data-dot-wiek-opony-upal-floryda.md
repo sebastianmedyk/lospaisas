@@ -1,5 +1,6 @@
 ---
-title: "Jak odczytać datę DOT: wiek opony w upale Florydy"
+title: "Data DOT: wiek opony w upale Florydy"
+h1: "Jak odczytać datę DOT: wiek opony w upale Florydy"
 description: "Ostatnie cztery cyfry kodu DOT to tydzień i rok produkcji opony. Jak je odczytać, dlaczego upał i słońce Florydy postarzają gumę i kiedy wymienić oponę."
 date: "2026-10-29"
 locale: pl

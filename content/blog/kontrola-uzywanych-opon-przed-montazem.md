@@ -1,5 +1,6 @@
 ---
-title: "Jak sprawdzamy używane opony: bieżnik, bok, data DOT"
+title: "Jak sprawdzamy używane opony: bieżnik, DOT"
+h1: "Jak sprawdzamy używane opony: bieżnik, bok, data DOT"
 description: "Skąd wiedzieć, że używana opona jest bezpieczna? W Los Paisas Tires Shop sprawdzamy bieżnik, bok i datę DOT każdej używanej opony przed sprzedażą. Od $65."
 date: "2026-11-05"
 locale: pl

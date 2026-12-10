@@ -78,7 +78,7 @@ No. Llega cualquier día de 8:00 AM a 7:00 PM, también el domingo.
 
 ### ¿Tienen gomas usadas en mi medida?
 
-El inventario cambia todos los días. Llama o escribe por WhatsApp al (561) 429-4041 con tu medida y te decimos qué hay antes de que vengas.
+Llama o escribe por WhatsApp al (561) 429-4041 con tu medida y la confirmamos antes de que vengas.
 
 ### ¿Cuánto cuesta una goma usada?
 

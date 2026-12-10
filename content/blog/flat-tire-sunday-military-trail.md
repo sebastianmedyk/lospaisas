@@ -1,5 +1,6 @@
 ---
-title: "Flat Tire on Sunday? We're Open on S Military Trl"
+title: "Flat Tire on Sunday? Open 7 Days, Military Trl"
+h1: "Flat Tire on Sunday? We're Open on S Military Trl"
 description: "Got a flat tire on Sunday in West Palm Beach? Los Paisas Tires Shop on S Military Trl is open 7 days, 8 AM–7 PM — repair, vulcanization, and installs."
 date: "2026-08-28"
 updated: "2026-11-05"

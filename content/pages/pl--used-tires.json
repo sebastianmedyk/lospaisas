@@ -2,8 +2,8 @@
   "path": "/pl/uslugi/uzywane-opony",
   "locale": "pl",
   "kind": "service",
-  "title": "Używane opony w West Palm Beach | Los Paisas Tires Shop",
-  "description": "Używane opony od $65, 1114 S Military Trl, West Palm Beach. Przed montażem sprawdzamy bieżnik, boki i rozmiar. Codziennie 8 AM–7 PM. (561) 429-4041.",
+  "title": "Używane opony w West Palm Beach od $65 | Czynne 7 dni",
+  "description": "Używane opony od $65 z montażem i wyważaniem, bez niespodzianek przy kasie. Czynne 7 dni, bez umawiania. Zadzwoń lub napisz na WhatsApp z rozmiarem.",
   "h1": "Używane opony w West Palm Beach",
   "eyebrow": "S Military Trl · otwarte 7 dni",
   "serviceName": "Używane opony",
@@ -43,12 +43,12 @@
     {
       "heading": "Wejdź bez umawiania albo zadzwoń najpierw",
       "paragraphs": [
-        "Nie potrzebujesz wizyty umówionej na używane opony w Los Paisas Tires Shop. Możesz wejść bez umawiania codziennie, od 8:00 AM do 7:00 PM, także w niedzielę. Telefon (561) 429-4041 pomaga, gdy znasz już rozmiar — sprawdzimy stan magazynu przed dojazdłem.",
+        "Nie potrzebujesz wizyty umówionej na używane opony w Los Paisas Tires Shop. Możesz wejść bez umawiania codziennie, od 8:00 AM do 7:00 PM, także w niedzielę. Telefon (561) 429-4041 pomaga, gdy znasz już rozmiar — potwierdzimy rozmiar, zanim przyjedziesz.",
         "W warsztacie przyjmujemy kartę kredytową, debetową i NFC. Nie ma zakupu używanych online na tej stronie. Cena od $65 to punkt startowy; ostateczna kwota zależy od rozmiaru i bieżnika i pada przed montażem."
       ],
       "bullets": [
         "Bez umawiania — walk-in w godzinach otwarcia",
-        "Zadzwoń z rozmiarem, jeśli chcesz sprawdzić stock",
+        "Zadzwoń z rozmiarem, żeby go potwierdzić",
         "Gotówka, karta kredytowa, debetowa lub NFC",
         "Używane od $65; cena końcowa przed montażem"
       ]
@@ -74,7 +74,7 @@
     },
     {
       "question": "Co, jeśli dziś nie macie mojego rozmiaru?",
-      "answer": "Zadzwoń pod (561) 429-4041 i zapytaj. Stan się zmienia. Jeśli go nie mamy, powiemy to, zamiast naciągać oponę, która nie pasuje do auta."
+      "answer": "Zadzwoń pod (561) 429-4041 albo napisz na WhatsApp z rozmiarem i zapytaj. Jeśli go nie mamy, powiemy to, zamiast naciągać oponę, która nie pasuje do auta."
     },
     {
       "question": "Czy muszę się umawiać na używane opony?",

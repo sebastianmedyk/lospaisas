@@ -1,6 +1,6 @@
 ---
 title: "Mobile Tire Service: What to Tell Us First"
-description: "Need tires without driving in? Los Paisas offers mobile tire service across Palm Beach County from S Military Trl — West Palm Beach, Greenacres, Palm Springs & nearby."
+description: "Need tires without driving in? Mobile tire service in Palm Beach County from S Military Trl: West Palm Beach, Greenacres, Palm Springs. What to tell us first."
 date: "2026-07-15"
 updated: "2026-11-05"
 locale: en

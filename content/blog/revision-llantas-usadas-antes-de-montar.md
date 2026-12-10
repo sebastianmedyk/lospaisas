@@ -1,5 +1,6 @@
 ---
-title: "Revisión de llantas usadas: dibujo, costado y fecha DOT"
+title: "Llantas usadas: dibujo, costado y fecha DOT"
+h1: "Revisión de llantas usadas: dibujo, costado y fecha DOT"
 description: "¿Cómo saber si una llanta usada es segura? En Los Paisas Tires Shop revisamos dibujo, costado y fecha DOT de cada llanta usada antes de venderla. Desde $65."
 date: "2026-11-04"
 locale: es

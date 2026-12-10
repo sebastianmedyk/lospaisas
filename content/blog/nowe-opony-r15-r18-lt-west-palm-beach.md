@@ -1,5 +1,6 @@
 ---
-title: "Nowe opony R15–R18 i rozmiary LT w West Palm Beach"
+title: "Nowe opony R15–R18 i LT w West Palm Beach"
+h1: "Nowe opony R15–R18 i rozmiary LT w West Palm Beach"
 description: "Los Paisas Tires Shop ma nowe opony w popularnych rozmiarach R15–R18 oraz LT do pickupów i SUV. Wyślij rozmiar, montujemy i wyważamy na miejscu."
 date: "2026-10-27"
 locale: pl
@@ -18,7 +19,7 @@ Szukając nowych opon w West Palm Beach, zwykle zaczynasz od pytania: czy mają 
 - **R17 i R18:** większość średnich sedanów, minivanów i crossoverów
 - **Rozmiary LT:** pickupy i SUV, które wożą ładunek lub holują
 
-Stan magazynu zmienia się codziennie, więc najszybciej jest wysłać rozmiar przed przyjazdem.
+Najszybciej jest wysłać rozmiar przed przyjazdem, żebyśmy go potwierdzili.
 
 ## Jak znaleźć swój rozmiar
 

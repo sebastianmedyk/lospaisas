@@ -1,5 +1,6 @@
 ---
-title: "Bulto o corte en el costado: por qué no se repara"
+title: "Bulto o corte en el costado: no se repara"
+h1: "Bulto o corte en el costado: por qué no se repara"
 description: "Un bulto o corte en el costado de la llanta no se puede reparar con parche. Por qué el parche solo sirve en el dibujo y cómo la cambiamos en la misma visita."
 date: "2026-11-14"
 locale: es

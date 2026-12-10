@@ -1,5 +1,6 @@
 ---
-title: "Bulge or Cut on the Tire Sidewall: Why It Can't Be Patched"
+title: "Sidewall Bulge or Cut: Why It Can't Be Patched"
+h1: "Bulge or Cut on the Tire Sidewall: Why It Can't Be Patched"
 description: "A bulge or cut on the side of a tire cannot be safely repaired. Why patches only work in the tread, and how Los Paisas replaces it the same visit."
 date: "2026-11-14"
 locale: en

@@ -1,7 +1,7 @@
 ---
 title: "How Long Do Tires Last in Florida? Miles, Heat and DOT Age"
 absoluteTitle: true
-description: "How long do tires last in Florida? Good tires reach 40–70k miles with correct pressure and alignment, but heat ages rubber. How to read the DOT date and when to replace."
+description: "How long do tires last in Florida? Good tires reach 40–70k miles with correct pressure and alignment, but heat ages rubber. Read the DOT date."
 date: "2026-11-15"
 updated: "2026-11-23"
 locale: en

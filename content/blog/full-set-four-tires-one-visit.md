@@ -1,5 +1,6 @@
 ---
-title: "A Full Set of Four Tires in One Visit, No Appointment"
+title: "Four Tires in One Visit, No Appointment"
+h1: "A Full Set of Four Tires in One Visit, No Appointment"
 description: "Need all four tires replaced? Los Paisas mounts and balances a full matching set, new or used, in one visit. Send your size on WhatsApp first."
 date: "2026-12-02"
 locale: en

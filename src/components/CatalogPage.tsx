@@ -31,7 +31,7 @@ const COPY: Record<
     h1: "New Tire Catalog",
     promo: `Cosmo new tires from $${NEW_TIRE_MIN_PRICE}, R15–R18. Catalog price includes alignment and balancing.`,
     cheapest: "Looking for the cheapest option? [Used tires start at $65](/en/services/used-tires), mounting and balancing included. Compare everything on [cheapest tires near me in West Palm Beach](/en/cheap-tires-west-palm-beach).",
-    disclaimer: `Prices subject to change without notice. Call or WhatsApp ${BUSINESS.phoneDisplay} to confirm your size is in stock before you come.`,
+    disclaimer: `Prices subject to change without notice. Call or WhatsApp ${BUSINESS.phoneDisplay} to confirm your size before you come.`,
     whatsapp: "WhatsApp for availability",
     serviceName: "New tires (Cosmo catalog)",
     serviceDescription: `New Cosmo tires R15–R18 from $${NEW_TIRE_MIN_PRICE} at Los Paisas Tires Shop in West Palm Beach. Catalog price includes alignment and balancing.`,

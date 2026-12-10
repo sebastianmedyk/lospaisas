@@ -1,5 +1,6 @@
 ---
-title: "Sezon huraganów w Palm Beach County: przygotuj opony"
+title: "Sezon huraganów: opony w Palm Beach County"
+h1: "Sezon huraganów w Palm Beach County: przygotuj opony"
 description: "Jak przygotować opony przed huraganem w Palm Beach County: ciśnienie, bieżnik, koło zapasowe i co wozić w aucie. Lista od Los Paisas Tires Shop."
 date: "2026-10-23"
 locale: pl

@@ -64,7 +64,7 @@ Sizes and prices for new tires are in the [new tire catalog](/en/catalog). If yo
 
 ## Get a checked used tire today
 
-Los Paisas Tires Shop is open **7 days a week, 8:00 AM to 7:00 PM**, Sunday included, with no appointment needed. The team speaks English and Spanish. Call or WhatsApp **(561) 429-4041** with your size to check stock before you come. We take cards, tap-to-pay and cash, and Snap financing is available.
+Los Paisas Tires Shop is open **7 days a week, 8:00 AM to 7:00 PM**, Sunday included, with no appointment needed. The team speaks English and Spanish. Call or WhatsApp **(561) 429-4041** with your size to confirm your size before you come. We take cards, tap-to-pay and cash, and Snap financing is available.
 
 To compare every option side by side, see [cheapest tires near me in West Palm Beach](/en/cheap-tires-west-palm-beach).
 

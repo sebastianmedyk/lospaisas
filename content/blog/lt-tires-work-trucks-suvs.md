@@ -1,6 +1,6 @@
 ---
 title: "LT Tires for Work Trucks and SUVs in West Palm Beach"
-description: "Light trucks need LT tires built for heavier loads and daily work. How LT differs from P-metric, and LT sizes in stock at Los Paisas, mounted and balanced."
+description: "Light trucks need LT tires built for heavier loads and daily work. How LT differs from P-metric, and LT sizes at Los Paisas, mounted and balanced."
 date: "2026-12-14"
 locale: en
 slug: lt-tires-work-trucks-suvs
@@ -20,7 +20,7 @@ Does your work truck or SUV need tires? Light trucks that carry tools, materials
 
 ## How to check what we have
 
-Read the size on the sidewall, then call or send it on WhatsApp to (561) 429-4041 and we tell you what is in stock.
+Read the size on the sidewall, then call or send it on WhatsApp to (561) 429-4041 and we confirm your size.
 
 ## Back to work fast
 
@@ -28,7 +28,7 @@ We mount and balance new or used LT tires on site. No appointment needed.
 
 ## Key facts
 
-- LT sizes for trucks and SUVs in stock alongside passenger tires.
+- LT sizes for trucks and SUVs alongside passenger tires.
 - New and used LT tires mounted and balanced on site.
 - 1114 S Military Trl, West Palm Beach, FL 33415; open 7 days, 8:00 AM – 7:00 PM; no appointment needed.
 

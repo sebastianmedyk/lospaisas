@@ -30,7 +30,7 @@ const COPY: Record<
     heading: "New tire prices: Cosmo catalog",
     lead: `${NEW_TIRES.length} new Cosmo sizes, R15 to R18, from $${NEW_TIRE_MIN_PRICE} to $${NEW_TIRE_MAX_PRICE} per tire in USD.`,
     promo: "Catalog price includes alignment and balancing.",
-    disclaimer: `Prices subject to change without notice. Call or WhatsApp ${BUSINESS.phoneDisplay} to confirm your size is in stock before you come.`,
+    disclaimer: `Prices subject to change without notice. Call or WhatsApp ${BUSINESS.phoneDisplay} to confirm your size before you come.`,
     whatsapp: "WhatsApp for availability",
     cols: { size: "Size", type: "Type", brand: "Brand", price: "Price (USD)" },
     rimLabel: (rim) => `${rim} rim`,

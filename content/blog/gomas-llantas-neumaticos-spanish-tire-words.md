@@ -74,7 +74,7 @@ No. Walk in any day from 8:00 AM to 7:00 PM, including Sunday.
 
 ### Do you have used tires in my size?
 
-Stock changes every day. Call or WhatsApp (561) 429-4041 with your tire size and we will tell you what we have before you drive over.
+Call or WhatsApp (561) 429-4041 with your tire size and we will confirm it before you drive over.
 
 ### Is "goma" the same as "llanta"?
 

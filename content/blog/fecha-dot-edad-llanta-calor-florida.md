@@ -1,5 +1,6 @@
 ---
-title: "Cómo leer la fecha DOT: la edad de tu llanta en Florida"
+title: "Fecha DOT: la edad de tu llanta en Florida"
+h1: "Cómo leer la fecha DOT: la edad de tu llanta en Florida"
 description: "Los últimos cuatro dígitos del código DOT dicen la semana y el año de fabricación. Cómo leerlo, por qué el calor y el sol envejecen la llanta y cuándo cambiar."
 date: "2026-10-29"
 locale: es

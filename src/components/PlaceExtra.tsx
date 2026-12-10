@@ -42,7 +42,7 @@ const EXTRA: Partial<Record<"location" | "contact", Partial<Record<Locale, Extra
     en: {
       heading: "Before you call: prices and answers",
       paragraphs: [
-        "Most calls are about price, stock and hours. Used tires start from $65 and new Cosmo tires from $120, mounting and balancing included when you buy the tire from us. We are open 7 days a week, 8:00 AM to 7:00 PM, Sunday too, and no appointment is needed. Have your tire size ready (it is printed on the sidewall) and we can check stock before you drive over.",
+        "Most calls are about price, sizes and hours. Used tires start from $65 and new Cosmo tires from $120, mounting and balancing included when you buy the tire from us. We are open 7 days a week, 8:00 AM to 7:00 PM, Sunday too, and no appointment is needed. Have your tire size ready (it is printed on the sidewall) and we can confirm your size before you drive over.",
       ],
       linksHeading: "Quick links",
       links: [

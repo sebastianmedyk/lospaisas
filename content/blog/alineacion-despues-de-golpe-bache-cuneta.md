@@ -1,5 +1,6 @@
 ---
-title: "¿Golpeaste una cuneta o bache? Revisa la alineación"
+title: "¿Golpeaste una cuneta? Revisa la alineación"
+h1: "¿Golpeaste una cuneta o bache? Revisa la alineación"
 description: "Un golpe fuerte contra la cuneta o un bache puede mover la alineación. Señales, desgaste en un borde y cómo lo revisamos en S Military Trl, West Palm Beach."
 date: "2026-10-19"
 locale: es

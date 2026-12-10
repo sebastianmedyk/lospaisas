@@ -1,5 +1,6 @@
 ---
-title: "Taller de llantas que atiende en español e inglés"
+title: "Taller de llantas en español e inglés"
+h1: "Taller de llantas que atiende en español e inglés"
 description: "Los Paisas Tires Shop en S Military Trl atiende en español e inglés, y explica cada trabajo antes de empezar. Abierto los 7 días, de 8 a 7."
 date: "2026-08-14"
 updated: "2026-08-14"
