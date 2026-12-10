@@ -57,11 +57,11 @@ export default function NotFoundView({ locale }: { locale: Locale }) {
     <BlogShell locale={locale}>
       <section className="section-pad">
         <div className="container-site max-w-2xl">
-          <h1 className="headline text-4xl font-bold leading-[0.92] tracking-tight text-white sm:text-5xl">
+          <p className="headline text-4xl font-bold leading-[0.92] tracking-tight text-white sm:text-5xl">
             Los Paisas Tires Shop
-          </h1>
+          </p>
           <span className="accent-rule accent-rule-lg" aria-hidden />
-          <p className="mt-6 text-2xl font-semibold text-white">{c.heading}</p>
+          <h1 className="mt-6 text-2xl font-semibold text-white">{c.heading}</h1>
           <p className="mt-4 text-white/70">{c.text}</p>
           <p className="mt-8 text-sm font-bold uppercase tracking-wide text-brand-gold">{c.linksLabel}</p>
           <ul className="mt-2">
