@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BUSINESS } from "@/lib/constants";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { locationPath } from "@/lib/routes";
+import MapFacade from "@/components/MapFacade";
 import { ClockIcon, MapPinIcon, PhoneIcon } from "./Icons";
 
 export default function Location() {
@@ -96,14 +97,7 @@ export default function Location() {
           </div>
 
           <div className="cut-md overflow-hidden rounded-none border border-white/15 bg-black/40">
-            <iframe
-              title={t.location.mapTitle}
-              src={BUSINESS.mapsEmbed}
-              className="h-[280px] w-full min-h-[280px] border-0 sm:h-[360px] sm:min-h-[360px]"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+            <MapFacade locale={locale} title={t.location.mapTitle} className="h-[280px] min-h-[280px] sm:h-[360px] sm:min-h-[360px]" />
           </div>
         </div>
       </div>

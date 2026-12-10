@@ -39,7 +39,7 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
           description: page.description,
           url: pageUrl,
           areaServed: page.areaServed,
-          offers: isNewTires ? newTireOffersJsonLd(pageUrl) : undefined,
+          offers: isNewTires ? newTireOffersJsonLd(pageUrl, page.locale) : undefined,
         })}
       />
       <JsonLd data={faqPageJsonLd(page.faqs)} />

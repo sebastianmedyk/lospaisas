@@ -195,7 +195,7 @@ export default function CatalogPage({ locale }: { locale: Locale }) {
           description: c.serviceDescription,
           url: pageUrl,
           areaServed: ["West Palm Beach"],
-          offers: newTireOffersJsonLd(pageUrl),
+          offers: newTireOffersJsonLd(pageUrl, locale),
         })}
       />
       <PageHero

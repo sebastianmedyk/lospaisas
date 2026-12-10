@@ -21,7 +21,7 @@ export default function HeroSplit() {
             className="fade-up headline mt-6 text-s5 font-bold tracking-tight text-white sm:text-s6 lg:text-s7"
             style={{ animationDelay: "80ms" }}
           >
-            <span className="block">{t.hero.titleLine1}</span>
+            <span className="block">{t.hero.titleLine1}</span>{" "}
             <span className="mt-2 block text-brand-gold">{t.hero.titleLine2}</span>
           </h1>
           <UsedPriceLine className="fade-up mt-6 text-s2" />

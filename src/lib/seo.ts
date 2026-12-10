@@ -123,8 +123,15 @@ function servicePriceSpec(name: string) {
   return {};
 }
 
+const OFFER_DESCRIPTION: Record<Locale, (size: string) => string> = {
+  en: (size) => `New Cosmo tire ${size}, mounting and balancing included`,
+  es: (size) => `Llanta nueva Cosmo ${size}, montaje y balanceo incluidos`,
+  pl: (size) => `Nowa opona Cosmo ${size}, montaż i wyważanie w cenie`,
+};
+
 /** AggregateOffer + one Offer per catalog size. Only for the new-tires pages, which show the full table. */
-export function newTireOffersJsonLd(pageUrl: string) {
+export function newTireOffersJsonLd(pageUrl: string, locale: Locale = "en") {
+  const describe = OFFER_DESCRIPTION[locale];
   return {
     "@type": "AggregateOffer",
     priceCurrency: "USD",
@@ -140,7 +147,7 @@ export function newTireOffersJsonLd(pageUrl: string) {
       priceCurrency: "USD",
       url: pageUrl,
       sku: t.ref,
-      description: "New tire; catalog price includes alignment and balancing.",
+      description: describe(t.size),
     })),
   };
 }
