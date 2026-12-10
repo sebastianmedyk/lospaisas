@@ -40,7 +40,7 @@ export default function ServicesListing({ locale }: Props) {
             id="services-listing-heading"
             className="mb-6 headline text-3xl font-bold leading-none tracking-tight text-white sm:text-4xl"
           >
-            {t.services.title}
+            {t.services.h1}
           </h1>
           <ServiceCards showDescriptions headingLevel="h2" />
         </div>

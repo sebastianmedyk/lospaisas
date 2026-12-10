@@ -77,6 +77,7 @@ export const translations = {
     },
     services: {
       title: "Our Services",
+      h1: "Tire Services in West Palm Beach",
       subtitle: "Tire-only shop on Military Trl — clear work, no oil, brakes, or A/C.",
       teaser:
         "New tires, used tires, repair, alignment, balancing, install, mobile service, plus air and rim cleaning. Each main service has its own page.",
@@ -456,6 +457,7 @@ export const translations = {
     },
     services: {
       title: "Nuestros Servicios",
+      h1: "Servicios de llantas en West Palm Beach",
       subtitle: "Solo llantas en Military Trl — trabajo claro, sin aceite, frenos ni A/C.",
       teaser:
         "Llantas nuevas, usadas, reparación, alineación, balanceo, instalación, servicio móvil, más aire y limpieza de rines. Cada servicio principal tiene su página.",

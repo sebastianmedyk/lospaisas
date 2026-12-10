@@ -72,6 +72,7 @@ export const pl: DictionaryShape = {
   },
   services: {
     title: "Nasze usługi",
+    h1: "Usługi oponiarskie w West Palm Beach",
     subtitle: "Warsztat tylko od opon przy Military Trl — konkretna robota, bez oleju, hamulców i klimatyzacji.",
     teaser:
       "Nowe opony, używane opony, naprawa, geometria, wyważanie, montaż, serwis mobilny, a także pompowanie powietrza i czyszczenie felg. Każda główna usługa ma swoją stronę.",
