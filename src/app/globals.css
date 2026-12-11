@@ -440,9 +440,10 @@ html {
   /* Inside a yellow band the yellow pill would vanish: Call turns ink with yellow text,
      secondary turns ink-outlined. Same shape and size. */
   .on-yellow .pill-call {
-    @apply bg-dia-ink text-dia-yellow hover:bg-[#262626];
+    @apply bg-dia-ink text-dia-yellow hover:bg-dia-card;
   }
-  .on-yellow .pill-ghost {
+  .on-yellow .pill-ghost,
+  .on-yellow .pill-wa {
     @apply border-dia-ink text-dia-ink hover:bg-dia-ink hover:text-dia-yellow;
   }
   .on-yellow .pill:focus-visible {
