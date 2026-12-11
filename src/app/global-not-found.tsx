@@ -31,7 +31,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { absolute: title },
     description: DESCRIPTION[locale],
-    robots: { index: false, follow: false },
+    // No `robots` here: Next.js itself emits <meta name="robots" content="noindex"> for every
+    // 404 response. Setting it again produced a duplicate robots tag (noindex + noindex, nofollow).
     openGraph: null,
     twitter: null,
   };
