@@ -99,7 +99,7 @@ export const CHEAP_HUB: Record<Locale, HubCopy> = {
         heading: "Cheap used tires near you – checked before they go on",
         paragraphs: [
           "A cheap used tire is only a good deal if it is safe for your car. Before we mount one, we look at the tread across the whole tire, the sidewalls for cuts, bubbles or cracks, and the size and load rating against your vehicle. If a used tire is the wrong way to save, we tell you, and we show you a new option or a repair instead.",
-          "Used tires are sold without a warranty, which is why the check matters. Read more on our [used tires page](/en/services/used-tires) and in the [used tire inspection checklist](/en/blog/used-tire-inspection-checklist). If you want to see how used tire prices work, start with [used tire prices in West Palm Beach](/en/blog/used-tire-prices-west-palm-beach).",
+          "Used tires are sold without a warranty, which is why the check matters. Read more on our [used tires page](/en/services/used-tires) and in the [used tire inspection checklist](/en/blog/used-tire-inspection-checklist). If you want to see how used tire prices work, start with [used tire prices in West Palm Beach](/en/blog/used-tire-prices-west-palm-beach). Wondering if cheap used tires are safe at all? Here is [what we check before mounting a used tire](/en/blog/are-cheap-used-tires-safe).",
         ],
       },
       {
