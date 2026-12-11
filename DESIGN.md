@@ -1,10 +1,12 @@
-# Los Paisas Tires Shop: design system
+# Los Paisas Tires Shop: design system (wygładzenie 2026-12-10)
 
 Source of truth for how the site looks. Tokens live in `tailwind.config.ts` and `src/app/globals.css`; components in `src/components`. Change a value there first, then update this file.
 
 Principles: the look comes from the shop sign (black, yellow, red). Photos are real. Type is big and plain. Less text above the fold. One clear action: call or get directions.
 
-## 1. Color
+## 1. Color — ZABLOKOWANE (nienaruszalne; identyczne jak produkcja 16a5a0b)
+
+Wartości w `tailwind.config.ts` (`brand.*`, `dia.night/card/yellow/ink`) i `:root` w `globals.css` są aliasami tych samych hexów: bg `#0D0D0D`, surface `#141414`, gold `#F4C20D`, red `#E01E1E`, red-text `#FF5A5A`. `dia.ink` = `#0D0D0D` (tekst na żółtym). Brak zielonego (WhatsApp = pill z białym obrysem). Czerwień zostaje tam, gdzie była (tag "Used", kropka open-now, podkreślenie ceny).
 
 | Token | Value | Tailwind | Use |
 |---|---|---|---|
@@ -39,36 +41,15 @@ AA needs 4.5:1 for normal text, 3:1 for large text (24px, or 18.66px bold) and U
 
 Rules that follow: small red text uses `brand-red-text`; red as a fill carries white text; yellow fills carry black text; never put white text on yellow.
 
-## 2. Typography
+## 2. Typography (zmienione)
 
-- Headings: **Barlow Condensed**, loaded weights 200 and 700, uppercase (`.headline`). Use 700 (`font-bold`) for headings; 200 is for large decorative text only.
-- Body: **DM Sans**, 300 to 800. Body copy is 400, never 300 below 18px.
-- Line height: body 1.6, long reading text 1.7, UI and small text 1.5. Headings 0.9 to 1.05.
-- Scale: ratio 1.25 from 16px. Tailwind classes `text-s0` to `text-s7`.
+- Nagłówki: **Anton** 400, uppercase (`.display`, `.headline`, `.h1-dia/.h2-dia/.h3-dia`). Tekst: **Figtree** 400-800, 17px, lh 1.55, miara 52ch.
+- Jeden H1 na stronie, poziomy bez skoków. Bez kickerów jako jedynych nośników sensu.
 
-| Class | rem | px | Use |
-|---|---|---|---|
-| `text-s0` | 1 | 16 | Body |
-| `text-s1` | 1.25 | 20 | Lead paragraph, card title |
-| `text-s2` | 1.5625 | 25 | H3 |
-| `text-s3` | 1.953 | 31 | H2 mobile |
-| `text-s4` | 2.441 | 39 | H2 desktop, H1 mobile |
-| `text-s5` | 3.052 | 49 | H1 tablet |
-| `text-s6` | 3.815 | 61 | H1 desktop |
-| `text-s7` | 4.768 | 76 | Hero H1, large screens |
+## 3. Spacing, radius (zmienione)
 
-Small caps labels (`.section-label`, 10 to 12px, tracked uppercase) are decoration for a heading, never the only carrier of meaning.
-
-One `<h1>` per page. Heading levels do not skip.
-
-## 3. Spacing, radius, shadow
-
-- Grid: 8px. Use Tailwind steps 2, 4, 6, 8, 10, 12, 16 (8 to 64px). 4px only inside tight UI.
-- Section spacing (`.section-pad`): 56px mobile, 80px tablet, 96px desktop, 128px wide desktop.
-- Container: `.container-site`, max 1152px, side gutter 16px mobile, 24px tablet, 32px desktop.
-- Radius: 0. The shape language is the sign: square edges with 8px corner cuts (`cut-sm`) on buttons, 12px (`cut-md`) on cards. Avoid rounded pills.
-- Shadows: none by default. The look is flat, edges are 1px `white/15` borders. `clip-path` cuts off box-shadows, so do not add them to cut elements. The mobile bar uses a 2px yellow top border instead of a shadow.
-- Imagery: WebP only, from `public/photos`. `images.unoptimized` is on, so the file you ship is the file users download: hero photos use the lighter `HERO_LITE` copies (640/800px, under 100 KB). `object-cover`, dark gradient over text. Hero photo is the only `priority` image.
+- Rytm sekcji `.dia-pad` 64/80/96px, kontener 1152px, siatka 8px, karty `rounded-card` 18px, przyciski pill 52px (`.pill-call`, `.pill-ghost`, `.pill-wa` = obrys biały). Legacy `.btn-*`, `.card-dark`, `.cut-*` mapowane na ten sam język (bez clip-path).
+- Układ wzorowany na szkic-1 "Taller de Día": hero split (H1 z żółtym markerem + zdjęcie ze stickerem), karty usług ze zdjęciem, hairline między sekcjami. Treści i sekcje z produkcji bez zmian (bez PriceStrip/Steps ze szkicu — nowe teksty).
 
 ## 4. Interaction states
 

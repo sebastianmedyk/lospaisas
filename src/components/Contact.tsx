@@ -60,7 +60,7 @@ export default function Contact() {
               {t.contact.pageLink}
             </Link>
           </p>
-          <p className="cut-tr mt-3 inline-block rounded-none border-l border-brand-gold/40 bg-transparent px-3 py-1.5 text-sm font-bold tracking-wide text-brand-gold">
+          <p className="cut-tr mt-3 inline-block border-l border-brand-gold/40 bg-transparent px-3 py-1.5 text-sm font-bold tracking-wide text-brand-gold">
             {t.contact.hours}
           </p>
 

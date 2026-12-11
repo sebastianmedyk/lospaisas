@@ -63,7 +63,7 @@ export default function NotFoundView({ locale }: { locale: Locale }) {
           <span className="accent-rule accent-rule-lg" aria-hidden />
           <h1 className="mt-6 text-2xl font-semibold text-white">{c.heading}</h1>
           <p className="mt-4 text-white/70">{c.text}</p>
-          <p className="mt-8 text-sm font-bold uppercase tracking-wide text-brand-gold">{c.linksLabel}</p>
+          <p className="mt-8 text-base font-bold text-brand-gold">{c.linksLabel}</p>
           <ul className="mt-2">
             {c.links.map((l) => (
               <li key={l.href}>
@@ -79,7 +79,7 @@ export default function NotFoundView({ locale }: { locale: Locale }) {
           <p className="mt-6">
             <a
               href={`tel:${BUSINESS.phoneE164}`}
-              className="inline-flex min-h-[44px] items-center justify-center bg-brand-gold px-6 text-sm font-bold uppercase tracking-wide text-black hover:brightness-110"
+              className="pill-call"
             >
               {c.call}
             </a>

@@ -15,13 +15,27 @@ import type { Locale } from "@/lib/i18n";
 import { absoluteUrl } from "@/lib/site";
 import PhotoStrip from "@/components/PhotoStrip";
 import { rich } from "@/components/RichText";
-import { SERVICE_PHOTOS } from "@/lib/photos";
+import { SERVICE_PHOTOS, type Photo } from "@/lib/photos";
+import { galleryPhoto } from "@/lib/gallery";
+import UsedPriceLine from "@/components/UsedPriceLine";
+
+const USED_TIRES_EN_PATH = "/en/services/used-tires";
 
 export default function LocalPageView({ page }: { page: LocalPage }) {
   const t = getDictionary(page.locale);
   const pageUrl = absoluteUrl(page.path);
   const sectionPath = servicesPath(page.locale);
   const isNewTires = page.kind === "service" && page.paths.en === NEW_TIRES_EN_PATH;
+  const isUsedTires = page.kind === "service" && page.paths.en === USED_TIRES_EN_PATH;
+  const servicePhotos = page.kind === "service" ? SERVICE_PHOTOS[page.paths.en] ?? [] : [];
+  /* used-tires has no SERVICE_PHOTOS entry: use the real used-tire frames from the gallery */
+  const usedPhotos = isUsedTires
+    ? [galleryPhoto("used-tires-stacked-inside-shop"), galleryPhoto("used-tires-sizes-marked"), galleryPhoto("used-all-terrain-tires-yard")].filter(
+        (p): p is Photo => Boolean(p),
+      )
+    : [];
+  const heroPhoto = isUsedTires ? usedPhotos[0] : servicePhotos[0];
+  const stripPhotos = isUsedTires ? usedPhotos.slice(1) : servicePhotos.slice(1);
   const crumbs = [
     { name: t.nav.home, url: absoluteUrl(homePath(page.locale)) },
     { name: t.nav.services, url: absoluteUrl(sectionPath) },
@@ -45,8 +59,9 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
       <JsonLd data={faqPageJsonLd(page.faqs)} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
 
-      <article>
+      <article className="dia">
         <PageHero
+          tone="dia"
           locale={page.locale}
           crumbs={crumbs.map((crumb, index) => ({
             name: crumb.name,
@@ -61,65 +76,64 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
           intro={page.intro.map((paragraph, index) => (
             <p key={index}>{rich(paragraph)}</p>
           ))}
+          photo={heroPhoto}
+          sticker={isUsedTires ? <UsedPriceLine /> : undefined}
           cta
         />
+
         {isNewTires ? <NewTireCatalog locale={page.locale} /> : null}
-
-        {page.kind === "service" && SERVICE_PHOTOS[page.paths.en] ? (
-          <section className="border-b border-white/15 py-6">
-            <div className="container-site max-w-3xl">
-              <PhotoStrip photos={SERVICE_PHOTOS[page.paths.en]} locale={page.locale} />
-            </div>
-          </section>
-        ) : null}
-
-        {page.kind === "service" ? (
-          <p className="container-site max-w-3xl border-b border-white/15 py-4 text-sm font-semibold">
-            <Link href={galleryPath(page.locale)} className="inline-flex min-h-[44px] items-center text-brand-gold underline-offset-4 hover:underline">
-              {pick(page.locale, {
-                es: "Ver más fotos del taller →",
-                en: "See more photos of the shop →",
-                pl: "Zobacz więcej zdjęć warsztatu →",
-              })}
-            </Link>
-          </p>
-        ) : null}
 
         {page.sections.map((section, sectionIndex) => (
           <section
             key={section.heading}
-            className={`${sectionIndex === 0 ? "section-pad-after-hero" : "section-pad"} border-b border-white/15`}
+            className={`dia-pad dia-section`}
           >
-            <div className="container-site max-w-3xl">
-              <SectionHeading title={section.heading} />
-              <div className="mt-5 space-y-4 text-base leading-relaxed text-white/80">
+            <div className="container-site [&>*]:max-w-3xl">
+              <SectionHeading tone="dia" title={section.heading} />
+              <div className="dia-prose mt-5 space-y-4 text-[1.0625rem] leading-relaxed">
                 {section.paragraphs.map((paragraph, index) => (
                   <p key={index}>{rich(paragraph)}</p>
                 ))}
               </div>
               {section.bullets && section.bullets.length > 0 ? (
-                <ul className="mt-5 space-y-2 border-t border-white/15 pt-5 text-white/80">
+                <ul className="card-price mt-6 space-y-3 p-6">
                   {section.bullets.map((item) => (
-                    <li key={item} className="flex gap-3">
-                      <span className="mt-2 h-px w-4 shrink-0 bg-brand-gold" aria-hidden />
+                    <li key={item} className="flex gap-3 text-[1.0625rem] leading-relaxed">
+                      <span className="mt-1.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-dia-yellow text-xs font-bold text-dia-ink" aria-hidden>
+                        ✓
+                      </span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               ) : null}
               {section.nap ? <NapCard locale={page.locale} /> : null}
+              {sectionIndex === 0 && stripPhotos.length > 0 ? (
+                <div className="mt-8">
+                  <PhotoStrip photos={stripPhotos} locale={page.locale} tone="dia" />
+                  <p className="mt-3">
+                    <Link href={galleryPath(page.locale)} className="link-dia inline-flex min-h-[44px] items-center">
+                      {pick(page.locale, {
+                        es: "Ver más fotos del taller →",
+                        en: "See more photos of the shop →",
+                        pl: "Zobacz więcej zdjęć warsztatu →",
+                      })}
+                    </Link>
+                  </p>
+                </div>
+              ) : null}
             </div>
           </section>
         ))}
 
-        <section className="section-pad border-b border-white/15" aria-labelledby="page-faq">
-          <div className="container-site max-w-3xl">
-            <SectionHeading id="page-faq" title={page.faqHeading} />
-            <div className="mt-8 space-y-8">
+        <section className="dia-pad dia-section" aria-labelledby="page-faq">
+          <div className="container-site [&>*]:max-w-3xl">
+            <SectionHeading tone="dia" id="page-faq" title={page.faqHeading} />
+            <div className="mt-8 space-y-3">
               {page.faqs.map((faq) => (
-                <div key={faq.question} className="border-t border-white/15 pt-6">
-                  <h3 className="headline text-2xl font-bold leading-tight text-white">{faq.question}</h3>
-                  <p className="mt-3 leading-relaxed text-white/80">{faq.answer}</p>
+                <div key={faq.question} className="card-dia p-6">
+                  <h3 className="h3-dia">{faq.question}</h3>
+                  <p className="mt-3 leading-relaxed">{faq.answer}</p>
                 </div>
               ))}
             </div>
@@ -128,14 +142,18 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
 
         <Reviews locale={page.locale} />
 
-        <section className="section-pad" aria-labelledby="page-more">
-          <div className="container-site max-w-3xl">
-            <SectionHeading id="page-more" title={page.moreHeading} />
+        <section className="dia-pad dia-section" aria-labelledby="page-more">
+          <div className="container-site [&>*]:max-w-3xl">
+            <SectionHeading tone="dia" id="page-more" title={page.moreHeading} />
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {page.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="card-dark block text-white hover:text-brand-gold">
+                  <Link
+                    href={link.href}
+                    className="card-dia flex min-h-[56px] items-center justify-between gap-3 px-5 py-3 font-semibold text-white transition hover:border-dia-yellow hover:bg-dia-yellow hover:text-dia-ink"
+                  >
                     {link.label}
+                    <span aria-hidden>→</span>
                   </Link>
                 </li>
               ))}
@@ -150,23 +168,23 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
 function NapCard({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   return (
-    <address className="card-dark mt-6 not-italic text-white/85">
-      <p className="headline text-xl text-white">{BUSINESS.name}</p>
+    <address className="card-price mt-6 not-italic text-white p-6">
+      <p className="h3-dia">{BUSINESS.name}</p>
       <p className="mt-3">{BUSINESS.address}</p>
       <p className="mt-2">
-        <a href={BUSINESS.phoneTel} className="font-semibold text-brand-gold hover:brightness-110">
+        <a href={BUSINESS.phoneTel} className="link-dia inline-flex min-h-[44px] items-center">
           {BUSINESS.phoneDisplay}
         </a>
       </p>
       <p className="mt-2">
         {t.location.hoursLabel}: {t.location.hoursValue}
       </p>
-      <p className="mt-4 flex flex-wrap gap-4 text-sm font-bold uppercase tracking-[0.14em]">
+      <p className="mt-4 flex flex-wrap gap-x-5">
         <a
           href={BUSINESS.mapsDirectionsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-brand-gold hover:underline"
+          className="link-dia inline-flex min-h-[44px] items-center"
         >
           {t.location.getDirections}
         </a>
@@ -174,7 +192,7 @@ function NapCard({ locale }: { locale: Locale }) {
           href={BUSINESS.instagram}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-white/70 hover:text-brand-gold"
+          className="link-dia inline-flex min-h-[44px] items-center"
         >
           {BUSINESS.instagramHandle}
         </a>

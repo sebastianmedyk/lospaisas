@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { PHOTOS, asThumb, asCard, type Photo } from "@/lib/photos";
+import { galleryPhoto } from "@/lib/gallery";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { pick, serviceHref } from "@/lib/routes";
 import Reveal from "./Reveal";
@@ -26,6 +27,12 @@ const PHOTO_BY_INDEX: Record<number, Photo> = {
   4: PHOTOS.repair1,
   5: PHOTOS.install,
   6: PHOTOS.truck1,
+};
+
+/* Better-matching gallery frames for the home grid (used-tire stack, alignment bay) */
+const DIA_PHOTO: Record<number, Photo | undefined> = {
+  1: galleryPhoto("used-tires-stacked-inside-shop"),
+  2: galleryPhoto("wheel-alignment-rack-bay"),
 };
 
 export type ServiceLayout = "default" | "list" | "bento" | "index";
@@ -56,48 +63,53 @@ export default function ServiceCards({
   const order = [0, 1, 4, 3, 2, 5, 6];
 
   if (layout === "list") {
+    /* "Taller de Día" home grid: used, new, balancing, alignment, repair, mobile */
+    const diaTag = (index: number) =>
+      index === 1
+        ? { text: pick(locale, { es: "Usadas", en: "Used", pl: "Używane" }), cls: "bg-dia-yellow text-dia-ink" }
+        : index === 0
+          ? { text: pick(locale, { es: "Nuevas", en: "New", pl: "Nowe" }), cls: "bg-dia-yellow text-dia-ink" }
+          : null;
     return (
-      <ol className="border-b border-white/15">
-        {order.map((index, i) => {
-          const tag = tagFor(index);
-          const photo = PHOTO_BY_INDEX[index];
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {[1, 0, 3, 2, 4, 6].map((index) => {
+          const tag = diaTag(index);
+          const photo = DIA_PHOTO[index] ?? PHOTO_BY_INDEX[index];
           return (
-            <li key={index} className="border-t border-white/15">
-              <Reveal>
+            <li key={index} className="max-w-none">
+              <Reveal className="h-full">
                 <Link
                   href={serviceHref(locale, index)}
-                  className={`group grid grid-cols-[auto_1fr_auto] items-center gap-4 py-5 sm:gap-8 sm:py-6 ${focus}`}
+                  className="card-dia group flex h-full flex-col overflow-hidden transition hover:border-dia-yellow focus:outline-none focus-visible:ring-2 focus-visible:ring-dia-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-dia-night"
                 >
-                  <span className="headline w-10 text-s3 font-bold text-brand-gold sm:w-16 sm:text-s4" aria-hidden>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="min-w-0">
-                    {tag ? (
-                      <span className={`mb-2 inline-block px-2.5 py-0.5 text-[0.7rem] font-extrabold uppercase tracking-[0.2em] ${tag.cls}`}>
-                        {tag.text}
-                      </span>
-                    ) : null}
-                    <Heading className="headline text-s2 font-bold text-white transition group-hover:text-brand-gold sm:text-s3">
-                      {items[index].title}
-                    </Heading>
-                    <span className="mt-1 hidden max-w-xl text-white/70 sm:block">{items[index].description}</span>
-                  </span>
-                  <span className="relative block h-16 w-24 overflow-hidden bg-black sm:h-24 sm:w-40">
+                  <span className="relative block aspect-[4/3] overflow-hidden bg-dia-ink">
                     <Image
                       src={asThumb(photo).src}
                       alt={photo.alt[locale]}
                       fill
-                      sizes="160px"
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 360px"
                       loading="lazy"
-                      className="object-cover opacity-85 transition duration-500 group-hover:scale-110 group-hover:opacity-100"
+                      className="object-cover transition duration-500 group-hover:scale-[1.03]"
                     />
+                    {tag ? (
+                      <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-sm font-bold uppercase tracking-wide ${tag.cls}`}>
+                        {tag.text}
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="flex flex-1 flex-col p-6">
+                    <Heading className="h3-dia text-white">{items[index].title}</Heading>
+                    <span className="mt-2 flex-1 text-[1.0625rem] leading-relaxed text-white/80">{items[index].description}</span>
+                    <span className="mt-4 text-sm font-bold uppercase tracking-wide text-dia-yellow" aria-hidden>
+                      {t.services.view} →
+                    </span>
                   </span>
                 </Link>
               </Reveal>
             </li>
           );
         })}
-      </ol>
+      </ul>
     );
   }
 

@@ -149,7 +149,7 @@ function NapFacts({ locale }: { locale: Locale }) {
           </span>
         </div>
         <p className="text-lg font-semibold text-white">{t.location.hoursNap}</p>
-        <p className="cut-sm mt-2 inline-flex items-center gap-2 rounded-none border border-brand-red/40 bg-transparent px-3 py-1.5 text-sm font-bold text-brand-red-text">
+        <p className="cut-sm mt-2 inline-flex items-center gap-2 border border-brand-red/40 bg-transparent px-3 py-1.5 text-sm font-bold text-brand-red-text">
           {t.location.sundayNote}
         </p>
       </div>
@@ -173,7 +173,7 @@ function LocationBody({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   return (
     <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-      <div className="cut-md order-first overflow-hidden rounded-none border border-white/15 bg-black/40 lg:order-last lg:sticky lg:top-24 lg:self-start">
+      <div className="cut-md order-first overflow-hidden border border-white/15 bg-black/40 lg:order-last lg:sticky lg:top-24 lg:self-start">
         <iframe
           title={t.location.mapTitle}
           src={BUSINESS.mapsEmbed}
@@ -208,7 +208,7 @@ function ContactBody({ locale }: { locale: Locale }) {
   return (
     <div className="grid min-w-0 items-start gap-10 lg:grid-cols-2">
       <div>
-        <p className="cut-tr inline-block rounded-none border-l border-brand-gold/40 bg-transparent px-3 py-1.5 text-sm font-bold tracking-wide text-brand-gold">
+        <p className="cut-tr inline-block border-l border-brand-gold/40 bg-transparent px-3 py-1.5 text-sm font-bold tracking-wide text-brand-gold">
           {t.contact.hours}
         </p>
         <div className="mt-8 flex min-w-0 flex-col gap-3 sm:max-w-xl sm:flex-row">
@@ -263,7 +263,7 @@ function ContactBody({ locale }: { locale: Locale }) {
         </address>
       </div>
       <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-        <div className="cut-md mb-6 overflow-hidden rounded-none border border-white/15 bg-black/40">
+        <div className="cut-md mb-6 overflow-hidden border border-white/15 bg-black/40">
           <iframe
             title={t.location.mapTitle}
             src={BUSINESS.mapsEmbed}

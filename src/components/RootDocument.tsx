@@ -1,4 +1,4 @@
-import { Barlow_Condensed, DM_Sans } from "next/font/google";
+import { Anton, Figtree } from "next/font/google";
 import Script from "next/script";
 import Providers from "@/components/Providers";
 import JsonLd from "@/components/JsonLd";
@@ -6,12 +6,9 @@ import { localBusinessJsonLd, webSiteJsonLd } from "@/lib/seo";
 import { HTML_LANG, type Locale } from "@/lib/routes";
 import "@/app/globals.css";
 
-const bodyFont = DM_Sans({
+const bodyFont = Figtree({
   subsets: ["latin", "latin-ext"],
-  // Only weights used in UI (body 300, text 400/600/700/800). Dropping unused 500 cuts a render-blocking font file.
-  // Do not preload every weight: six woff2 preloads were competing with the LCP image.
-  // display: swap still loads them as soon as CSS needs them.
-  weight: ["300", "400", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-body",
   display: "swap",
   preload: false,
@@ -19,21 +16,21 @@ const bodyFont = DM_Sans({
   fallback: ["system-ui", "Segoe UI", "Roboto", "sans-serif"],
 });
 
-const displayFont = Barlow_Condensed({
+/* "Taller de Día": narrow, heavy, uppercase display. Anton ships one weight (400). */
+const displayFont = Anton({
   subsets: ["latin", "latin-ext"],
-  // .headline defaults to font-extralight (200); many headings override with font-bold (700).
-  weight: ["200", "700"],
+  weight: "400",
   variable: "--font-display",
   display: "swap",
   preload: true,
   adjustFontFallback: true,
-  fallback: ["Impact", "Arial Black", "sans-serif"],
+  fallback: ["Impact", "Arial Narrow", "sans-serif"],
 });
 
 export const viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#0D0D0D" },
-    { media: "(prefers-color-scheme: light)", color: "#F4C20D" },
+    { media: "(prefers-color-scheme: light)", color: "#0D0D0D" },
   ],
   colorScheme: "dark",
 } as const;

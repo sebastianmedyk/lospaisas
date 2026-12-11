@@ -28,7 +28,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
       <JsonLd data={faqPageJsonLd(t.faq.items)} />
       {locale === "en" ? <JsonLd data={flatTireSundayHowToJsonLd()} /> : null}
       <Header />
-      <main id="main-content" lang={HTML_LANG[locale]}>
+      <main id="main-content" lang={HTML_LANG[locale]} className="dia">
         <HeroSplit />
         <InfoStrip />
         <Services layout="list" />

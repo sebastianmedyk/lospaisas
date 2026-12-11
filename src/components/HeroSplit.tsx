@@ -9,41 +9,58 @@ import RatingBadge from "./RatingBadge";
 import CtaButtons from "./CtaButtons";
 import UsedPriceLine from "./UsedPriceLine";
 
-/** Variant A hero: type-led split. Big stacked headline on black, tall real photo offset to the right. */
+/**
+ * "Taller de Día" hero: huge uppercase H1 on paper, tagline + subtitle (docs-szkic/copy.md),
+ * Call / WhatsApp / Directions pills above the fold on a 390px phone, real shop photo with the yellow price sticker.
+ */
 export default function HeroSplit() {
   const { t, locale } = useLanguage();
   return (
-    <section id="top" className="relative overflow-hidden border-b border-white/15 bg-brand-bg">
-      <div className="container-site grid gap-10 px-4 pb-12 pt-10 sm:px-6 md:grid-cols-12 md:pb-0 md:pt-16 lg:px-8">
-        <div className="md:col-span-7 md:pb-20 lg:pb-28">
-          <RatingBadge className="fade-up" />
-          <h1
-            className="fade-up headline mt-6 text-s5 font-bold tracking-tight text-white sm:text-s6 lg:text-s7"
-            style={{ animationDelay: "80ms" }}
-          >
+    <section id="top" className="dia-gutter relative overflow-hidden bg-dia-night text-white">
+      <div className="container-site grid gap-8 pb-16 pt-6 sm:pt-10 md:grid-cols-12 md:items-center md:gap-10 md:pb-20 md:pt-12">
+        <div className="md:col-span-7">
+          <h1 className="fade-up h1-dia">
             <span className="block">{t.hero.titleLine1}</span>{" "}
-            <span className="mt-2 block text-brand-gold">{t.hero.titleLine2}</span>
+            <span className="mt-1 block">
+              <span className="marker">{t.hero.titleLine2}</span>
+            </span>
           </h1>
-          <UsedPriceLine className="fade-up mt-6 text-s2" />
-          <CtaButtons size="lg" className="fade-up mt-8" />
-          <p className="fade-up mt-5 text-sm font-semibold text-white/80">
-            {pick(locale, { es: "Abiertos hoy", en: "Open today", pl: "Dziś otwarte" })} · {BUSINESS.hoursShort} · {BUSINESS.address}
+          <CtaButtons tone="dia" size="lg" directions={false} className="mt-6" />
+          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-semibold">
+            <span className="inline-flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-full bg-brand-red" aria-hidden />
+              {pick(locale, { es: "Abierto hoy", en: "Open today", pl: "Dziś otwarte" })} {BUSINESS.hoursShort}
+            </span>
+            <span aria-hidden className="text-white/80">·</span>
+            <span className="text-white/80">{BUSINESS.address}</span>
+            <span aria-hidden className="text-white/80">·</span>
+            <a
+              href={BUSINESS.mapsDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-dia inline-flex min-h-[44px] items-center"
+            >
+              {t.hero.ctaDirections}
+            </a>
           </p>
+          <RatingBadge className="mt-2" />
         </div>
 
-        <div className="relative md:col-span-5 md:-mb-px">
-          <div className="absolute -left-3 top-8 hidden h-40 w-3 bg-brand-red md:block" aria-hidden />
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden border border-white/15 md:mx-0 md:aspect-auto md:h-full md:min-h-[560px] md:max-w-none">
+        <div className="md:col-span-5">
+          {/* Photo is the hero; the sticker sits inside its frame so it never spills past the panel or the screen */}
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-card bg-dia-ink sm:aspect-[16/10] md:aspect-[4/5]">
             <Image
               src={HERO_LITE.exterior.src}
               alt={HERO_LITE.exterior.alt[locale]}
               fill
               priority
               fetchPriority="high"
-              sizes="(max-width: 768px) 90vw, 40vw"
+              sizes="(max-width: 768px) 92vw, 40vw"
               className="object-cover object-center"
             />
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brand-bg/80 to-transparent" />
+            <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6">
+              <UsedPriceLine />
+            </div>
           </div>
         </div>
       </div>

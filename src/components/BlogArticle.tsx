@@ -55,7 +55,7 @@ export default function BlogArticle({ post }: Props) {
         intro={<p>{post.description}</p>}
         meta={
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-none border border-brand-gold/30 bg-transparent px-2 py-0.5 text-[0.6rem] font-black uppercase tracking-wider text-brand-gold">
+            <span className="border border-brand-gold/30 bg-transparent px-2 py-0.5 text-[0.6rem] font-black uppercase tracking-wider text-brand-gold">
               {post.locale.toUpperCase()}
             </span>
             <p className="text-[0.7rem] uppercase tracking-wide text-white/55">

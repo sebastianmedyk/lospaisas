@@ -38,7 +38,7 @@ export default function WhyUs() {
           <ul className="mt-8 space-y-3">
             {t.whyUs.points.map((point) => (
               <li key={point.title} className="card-dark flex gap-4 !p-4">
-                <span className="cut-tr mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-brand-gold text-brand-bg">
+                <span className="cut-tr mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center bg-brand-gold text-brand-bg">
                   <CheckIcon className="h-4 w-4" />
                 </span>
                 <span>

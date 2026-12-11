@@ -11,10 +11,22 @@ const config: Config = {
       colors: {
         brand: {
           bg: "#0D0D0D",
+          surface: "#141414",
           gold: "#F4C20D",
           red: "#E01E1E",
           /** Lighter red for small text on black (6.35:1). Brand red fails AA below 24px. */
           "red-text": "#FF5A5A",
+        },
+        /* "Taller de Día" v2 (szkic 1): black-and-yellow like the shop sign, see DESIGN.md */
+        dia: {
+          /* Page ground: header, hero, almost every section, footer */
+          night: "#0D0D0D",
+          /* Cards, a step lighter than the ground */
+          card: "#141414",
+          /* Ink: text on yellow only (11.30:1), never text on black */
+          ink: "#0D0D0D",
+          /* Brand yellow: Call, prices, sticker, tags, steps band, CTA band. Carries ink text only. */
+          yellow: "#F4C20D",
         },
       },
       /* Type scale, ratio 1.25 from 16px (see DESIGN.md) */
@@ -27,6 +39,9 @@ const config: Config = {
         s5: ["3.0518rem", { lineHeight: "1" }],
         s6: ["3.8147rem", { lineHeight: "0.95" }],
         s7: ["4.7684rem", { lineHeight: "0.9" }],
+      },
+      borderRadius: {
+        card: "18px",
       },
       fontFamily: {
         sans: ["var(--font-body)", "system-ui", "sans-serif"],
