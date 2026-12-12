@@ -261,7 +261,7 @@ export const CHEAP_HUB: Record<Locale, HubCopy> = {
         heading: "Llantas usadas baratas cerca de ti, revisadas antes de montar",
         paragraphs: [
           "Una llanta usada barata solo vale la pena si es segura para tu carro. Antes de montarla miramos el piso en toda la llanta, los costados (cortes, chichones o grietas) y que la medida y la carga correspondan a tu vehículo. Si una usada no es buena forma de ahorrar, te lo decimos y te mostramos una nueva o una reparación.",
-          "Las usadas se venden sin garantía, por eso la revisión importa. Más detalles en [llantas usadas](/servicios/llantas-usadas) y en [qué revisamos en una llanta usada antes de montarla](/blog/revision-llantas-usadas-antes-de-montar). Si quieres saber cómo se forma el precio, lee [precio de llantas usadas en West Palm Beach](/blog/precio-llantas-usadas-west-palm-beach).",
+          "Las usadas se venden sin garantía, por eso la revisión importa. Más detalles en [llantas usadas](/servicios/llantas-usadas) y en [qué revisamos en una llanta usada antes de montarla](/blog/revision-llantas-usadas-antes-de-montar). Si quieres saber cómo se forma el precio, lee [precio de llantas usadas en West Palm Beach](/blog/precio-llantas-usadas-west-palm-beach). ¿Dudas sobre si las usadas baratas son seguras? Lee [cómo revisamos una llanta usada barata](/blog/son-seguras-llantas-usadas-baratas).",
         ],
       },
       {
